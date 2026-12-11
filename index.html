@@ -36,7 +36,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;min-height:100%}
 body{font:16px/1.4 var(--tx);color:#1f1f1f;background:#7fb8ea;overflow-x:clip;min-height:100svh;display:grid;place-items:center}
-.bgimg{position:fixed;inset:-20px;background:url(img/bg.webp) center var(--by,50%)/cover no-repeat;transition:background-position .35s cubic-bezier(.2,.8,.3,1);z-index:-1;filter:blur(var(--bl,5px))}
+.bgimg{position:fixed;inset:-20px;background:url(img/bg-xmas.webp) center var(--by,50%)/cover no-repeat;transition:background-position .35s cubic-bezier(.2,.8,.3,1);z-index:-1;filter:blur(var(--bl,5px))}
 /* the blur eases off as you scroll down About (5px to 4px); in the end block the picture is sharp at the very bottom, by the big logo and the empty block, and blurs gradually upwards up to 4px */
 .bgimg::after{content:'';position:absolute;inset:0;background:inherit;filter:blur(5px);-webkit-mask-image:linear-gradient(to top,transparent 4%,#000 27%);mask-image:linear-gradient(to top,transparent 4%,#000 27%);opacity:0;transition:opacity .6s ease}
 body:has(.stage.end) .bgimg::after{opacity:1}
@@ -214,8 +214,8 @@ a{color:inherit;text-decoration:none}
 .real .lb{rotate:-2deg}
 /* experience (from her CV): the last four jobs as rows, dates | company + role | three short points */
 .exp{padding:40px 120px 8px;text-align:left}
-.exp-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:18px}
-.exp h2{margin:0;font:400 48px/1 var(--px);letter-spacing:-.5px;text-transform:uppercase;color:var(--ink)}
+.exp-h{display:flex;align-items:baseline;justify-content:center;gap:16px;margin-bottom:18px}
+.exp h2{margin:0;text-align:center;font:400 48px/1 var(--px);letter-spacing:-.5px;text-transform:uppercase;color:var(--ink)}
 .exp-h span{font:400 13px/1 var(--tt);letter-spacing:.04em;text-transform:uppercase;color:#8a8982}
 @media (min-width:641px){.exp-h{justify-content:center}.exp-h span{display:none}.exp h2{text-align:center}}
 .exp ol{margin:0;padding:0;list-style:none}
@@ -437,7 +437,7 @@ a{color:inherit;text-decoration:none}
 .fin-f a{display:inline-flex;align-items:center;gap:4px;color:inherit;text-decoration:none;transition:opacity .2s}
 .fin-top{display:inline-flex;align-items:center;gap:4px;padding:6px 8px;border:0;background:none;font:inherit;color:inherit;cursor:pointer;transition:opacity .2s}
 .fin-f a,.fin-top{transition:color .2s}.fin-f a:hover,.fin-top:hover{color:#1f1f1f}
-.fin-f .fl{width:15px;height:11px;border-radius:2px}.fin-f .ic-cc{width:20px;height:20px}.fin-f .ic-fg{width:10px;height:15px}
+.fin-f .fl{width:15px;height:11px;border-radius:2px}.fin-f .ic-cc{width:21px;height:13px;margin-left:2px;translate:0 -.5px}.fin-f .ic-fg{width:10px;height:15px}
 @media (max-width:640px){.fin{padding-bottom:64px!important}.fin-f{position:relative;left:auto;right:auto;bottom:auto;margin-top:44px;grid-template-columns:1fr;justify-items:center;gap:12px}
   /* phones, «Про мене»: room under the window so the big logo on the grass is not hidden behind it */
   .stage.is-about{margin-bottom:calc(100vw * 229 / 479.1 * .6 + 50px)}
@@ -499,9 +499,11 @@ body:has(.stage.end) .bgimg{background-position:center 100%;transition:backgroun
   .me-link b{display:none}
   .win{aspect-ratio:auto;min-height:calc(100svh - 86px);touch-action:pan-y}
   .cv{position:relative;width:auto;height:auto;min-height:inherit;transform:none!important;background-size:32px 32px;background-position:0 0}
-  .track{display:block;width:auto;transform:none!important}
+  .track{position:relative;display:block;width:auto;transform:none!important}
+  .track.xf{overflow:clip}
   .sec{display:none;height:auto;padding:56px 14px 84px}
-  .sec.on{display:block;animation:sl .4s ease-out}
+  .sec.on{display:block}
+  .sec.out{display:block;position:absolute;left:0;right:0;pointer-events:none}
   .home{padding-top:72px}
   /* home sits centred between the top bar (reaches ~30px into the window) and the fixed dock (~11px) */
   .home.on{display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - 112px);padding:46px 14px 27px}
@@ -573,6 +575,57 @@ body:has(.stage.end) .bgimg{background-position:center 100%;transition:backgroun
   body.cta-seen .stage.is-about .tip{bottom:auto;top:calc(100% + 12px)}
   body.cta-seen .stage.is-about .tip::after{top:auto;bottom:100%;translate:-50% 1px;border-top-color:transparent;border-bottom-color:#1f1f1f}
 }
+@media (min-width:641px){.ab{left:153px;top:84px;scale:.82;transform-origin:50% 0}.ab .g{left:calc(var(--x)*1.12px + var(--w)*.06px - 43.08px)}.facts .g:nth-child(1){margin:-1px 0 0 30px}.facts .g:nth-child(2){margin:-16px 0 0 30px}.facts .g:nth-child(3){margin:21px 0 0 0px}.facts .g:nth-child(4){margin:41px 0 0 34px}.facts .g:nth-child(5){margin:32px 0 0 29px}.facts .g:nth-child(6){margin:71px 0 0 -30px}.more{top:560px}.life{left:32px;top:672px}}
+/* season + language switchers */
+.sw{display:flex;gap:2px;padding:4px;background:var(--paper);border:1px solid var(--edge);border-radius:14px;box-shadow:var(--sh);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.sw-d{position:fixed;top:24px;z-index:6}.sw-d.sw-l{left:24px}.sw-d.sw-r{right:24px}
+.sw button{position:relative;display:grid;place-items:center;min-width:36px;height:36px;padding:0 10px;border:0;border-radius:10px;background:none;font:500 13px/1 var(--tt);letter-spacing:.3px;color:#5a5954;cursor:var(--cur-p);transition:background .2s,color .2s}
+.sw-s button{font-size:18px;padding:0}
+.sw-g button{font:400 16px/1 var(--px);letter-spacing:0;padding-top:3px;padding-bottom:0}
+.sw button:hover{background:rgba(0,0,0,.05);color:#1f1f1f}
+.sw button[aria-pressed=true]{background:#1f1f1f;color:#fff}
+.sw-s button:not([aria-pressed=true]) span{filter:saturate(.75);opacity:.85}
+.sw-s button[data-tip] span{filter:grayscale(1);opacity:.45}
+.sw button[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 10px);right:-4px;padding:7px 10px;border-radius:8px;background:#1f1f1f;color:#fff;font:500 12px/1 var(--tt);white-space:nowrap;opacity:0;translate:0 -4px;pointer-events:none;transition:opacity .2s,translate .2s}
+.sw-s button[data-tip]::after{right:auto;left:-4px}
+.sw button[data-tip]:hover::after,.sw button[data-tip].tip-on::after{opacity:1;translate:0 0}
+.sw-m{display:none}
+@media (max-width:640px){.sw-d{display:none}.sw-m{display:flex;order:-2;gap:10px;justify-content:center;flex-wrap:wrap}.sw-m .sw button[data-tip]::after{top:auto;bottom:calc(100% + 10px)}}
+/* seasons: backgrounds (autumn: art not drawn yet) */
+html[data-season=summer] .bgimg{background-image:url(img/bg.webp)}
+html[data-season=spring] .bgimg{background-image:url(img/bg-spring.webp)}
+/* desktop canvas: 1022×750 (64px wider, 32px taller than the 958×718 design; content keeps its size and sits centred) */
+@media (min-width:641px){.stage{--w:min(1024px,calc(100vw - 32px),calc((100svh - 120px) * 1024 / 752))}.win{aspect-ratio:1024/752}.cv{width:1022px;height:750px;background-position:41.08px 17.9px}.track{width:3066px}.sec{flex-basis:1022px;height:750px}.home{padding-top:112px}.hint{left:60px;top:696px}}
+/* mobile burger + drawer */
+.burger,.mnav{display:none}
+@media (max-width:640px){
+.top{gap:10px}.top .ic{gap:6px}
+@media (max-width:360px){.top{gap:6px;padding-left:6px}.top .ic{gap:4px}.top .ic a:not(.cv-link),.burger{width:36px!important}.top .cv-link{gap:8px!important;padding-left:12px!important}.top .lg{width:50px;height:auto}}
+.burger{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:12px;background:#fff;color:#1f1f1f;cursor:var(--cur-p)}
+.burger svg,.mnav-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.mnav:not([hidden]){display:block;position:fixed;inset:0;z-index:50}
+.mnav-bg{position:absolute;inset:0;background:rgba(42,5,16,.28);animation:mnf .25s ease}
+.mnav-p{position:absolute;right:10px;top:10px;max-height:calc(100% - 20px);overflow-y:auto;width:min(320px,calc(100vw - 56px));display:flex;flex-direction:column;padding:14px;box-sizing:border-box;background:#f8f8f6;border:1px solid var(--edge);border-radius:24px;box-shadow:0 12px 40px rgba(0,40,90,.25);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:mns .35s cubic-bezier(.2,.8,.3,1)}
+.mnav-h{display:flex;align-items:center;gap:12px;padding:4px 2px 16px}
+.mnav-h img{width:59px;height:28px;margin:0 2px 0 4px}
+.mnav-h div{flex:1;min-width:0;display:grid;gap:3px}
+.mnav-h b{font:500 16px/1.2 var(--tt);color:#1f1f1f}
+.mnav-h div span{font:400 14px/1.2 var(--tt);color:#6f6f6f}
+.mnav-x{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:10px;background:none;color:#5a5954;cursor:var(--cur-p)}
+.mnav-l{display:grid;gap:4px}
+.mnav-l button{display:flex;align-items:center;gap:12px;height:52px;padding:0 12px;border:0;border-radius:14px;background:none;font:500 17px/1 var(--tt);color:#5a5954;text-align:left;cursor:var(--cur-p)}
+.mnav-l img{width:28px;height:28px;object-fit:contain}
+.mnav-l button[aria-current=page]{background:#fff;color:#1f1f1f;box-shadow:0 4px 14px rgba(0,40,90,.1)}
+.mnav-s{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:16px 2px 2px;border-top:1px solid rgba(0,0,0,.07)}
+.mnav-row{display:block}
+.mnav .sw button{min-width:32px;height:32px}.mnav .sw-g button{padding:3px 8px 0}.mnav .sw-s button{font-size:16px}
+.mnav-row>span{font:400 14px/1.2 var(--tt);color:#6f6f6f}
+.mnav .sw{box-shadow:none;background:#fff}
+.mnav .sw button[data-tip]::after{top:auto;bottom:calc(100% + 10px)}
+.mnav .sw-g button[data-tip]::after{right:auto;left:-4px}.mnav .sw-s button[data-tip]::after{left:auto;right:-4px}
+}
+@keyframes mns{from{translate:calc(100% + 20px) 0}}
+@keyframes mnf{from{opacity:0}}
 </style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -581,9 +634,15 @@ body:has(.stage.end) .bgimg{background-position:center 100%;transition:backgroun
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zrbqbfvy8n");
 </script>
+<script>try{var s=localStorage.getItem("season");if(["winter","spring","summer"].indexOf(s)>-1)document.documentElement.dataset.season=s}catch(e){}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="round-corners" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="b"/><feComponentTransfer in="b" result="m"><feFuncA type="linear" slope="14" intercept="-6"/></feComponentTransfer><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
+<div class="sw sw-s sw-d sw-l" role="group" aria-label="Сезон"><button type="button" data-season="winter" aria-pressed="false" aria-label="Зима" title="Зима"><span aria-hidden="true">❄️</span></button><button type="button" data-season="spring" aria-pressed="false" aria-label="Весна" title="Весна"><span aria-hidden="true">🌸</span></button><button type="button" data-season="summer" aria-pressed="false" aria-label="Літо" title="Літо"><span aria-hidden="true">🍓</span></button><button type="button" data-season="autumn" aria-pressed="false" data-tip="Ще не намалювала" aria-label="Осінь — ще не намалювала"><span aria-hidden="true">🍁</span></button></div><div class="sw sw-g sw-d sw-r" role="group" aria-label="Мова"><button type="button" data-lang="en" aria-pressed="false" data-tip="Coming soon" aria-label="English — coming soon">EN</button><button type="button" data-lang="ua" aria-pressed="true" aria-label="Українська">UA</button></div><div class="mnav" id="mnav" hidden><div class="mnav-bg" data-close></div><aside class="mnav-p" role="dialog" aria-modal="true" aria-label="Меню">
+  <div class="mnav-h"><img src="img/logo-crisp.svg" alt="" width="59" height="28"><div><b>Анастасія Александрович</b><span>Продуктова дизайнерка</span></div><button type="button" class="mnav-x" data-close aria-label="Закрити меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <nav class="mnav-l" aria-label="Сторінки"><button type="button" data-nav="home"><img src="img/nav-home.webp" alt="" width="28" height="28">Головна</button><button type="button" data-nav="cases"><img src="img/nav-cases.webp" alt="" width="28" height="28">Кейси</button><button type="button" data-nav="about"><img src="img/avatar2.webp" alt="" width="28" height="28">Про мене</button></nav>
+  <div class="mnav-s"><div class="mnav-row"><div class="sw sw-g  sw-r" role="group" aria-label="Мова"><button type="button" data-lang="en" aria-pressed="false" data-tip="Coming soon" aria-label="English — coming soon">EN</button><button type="button" data-lang="ua" aria-pressed="true" aria-label="Українська">UA</button></div></div><div class="mnav-row"><div class="sw sw-s  sw-l" role="group" aria-label="Сезон"><button type="button" data-season="winter" aria-pressed="false" aria-label="Зима" title="Зима"><span aria-hidden="true">❄️</span></button><button type="button" data-season="spring" aria-pressed="false" aria-label="Весна" title="Весна"><span aria-hidden="true">🌸</span></button><button type="button" data-season="summer" aria-pressed="false" aria-label="Літо" title="Літо"><span aria-hidden="true">🍓</span></button><button type="button" data-season="autumn" aria-pressed="false" data-tip="Ще не намалювала" aria-label="Осінь — ще не намалювала"><span aria-hidden="true">🍁</span></button></div></div></div>
+</aside></div>
 <div class="bgimg" aria-hidden="true"></div>
 
 <div class="stage">
@@ -594,6 +653,7 @@ body:has(.stage.end) .bgimg{background-position:center 100%;transition:backgroun
       <a href="https://www.linkedin.com/in/anastasiia-aleksandrovych-ux-ui-designer/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="img/i-linkedin.svg" alt=""></a>
       <a href="https://t.me/AnastasiiaAleksandrovych" target="_blank" rel="noopener" aria-label="Telegram"><img src="img/i-tg.svg" alt=""></a>
       <a href="#" data-soon class="cv-link">резюме<span><img src="img/i-arrow.svg" alt=""></span></a>
+      <button type="button" class="burger" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </header>
 
@@ -618,7 +678,7 @@ body:has(.stage.end) .bgimg{background-position:center 100%;transition:backgroun
 <li class="job"><time><span>вер 2025 —</span> <span>трав 2026</span></time><div><h3><a href="https://www.instagram.com/nadi.a.designer/" target="_blank" rel="noopener">Nadi A Team</a></h3><span class="role">UX/UI &amp; Web Designer</span></div><ul><li><b>9 сайтів</b> у різних нішах</li><li><b>1 B2B SaaS</b> продукт</li></ul></li>
 <li class="job"><time><span>лют 2025 —</span> <span>вер 2025</span></time><div><h3>Фриланс</h3><span class="role">UX/UI Designer</span></div><ul><li><b>12</b> проєктів</li><li><b>ChatGPT</b> і <b>Claude</b> у щоденній роботі</li></ul></li>
 <li class="job"><time><span>лип 2024 —</span> <span>лют 2025</span></time><div><h3><a href="https://sociala.com/" target="_blank" rel="noopener">Sociala</a></h3><span class="role">Product Designer</span></div><ul><li><b>7 ключових</b> юзер-флоу</li><li>Fake door з балансом: <b>+8% реєстрацій</b></li></ul></li>
-</ol><a href="#" data-soon class="exp-cv">переглянути резюме<span><img src="img/i-arrow.svg" alt=""></span></a></section><section class="edu" aria-labelledby="edu-t"><h2 id="edu-t">Я черпала знання дизайну тут:</h2><div class="edw"><ul class="edl" id="edl" aria-label="Сертифікати"></ul></div></section><div class="car" hidden><div class="tr"></div></div><section class="fin" aria-label="Контакти"><div class="fin-c"><h2 class="fin-h">А шо якшо я підсилю<br>твій <span style="color:var(--pink)">продукт</span>?</h2><p class="fin-s">напиши мені і перевіримо</p><div class="fin-m"><a class="fin-mail" href="mailto:aleksandrovychav@gmail.com">aleksandrovychav@gmail.com</a><button type="button" class="cp" id="cp">скопіювати цей довгий email<span class="cp-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg></span><span class="cp-ok">Скопійовано</span></button></div></div><footer class="fin-f"><span>© 2027 Анастасія Александрович <svg class="fl" viewBox="0 0 16 12" aria-label="Україна"><rect width="16" height="6" fill="#0057B7"/><rect y="6" width="16" height="6" fill="#FFD700"/></svg></span><button type="button" class="fin-top" id="totop">На старт <span aria-hidden="true">↑</span></button><span>Створено з <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude code <svg class="ic-cc" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.998 10.949H24V14.051H21V17.079H19.513V20H18V17.079H16.513V20H15V17.079H9V20H7.488V17.079H6V20H4.487V17.079H3V14.05H0V10.95H3V5H20.998V10.949ZM6 10.949H7.488V8.102H6V10.949ZM16.51 10.949H18V8.102H16.51V10.949Z" fill-rule="evenodd" clip-rule="evenodd" fill="#D97757"/></svg></a> та <a href="https://www.figma.com" target="_blank" rel="noopener">Figma <svg class="ic-fg" viewBox="0 0 10.6665 16.0003" aria-hidden="true"><path d="M2.66666 16.0003C4.13866 16.0003 5.33334 14.8057 5.33334 13.3337V10.667H2.66666C1.19467 10.667 0 11.8617 0 13.3337C0 14.8057 1.19467 16.0003 2.66666 16.0003Z" fill="#0ACF83"/><path d="M0 7.99967C0 6.52767 1.19467 5.33301 2.66666 5.33301H5.33334V10.6663H2.66666C1.19467 10.6663 0 9.47167 0 7.99967Z" fill="#A259FF"/><path d="M0 2.66666C0 1.19467 1.19467 0 2.66666 0H5.33334V5.33334H2.66666C1.19467 5.33334 0 4.13866 0 2.66666Z" fill="#F24E1E"/><path d="M5.33314 0H7.99982C9.47182 0 10.6665 1.19467 10.6665 2.66666C10.6665 4.13866 9.47182 5.33334 7.99982 5.33334H5.33314V0Z" fill="#FF7262"/><path d="M10.6663 7.99967C10.6663 9.47167 9.47169 10.6663 7.99969 10.6663C6.52769 10.6663 5.33301 9.47167 5.33301 7.99967C5.33301 6.52767 6.52769 5.33301 7.99969 5.33301C9.47169 5.33301 10.6663 6.52767 10.6663 7.99967Z" fill="#1ABCFE"/></svg></a></span></footer></section></div>
+</ol><a href="#" data-soon class="exp-cv">переглянути резюме<span><img src="img/i-arrow.svg" alt=""></span></a></section><section class="edu" aria-labelledby="edu-t"><h2 id="edu-t">Я черпала знання дизайну тут:</h2><div class="edw"><ul class="edl" id="edl" aria-label="Сертифікати"></ul></div></section><div class="car" hidden><div class="tr"></div></div><section class="fin" aria-label="Контакти"><div class="fin-c"><h2 class="fin-h">А шо якшо я підсилю<br>твій <span style="color:var(--pink)">продукт</span>?</h2><p class="fin-s">напиши мені і перевіримо</p><div class="fin-m"><a class="fin-mail" href="mailto:aleksandrovychav@gmail.com">aleksandrovychav@gmail.com</a><button type="button" class="cp" id="cp">скопіювати цей довгий email<span class="cp-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg></span><span class="cp-ok">Скопійовано</span></button></div></div><footer class="fin-f"><span>© 2027 Анастасія Александрович <svg class="fl" viewBox="0 0 16 12" aria-label="Україна"><rect width="16" height="6" fill="#0057B7"/><rect y="6" width="16" height="6" fill="#FFD700"/></svg></span><button type="button" class="fin-top" id="totop">На старт <span aria-hidden="true">↑</span></button><span>Створено з <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code <svg class="ic-cc" viewBox="0 5 24 15" aria-hidden="true"><path d="M20.998 10.949H24V14.051H21V17.079H19.513V20H18V17.079H16.513V20H15V17.079H9V20H7.488V17.079H6V20H4.487V17.079H3V14.05H0V10.95H3V5H20.998V10.949ZM6 10.949H7.488V8.102H6V10.949ZM16.51 10.949H18V8.102H16.51V10.949Z" fill-rule="evenodd" clip-rule="evenodd" fill="#D97757"/></svg></a> та <a href="https://www.figma.com" target="_blank" rel="noopener">Figma <svg class="ic-fg" viewBox="0 0 10.6665 16.0003" aria-hidden="true"><path d="M2.66666 16.0003C4.13866 16.0003 5.33334 14.8057 5.33334 13.3337V10.667H2.66666C1.19467 10.667 0 11.8617 0 13.3337C0 14.8057 1.19467 16.0003 2.66666 16.0003Z" fill="#0ACF83"/><path d="M0 7.99967C0 6.52767 1.19467 5.33301 2.66666 5.33301H5.33334V10.6663H2.66666C1.19467 10.6663 0 9.47167 0 7.99967Z" fill="#A259FF"/><path d="M0 2.66666C0 1.19467 1.19467 0 2.66666 0H5.33334V5.33334H2.66666C1.19467 5.33334 0 4.13866 0 2.66666Z" fill="#F24E1E"/><path d="M5.33314 0H7.99982C9.47182 0 10.6665 1.19467 10.6665 2.66666C10.6665 4.13866 9.47182 5.33334 7.99982 5.33334H5.33314V0Z" fill="#FF7262"/><path d="M10.6663 7.99967C10.6663 9.47167 9.47169 10.6663 7.99969 10.6663C6.52769 10.6663 5.33301 9.47167 5.33301 7.99967C5.33301 6.52767 6.52769 5.33301 7.99969 5.33301C9.47169 5.33301 10.6663 6.52767 10.6663 7.99967Z" fill="#1ABCFE"/></svg></a></span></footer></section></div>
       </section>
     </div></div>
   </main>
@@ -652,15 +712,15 @@ body:has(.stage.end) .bgimg{background-position:center 100%;transition:backgroun
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const cv=$('#cv'), win=$('#win'), track=$('#track'), mq=matchMedia('(max-width:640px)'), fine=matchMedia('(hover:hover) and (pointer:fine)');
-const scale=()=>win.clientWidth/958;
+const scale=()=>win.clientWidth/1022;
 
-/* scale the 958×718 canvas to the window */
+/* scale the 1022×750 canvas to the window */
 const fit=()=>{cv.style.transform=mq.matches?'':`scale(${scale()})`};
 const ro=new ResizeObserver(fit);ro.observe(win);mq.addEventListener('change',fit);
 
 /* cases */
 const cases=[['робиться',45,45],['скоро буде',625,60],['вже почала',70,385],['ще чучуть',605,375]];
-$('#s-cases').innerHTML=cases.map(([t,x,y],i)=>`<button class="case a" style="--x:${x};--y:${y};--i:${i}" data-t="${t}" aria-label="Кейс: ${t}">
+$('#s-cases').innerHTML=cases.map(([t,x,y],i)=>`<button class="case a" style="--x:${x+32};--y:${y+16};--i:${i}" data-t="${t}" aria-label="Кейс: ${t}">
   <img class="bk" src="img/case-back.webp" alt=""><img src="img/case-front.webp" alt=""><em>${t}</em>
   <span class="pk" aria-hidden="true"><span class="gr" data-f="1"><img class="f1" src="img/pk${i+1}.webp" alt="">${i%2?`<img class="f2" src="img/pk${i===1?4:2}.webp" alt="">`:''}</span></span><img class="fw" src="img/case-front.webp" alt=""></button>`).join('')+`<p class="cl">Я знаю, це схоже на зсув<br> дедлайнів 😅 але насправді <b>КЕЙСИ В ПРОЦЕСІ<span aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></b></p>`;
 
@@ -798,7 +858,7 @@ let d=null,z=10,downT=null,moved=false;
 $$('.g').forEach(g=>{
   g.addEventListener('pointerdown',e=>{downT=e.target;moved=false;if(mq.matches||e.button)return;
     const m=(g.style.translate||'0px 0px').split(' ').map(parseFloat);
-    d={g,s:scale(),x0:e.clientX,y0:e.clientY,tx:m[0]||0,ty:m[1]||0};g.setPointerCapture(e.pointerId)});
+    d={g,s:scale()*(parseFloat(getComputedStyle(g.closest(".ab")).scale)||1),x0:e.clientX,y0:e.clientY,tx:m[0]||0,ty:m[1]||0};g.setPointerCapture(e.pointerId)});
   g.addEventListener('pointermove',e=>{if(!d||d.g!==g)return;const dx=e.clientX-d.x0,dy=e.clientY-d.y0;
     if(!moved&&Math.hypot(dx,dy)<5)return;
     if(!moved){moved=true;g.classList.add('drag');g.style.zIndex=++z;lens.classList.remove('on')}
@@ -889,13 +949,21 @@ $('#s-home').addEventListener('pointerleave',()=>{tag.style.setProperty('--rx','
 
 /* tabs: hash routing, sliding sideways */
 const views=['home','cases','about'];let idx=-1;
+let xfA=[];
 const show=()=>{const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'home',n=views.indexOf(v);
+  /* phones: the old tab slides out sideways while the new one slides in, whichever way the swipe went */
+  xfA.forEach(a=>a.finish());const prev=$('.sec.on'),pr=mq.matches&&idx>=0&&n!==idx&&prev&&!matchMedia('(prefers-reduced-motion:reduce)').matches?prev.getBoundingClientRect():null,dir=n>idx?1:-1;
   track.style.setProperty('--dir',n>idx?1:-1);idx=n;
-  track.style.transform=`translateX(${-n*958}px)`;cv.scrollLeft=0;
+  track.style.transform=`translateX(${-n*1022}px)`;cv.scrollLeft=0;
   $$('.sec').forEach(s=>{const on=s.dataset.v===v;s.classList.toggle('on',on);s.inert=!on});
   stg.classList.toggle('is-about',v==='about');if(mq.matches)cta.inert=v!=='about';
   $$('.dock button').forEach(b=>b.dataset.go===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  if(mq.matches)scrollTo({top:0});if(typeof syncBg==='function')syncBg()};
+  if(mq.matches)scrollTo({top:0,behavior:'instant'});
+  if(pr){const next=$('.sec.on'),tr=track.getBoundingClientRect(),o={duration:480,easing:'cubic-bezier(.32,.72,0,1)'};
+    prev.classList.add('out');prev.style.top=(pr.top-tr.top)+'px';track.classList.add('xf');
+    xfA=[prev.animate([{transform:'translateX(0)'},{transform:`translateX(${-dir*100}%)`}],o),next.animate([{transform:`translateX(${dir*100}%)`},{transform:'translateX(0)'}],o)];
+    xfA[1].onfinish=xfA[1].oncancel=()=>{prev.classList.remove('out');prev.style.top='';track.classList.remove('xf');xfA=[]}}
+  if(typeof syncBg==='function')syncBg()};
 /* end block: entered by scrolling past the bottom of About, left by scrolling back up or by any tab change */
 /* copy the e-mail address; falls back to a hidden field where the clipboard API is blocked */
 $('#cp').addEventListener('click',e=>{const b=e.currentTarget,m='aleksandrovychav@gmail.com',done=()=>{b.classList.add('ok');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('ok'),1400)},old=()=>{const t=document.createElement('textarea');t.value=m;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove();done()};
@@ -1001,6 +1069,27 @@ $$('[data-soon]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();t
 const rules=[['.cv-link,.exp-cv','resume_click'],['#cp,#cp0','email_copy'],['a[href^="mailto:"]','email_click'],['a[href*="linkedin.com"]','linkedin_click'],['a[href*="t.me/"]','telegram_click'],['button.case','case_open'],['#totop','to_start_click'],['#more','more_click'],['.ec','certificate_open'],['.ph','photo_open']];
 document.addEventListener('click',e=>{for(const [s,n] of rules){const el=e.target.closest&&e.target.closest(s);if(el){ev(n);if(n==='case_open'&&el.dataset.t)try{clarity('set','case',el.dataset.t)}catch(_){}break}}},true);
 const sec=()=>{const h=(location.hash||'#home').slice(1);ev('view_'+h)};addEventListener('hashchange',sec);sec()})();
+</script>
+<script>
+/* seasons & language */
+(()=>{const S=['winter','spring','summer'],m=new Date().getMonth(),auto=(m===11||m<2)?'winter':m<5?'spring':'summer';
+let cur;try{cur=localStorage.getItem('season')}catch(e){}if(!S.includes(cur))cur=auto;
+const set=(s,save)=>{document.documentElement.dataset.season=s;document.querySelectorAll('[data-season]').forEach(b=>{if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',b.dataset.season===s)});if(save){try{localStorage.setItem('season',s)}catch(e){}try{clarity('event','season_'+s)}catch(e){}}};
+set(cur);document.querySelectorAll('button[data-season]').forEach(b=>{if(!b.dataset.tip)b.addEventListener('click',()=>set(b.dataset.season,1))});
+const tips=document.querySelectorAll('button[data-tip]'),clr=()=>tips.forEach(t=>t.classList.remove('tip-on'));tips.forEach(b=>b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')clr()}));
+tips.forEach(b=>b.addEventListener('click',()=>{clr();b.classList.add('tip-on');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('tip-on'),1600);try{clarity('event',(b.dataset.season||'lang_en')+'_click')}catch(e){}}));
+})();
+</script>
+<script>
+/* mobile drawer */
+(()=>{const mn=document.getElementById('mnav'),bt=document.querySelector('.burger');if(!mn||!bt)return;
+const sync=()=>{const c=document.querySelector('.dock button[aria-current=page]'),v=c?c.dataset.go:'home';mn.querySelectorAll('[data-nav]').forEach(b=>b.dataset.nav===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))};
+const open=()=>{sync();mn.hidden=false;bt.setAttribute('aria-expanded','true');document.documentElement.style.overflow='hidden';mn.querySelector('.mnav-x').focus();try{clarity('event','menu_open')}catch(e){}};
+const close=()=>{if(mn.hidden)return;mn.hidden=true;bt.setAttribute('aria-expanded','false');document.documentElement.style.overflow='';bt.focus()};
+bt.addEventListener('click',open);mn.querySelectorAll('[data-close]').forEach(e=>e.addEventListener('click',close));
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+mn.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{close();const d=document.querySelector('.dock button[data-go='+b.dataset.nav+']');d&&d.click()}));
+matchMedia('(max-width:640px)').addEventListener('change',e=>{if(!e.matches)close()})})();
 </script>
 </body>
 </html>
