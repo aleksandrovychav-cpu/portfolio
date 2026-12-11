@@ -421,11 +421,11 @@ a{color:inherit;text-decoration:none}
 /* the contacts are the last part of «Про мене», in the same white window: scroll past the certificates and they come up; the big "aa" sits at the window's bottom edge, 60% visible. Bars stay where they are. The old separate end block is off. */
 #cta{display:none!important}
 .life{padding-bottom:0}
-.fin{position:relative;height:718px;margin-top:40px;display:grid;align-content:center;justify-content:center;padding-bottom:40px;overflow:hidden;--hf:54px}
+.fin{position:relative;height:718px;margin-top:40px;display:grid;align-content:center;justify-content:center;padding-bottom:40px;overflow:hidden;--hf:48px;justify-items:center}
 .fin-c .fin-h{margin-bottom:38px}
 .fin-c .fin-s{margin:0 0 34px;text-align:center;font:400 20px/1.2 var(--tt);color:#6f6f6f}
 .fin-c .fin-m{display:flex;flex-direction:column;align-items:center;gap:14px}
-.fin-c .fin-mail{flex:none;height:auto;padding:0;border:0;border-radius:0;background:none;backdrop-filter:none;box-shadow:none;font:500 calc(var(--hf)*.62)/1.1 var(--tx);letter-spacing:0;text-transform:none}
+.fin-c .fin-mail{flex:none;height:auto;padding:0;border:0;border-radius:0;background:none;backdrop-filter:none;box-shadow:none;font:500 33.5px/1.1 var(--tx);letter-spacing:0;text-transform:none}
 .fin-c .fin-mail:hover,.fin-c .fin-mail:focus-visible{scale:1.02}
 .fin-c .fin-m .cp{position:relative;left:auto;top:auto;width:auto;height:40px;display:inline-flex;align-items:center;gap:12px;padding:4px 4px 4px 18px;box-sizing:border-box;border:0;border-radius:12px;background:var(--pink);backdrop-filter:none;box-shadow:none;color:#fff;font:500 14px/1 var(--tt);white-space:nowrap;transition:transform .2s}
 .fin-c .fin-m .cp:hover,.fin-c .fin-m .cp:focus-visible{scale:1;color:#fff;transform:translateY(-2px)}
@@ -454,7 +454,7 @@ html body.fin-on .biglogo{translate:0 40%}
 .fin-m .cp{position:absolute;left:calc(100% + var(--hf)*.2);top:0;width:calc(var(--hf)*1.2);height:calc(var(--hf)*1.2);border-radius:calc(var(--hf)*.3)}
 .fin-m .cp svg{width:calc(var(--hf)*.6);height:calc(var(--hf)*.6);stroke-width:1.6}
 .fin-logo{position:absolute;left:0;bottom:0;width:calc(100% * 490 / 479.1);max-width:none;height:auto;translate:0 40%;pointer-events:none}
-@media (max-width:640px){.stage .sec.about{padding-bottom:0}.fin{height:auto;min-height:0;margin:24px -14px 0;padding:40px 14px 120px;align-content:start;--hf:6.5vw}.fin-h{margin-bottom:22px}.fin-m{gap:8px}.fin-mail{height:36px;padding:0 12px;border-radius:11px;font-size:3.7vw}.fin-m .cp{position:relative;left:auto;width:36px;height:36px;border-radius:11px}.fin-m .cp svg{width:18px;height:18px}}
+@media (max-width:640px){.stage .sec.about{padding-bottom:0}.fin{height:auto;min-height:0;margin:24px -14px 0;padding:40px 14px 120px;align-content:start;--hf:clamp(28px,8.5vw,40px)}.fin-h{margin-bottom:22px}.fin-m{gap:8px}.fin-mail{height:36px;padding:0 12px;border-radius:11px;font-size:3.7vw}.fin-m .cp{position:relative;left:auto;width:36px;height:36px;border-radius:11px}.fin-m .cp svg{width:18px;height:18px}}
 /* desktop: the address scales with the heading so it fills the button (heading-wide), and both buttons grow taller to match */
 @media (min-width:641px){.cta-in{--hf:clamp(30px,4.6vw,58px)}.cta-h{font-size:var(--hf)}
  .cta-m .cta-mail{height:calc(var(--hf)*1.2);padding:0 calc(var(--hf)*.5);font-size:calc(var(--hf)*.64);border-radius:calc(var(--hf)*.3)}
