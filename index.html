@@ -574,6 +574,13 @@ body:has(.stage.end) .bgimg{background-position:center 100%;transition:backgroun
   body.cta-seen .stage.is-about .tip::after{top:auto;bottom:100%;translate:-50% 1px;border-top-color:transparent;border-bottom-color:#1f1f1f}
 }
 </style>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrbqbfvy8n");
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="round-corners" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="b"/><feComponentTransfer in="b" result="m"><feFuncA type="linear" slope="14" intercept="-6"/></feComponentTransfer><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
@@ -987,6 +994,13 @@ $('#sh-x').addEventListener('click',closeSheet);sheet.addEventListener('click',e
 const toast=$('#toast');let tt;
 $$('[data-soon]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast.textContent='Тут буде справжнє посилання';toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),1800)}));
 }
+</script>
+<script>
+/* Clarity: іменовані події для ключових дій */
+(()=>{const ev=n=>{try{clarity('event',n)}catch(e){}};
+const rules=[['.cv-link,.exp-cv','resume_click'],['#cp,#cp0','email_copy'],['a[href^="mailto:"]','email_click'],['a[href*="linkedin.com"]','linkedin_click'],['a[href*="t.me/"]','telegram_click'],['button.case','case_open'],['#totop','to_start_click'],['#more','more_click'],['.ec','certificate_open'],['.ph','photo_open']];
+document.addEventListener('click',e=>{for(const [s,n] of rules){const el=e.target.closest&&e.target.closest(s);if(el){ev(n);if(n==='case_open'&&el.dataset.t)try{clarity('set','case',el.dataset.t)}catch(_){}break}}},true);
+const sec=()=>{const h=(location.hash||'#home').slice(1);ev('view_'+h)};addEventListener('hashchange',sec);sec()})();
 </script>
 </body>
 </html>
