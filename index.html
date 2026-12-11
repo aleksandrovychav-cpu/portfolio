@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анастасія Александрович — продуктова дизайнерка</title>
+<meta name="description" content="Портфоліо продуктової дизайнерки Анастасії Александрович: кейси, досвід і контакти.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Анастасія Александрович — продуктова дизайнерка">
+<meta property="og:description" content="Я розумію мову юзерів та бізнесу. Кейси, досвід і контакти.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, personal, a designer's desk on a sunny day
+   IDEA: a frosted app window over a summer meadow; tabs slide sideways like app pages
+   PICTURE: the user's own Figma stickers, suitcases and collage
+   COLOUR and TYPE: sky + leaves behind, paper #f8f8f6, ink #2a0510, accent #BA1E4C; SOMA Slice 2.0 (pixel fallback) + grotesk
+   LAYOUT: one 960×720 window that scales; dock below, contacts above; stacks on phones */
+@font-face{font-family:"Fixel";src:url(fonts/FixelDisplay-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fixel";src:url(fonts/FixelDisplay-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Fixel";src:url(fonts/FixelDisplay-Bold.woff2) format("woff2");font-weight:600 800;font-display:swap}
+@font-face{font-family:"Fixel Text";src:url(fonts/FixelText-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fixel Text";src:url(fonts/FixelText-Medium.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:"SOMA Slice";src:local("SOMA Slice 2.0"),local("SOMA Slice 2.0 Regular"),local("SOMASlice2.0-Regular"),local("SOMA_Slice_2.0"),url(fonts/SOMASlice-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+:root{color-scheme:light;--ink:#2a0510;--pink:#BA1E4C;--paper:rgba(248,248,246,.85);--edge:rgba(255,255,255,.7);--sh:0 8px 24px rgba(0,40,90,.18);
+  --px:"SOMA Slice","Pixelify Sans","Courier New",monospace;--tx:"Fixel",system-ui,sans-serif;--tt:"Fixel Text","Fixel",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{font:16px/1.4 var(--tx);color:#1f1f1f;background:#7fb8ea;overflow-x:clip;min-height:100svh;display:grid;place-items:center}
+.bgimg{position:fixed;inset:-20px;background:url(img/bg.webp) center var(--by,50%)/cover no-repeat;transition:background-position .35s cubic-bezier(.2,.8,.3,1);z-index:-1;filter:blur(var(--bl,5px))}
+/* the blur eases off as you scroll down About (5px to 4px); in the end block the picture is sharp at the very bottom, by the big logo and the empty block, and blurs gradually upwards up to 4px */
+.bgimg::after{content:'';position:absolute;inset:0;background:inherit;filter:blur(5px);-webkit-mask-image:linear-gradient(to top,transparent 4%,#000 27%);mask-image:linear-gradient(to top,transparent 4%,#000 27%);opacity:0;transition:opacity .6s ease}
+body:has(.stage.end) .bgimg::after{opacity:1}
+/* phones: as the end block scrolls in, the top of the picture keeps a soft blur that fades out toward the grass */
+.bgimg::after{opacity:var(--ov,0);transition:none}
+:root{--cur:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2228%22 viewBox=%220 0 24 28%22><defs><clipPath id=%22c%22><path d=%22M3 2.5 L3 23 L8.2 18.2 L11.8 26.2 L15.4 24.6 L11.9 16.8 L18.8 16.8 Z%22/></clipPath></defs><g><path d=%22M3 2.5 L3 23 L8.2 18.2 L11.8 26.2 L15.4 24.6 L11.9 16.8 L18.8 16.8 Z%22 fill=%22%23fff%22 stroke=%22%23fff%22 stroke-width=%223%22 stroke-linejoin=%22round%22/><g clip-path=%22url%28%23c%29%22 fill=%22%231f1f1f%22><rect x=%223%22 y=%220%22 width=%221.6%22 height=%2228%22/><rect x=%225.6%22 y=%220%22 width=%220.8%22 height=%2228%22/><rect x=%227.4%22 y=%220%22 width=%222.2%22 height=%2228%22/><rect x=%2210.6%22 y=%220%22 width=%220.8%22 height=%2228%22/><rect x=%2212.4%22 y=%220%22 width=%221.4%22 height=%2228%22/><rect x=%2214.8%22 y=%220%22 width=%220.8%22 height=%2228%22/><rect x=%2216.6%22 y=%220%22 width=%221.8%22 height=%2228%22/></g><path d=%22M3 2.5 L3 23 L8.2 18.2 L11.8 26.2 L15.4 24.6 L11.9 16.8 L18.8 16.8 Z%22 fill=%22none%22 stroke=%22%231f1f1f%22 stroke-width=%221.1%22 stroke-linejoin=%22round%22/></g></svg>") 3 2,auto;--cur-p:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2228%22 viewBox=%220 0 24 28%22><defs><clipPath id=%22c%22><path d=%22M3 2.5 L3 23 L8.2 18.2 L11.8 26.2 L15.4 24.6 L11.9 16.8 L18.8 16.8 Z%22/></clipPath></defs><g><path d=%22M3 2.5 L3 23 L8.2 18.2 L11.8 26.2 L15.4 24.6 L11.9 16.8 L18.8 16.8 Z%22 fill=%22%23fff%22 stroke=%22%23fff%22 stroke-width=%223%22 stroke-linejoin=%22round%22/><g clip-path=%22url%28%23c%29%22 fill=%22%23d6246e%22><rect x=%223%22 y=%220%22 width=%221.6%22 height=%2228%22/><rect x=%225.6%22 y=%220%22 width=%220.8%22 height=%2228%22/><rect x=%227.4%22 y=%220%22 width=%222.2%22 height=%2228%22/><rect x=%2210.6%22 y=%220%22 width=%220.8%22 height=%2228%22/><rect x=%2212.4%22 y=%220%22 width=%221.4%22 height=%2228%22/><rect x=%2214.8%22 y=%220%22 width=%220.8%22 height=%2228%22/><rect x=%2216.6%22 y=%220%22 width=%221.8%22 height=%2228%22/></g><path d=%22M3 2.5 L3 23 L8.2 18.2 L11.8 26.2 L15.4 24.6 L11.9 16.8 L18.8 16.8 Z%22 fill=%22none%22 stroke=%22%23d6246e%22 stroke-width=%221.1%22 stroke-linejoin=%22round%22/></g></svg>") 3 2,pointer;--cur-g:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2228%22 viewBox=%220 0 24 28%22><defs><clipPath id=%22c%22><path d=%22M3 2.5 L3 23 L8.2 18.2 L11.8 26.2 L15.4 24.6 L11.9 16.8 L18.8 16.8 Z%22/></clipPath></defs><g transform=%22rotate%28-12 3 2.5%29%22><path d=%22M3 2.5 L3 23 L8.2 18.2 L11.8 26.2 L15.4 24.6 L11.9 16.8 L18.8 16.8 Z%22 fill=%22%23fff%22 stroke=%22%23fff%22 stroke-width=%223%22 stroke-linejoin=%22round%22/><g clip-path=%22url%28%23c%29%22 fill=%22%23d6246e%22><rect x=%223%22 y=%220%22 width=%221.6%22 height=%2228%22/><rect x=%225.6%22 y=%220%22 width=%220.8%22 height=%2228%22/><rect x=%227.4%22 y=%220%22 width=%222.2%22 height=%2228%22/><rect x=%2210.6%22 y=%220%22 width=%220.8%22 height=%2228%22/><rect x=%2212.4%22 y=%220%22 width=%221.4%22 height=%2228%22/><rect x=%2214.8%22 y=%220%22 width=%220.8%22 height=%2228%22/><rect x=%2216.6%22 y=%220%22 width=%221.8%22 height=%2228%22/></g><path d=%22M3 2.5 L3 23 L8.2 18.2 L11.8 26.2 L15.4 24.6 L11.9 16.8 L18.8 16.8 Z%22 fill=%22none%22 stroke=%22%23d6246e%22 stroke-width=%221.1%22 stroke-linejoin=%22round%22/></g></svg>") 3 2,grabbing}
+html,body{cursor:var(--cur)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:var(--cur-p)}
+a[href]{cursor:var(--cur-p)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+
+.stage{--w:min(960px,calc(100vw - 32px),calc((100svh - 120px) * 4 / 3));position:relative;width:var(--w);margin:44px 0 52px}
+.bar{position:absolute;left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;background:var(--paper);border:1px solid var(--edge);border-radius:18px;box-shadow:var(--sh);backdrop-filter:blur(10px)}
+.top{top:-24px;gap:14px;padding:6px 6px 6px 8px;white-space:nowrap}
+.me-link{display:flex;align-items:center;gap:9px;font-weight:500;font-size:20px;letter-spacing:-.4px}
+.me-link b{display:flex;flex-direction:column;font:700 19px/17px var(--tx);letter-spacing:-.8px;color:#1f1f1f}
+.me-link b span+span{font:500 12.7px/14px var(--tx);letter-spacing:-.45px;color:#5a5954}
+/* logo in the bar; hovering swaps it for the girl's head */
+.me-link .ml-ico{position:relative;display:block;width:59px;height:28px;flex:none}
+.me-link .ml-ico img{position:absolute;left:50%;top:50%;translate:-50% -50%;display:block;transition:opacity .2s ease,scale .3s cubic-bezier(.3,1.5,.5,1)}
+.me-link .ml-ico .lg{width:59px;height:28px}
+.me-link .ml-ico .av{width:32px;height:40px;object-fit:cover;opacity:0;scale:.6}
+.me-link:hover .lg,.me-link:focus-visible .lg{scale:1.06}
+.ic{display:flex;gap:8px}
+.ic a{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;transition:transform .2s}
+.ic a:hover{transform:translateY(-2px)}
+.ic img{width:20px;height:20px}
+.cv-link{display:flex!important;width:auto!important;gap:12px;padding:4px 4px 4px 18px;background:#1f1f1f!important;color:#fef8ff;font-weight:500;font-size:14px}
+.cv-link span{width:32px;height:32px;border-radius:10px;background:#3a3a3a;display:grid;place-items:center}
+.cv-link span img{width:16px;height:16px}
+.exp-cv{display:flex;width:fit-content;align-items:center;gap:12px;height:40px;margin:28px auto 0;padding:4px 4px 4px 18px;box-sizing:border-box;border-radius:12px;background:var(--pink);color:#fff;font:500 14px/1 var(--tt);text-decoration:none;transition:transform .2s}
+.exp-cv:hover,.exp-cv:focus-visible{transform:translateY(-2px)}
+.exp-cv span{width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.exp-cv span img{width:16px;height:16px}
+
+.win{position:relative;width:100%;aspect-ratio:960/720;border:1px solid var(--edge);border-radius:30px;overflow:hidden;box-shadow:0 12px 40px rgba(0,40,90,.18);backdrop-filter:blur(7px)}
+.cv{position:absolute;left:0;top:0;width:958px;height:718px;transform-origin:0 0;overflow:hidden;
+  background-color:rgba(248,248,246,.78);
+  background-image:linear-gradient(90deg,rgba(205,205,205,.8) 1px,transparent 1px),linear-gradient(rgba(205,205,205,.8) 1px,transparent 1px);
+  background-size:47.9px 47.866px;background-position:9.08px 1.9px}
+.track{display:flex;width:2874px;height:100%;transition:transform .75s cubic-bezier(.7,0,.2,1)}
+.sec{position:relative;flex:0 0 958px;height:718px}
+.hint{position:absolute;left:28px;top:664px;max-width:300px;font-size:13px;line-height:1.35;color:#7a7972}
+
+/* home */
+/* background: product metric names drift up the sides, faint and slightly blurred, but still readable */
+.mtx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.mtx span{position:absolute;top:100%;font:400 var(--s)/1 var(--px);letter-spacing:0;text-transform:uppercase;color:#a8a8a2;white-space:nowrap;opacity:0;filter:blur(var(--b));animation:fly var(--d) linear var(--dl) infinite}
+/* a word flies during the first third of its cycle and waits hidden for the rest, so only ~3 per side are on screen at once */
+/* they fade out before reaching the headline band at the top, so they never sit on the title */
+@keyframes fly{0%{top:102%;opacity:0}4%,29%{opacity:var(--o)}33.3%,100%{top:-8%;opacity:0}}
+.home>:not(.mtx){position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.mtx span{animation:none;top:var(--y);opacity:var(--o)}}
+.home{text-align:center;padding-top:96px}
+.home h1{margin:0;font:400 80px/80px var(--px);letter-spacing:-1px;text-transform:uppercase;color:var(--ink)}
+.home h1 b{font-weight:400;color:var(--pink)}
+.home h1 span{display:block}
+#tw{min-height:1em;white-space:pre}
+#tw i{display:inline-block;width:.09em;height:.72em;margin-left:.04em;vertical-align:-.02em;background:var(--pink);animation:caret 1s steps(1) infinite}
+#tw.busy i{animation:none}
+@keyframes caret{50%{opacity:0}}
+.stk{width:437px;height:246px;margin:20px auto;display:grid;place-items:center;perspective:700px}
+.stk .tg{position:relative;width:347px;height:252.6px;container-type:inline-size;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;filter:drop-shadow(0 10px 18px rgba(0,40,90,.18))}
+.stk .tg img{display:block;width:100%;height:100%}
+/* a card that flips over bottom-to-top on hover to show the name on its back */
+.tcard,.tfront{position:relative;height:100%}
+/* hand scanner: replaces the cursor over the card; a click scans the card and swaps its text for the name */
+.scanner{position:fixed;left:0;top:0;width:66px;height:100px;margin:-22px 0 0 -64px;pointer-events:none;z-index:45;opacity:0;scale:.6;transform-origin:64px 22px;transition:opacity .15s,scale .2s cubic-bezier(.3,1.5,.5,1);filter:drop-shadow(0 6px 8px rgba(60,0,30,.28))}
+.scanner.on{opacity:1;scale:1}
+.scanner img{display:block;width:100%;height:100%;transform-origin:45% 85%}.scanner.zap img{animation:recoil .32s ease-out}
+@keyframes recoil{30%{rotate:-9deg}}
+/* entering from the right half: the scanner is mirrored so it points left, hotspot on its left edge */
+.scanner.fl{margin-left:-2px;transform-origin:2px 22px}
+.scanner.fl img{scale:-1 1;transform-origin:55% 85%}.scanner.fl.zap img{animation-name:recoilF}
+@keyframes recoilF{30%{rotate:9deg}}
+.scanner.fl::after{left:-10px}
+.scanner.fl .sctip{left:auto;right:44px}.scanner.fl .sctip::after{left:auto;right:8px;rotate:45deg}
+.scanner::after{content:'';position:absolute;left:54px;top:4px;width:22px;height:36px;border-radius:50%;background:radial-gradient(#fff 15%,#ffe14a 40%,transparent 70%);opacity:0;z-index:1}.scanner.zap::after{animation:flash .35s ease-out}@keyframes flash{20%{opacity:1}}
+.sctip{position:absolute;left:44px;top:-54px;padding:6px 11px 7px;line-height:1.2!important;border:2.5px solid #1c1c1a;border-radius:12px;background:#1c1c1a;color:#fff;font:700 15px/1 var(--tx);letter-spacing:-.2px;white-space:nowrap;box-shadow:2px 3px 0 rgba(0,0,0,.18);transition:opacity .15s,scale .2s cubic-bezier(.3,1.6,.5,1);transform-origin:0 100%}
+.sctip::after{content:'';position:absolute;left:8px;top:100%;width:10px;height:10px;margin-top:-5px;background:#1c1c1a;border:2.5px solid #1c1c1a;border-width:0 2.5px 2.5px 0;border-bottom-right-radius:4px;rotate:45deg}
+.sctip .s2,.mscan b .s2{display:none}
+.scanner.done .sctip .s1,.stk:has(.tg.named) .mscan b .s1{display:none}
+.scanner.done .sctip .s2,.stk:has(.tg.named) .mscan b .s2{display:inline}
+.tg.scan,.tg.scan *{cursor:none!important}
+/* the scan itself: a pink laser line runs down the barcode, then the text changes */
+.tbeam{position:absolute;left:5%;right:5%;top:8%;height:3px;border-radius:3px;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,#ff2f7d 8%,#ff2f7d 92%,transparent);box-shadow:0 0 10px 3px rgba(255,47,125,.6)}
+.tg.zap .tbeam{animation:beam 1.1s ease-in-out}
+@keyframes beam{0%{top:8%;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:80%;opacity:0}}
+.tg.zap .tfront{animation:pop .4s ease-out 1.33s}
+@keyframes pop{40%{scale:1.035}}
+.stk .tg b span{grid-area:1/1;transition:opacity .25s,translate .3s cubic-bezier(.3,1.4,.5,1)}
+/* before the scan the card shows her name; the scan wipes the barcode and the role fills the whole card, stretched tall */
+.stk .tg .bcimg,.stk .tg .blank{transition:opacity .2s}.stk .tg .blank{position:absolute;inset:0} /* the barcode stays in flow: on phones it gives the card its height */
+.stk .tg .blank{opacity:0}.tg.named .blank{opacity:1}.tg.named .bcimg{opacity:0}
+.stk .tg b{transition:opacity .2s}.tg.named b{opacity:0}
+/* after the scan the line-art head turns into the colour one: same place and scale (eyes matched), hair cut off where the bars end; the role takes the name's spot */
+.big{position:absolute;inset:0;pointer-events:none}
+/* pink side: her real photo cut out and centred, a sticker with a white edge all round; her head pokes out above the card */
+/* her thought bubble sticks out past the card's top right corner and pops up after the photo */
+.big .bub{position:absolute;right:-21%;top:-9%;width:46%;aspect-ratio:530/510;opacity:0;scale:.3;transform-origin:10% 95%;transition:opacity .2s .6s,scale .45s cubic-bezier(.3,1.5,.5,1) .6s}
+.stk .tg .big .bub img{width:100%;height:100%}
+/* the thought is set in the same type as the line under the headline («і вже майже 3 роки…»): Fixel regular, tight tracking, 1.15 leading */
+.big .bub i{position:absolute;left:10%;right:12%;top:20%;height:34%;display:grid;place-content:center;text-align:center;font:400 3.7cqw/1.15 var(--tx);font-style:normal;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+.tg.named .big .bub{opacity:1;scale:1}
+@media (max-width:640px){.big .bub{right:-13%;width:52%}.big .bub i{font-size:4.4cqw}}
+.stk .tg .big .hd{position:absolute;left:50%;top:-10%;width:auto;height:86%;opacity:0;translate:-50% 8%;transition:opacity .3s ease,translate .5s cubic-bezier(.3,1.3,.5,1)}
+/* the name sits exactly where «ПРОДАКТ ДИЗАЙНЕРКА» is on the yellow side: same box and font as that line */
+.big em span{font-size:.7em}
+.big em{position:absolute;left:0;right:0;top:84.3%;display:grid;place-items:center;text-align:center;font:700 8.2cqw/1 var(--tx);font-style:normal;letter-spacing:.02em;color:#fff;white-space:nowrap;opacity:0;translate:0 35%;transition:opacity .25s .15s,translate .35s cubic-bezier(.3,1.4,.5,1) .15s}
+.tg.named .big .hd{opacity:1;translate:-50% 0}.tg.named .big em{opacity:1;translate:0 0}
+/* the scan flips the card over from the bottom up; at the half-turn it is edge-on and its face swaps to the pink side */
+.tg.turn .tcard{animation:flipup .45s cubic-bezier(.45,0,.25,1)}
+@keyframes flipup{0%{transform:perspective(700px) rotateX(0)}50%{transform:perspective(700px) rotateX(90deg)}50.01%{transform:perspective(700px) rotateX(-90deg)}100%{transform:perspective(700px) rotateX(0)}}
+@media (prefers-reduced-motion:reduce){.tg.turn .tcard{animation:none}}
+.stk .tg b .t1{font-size:.84em}
+.stk .tg b .t2{opacity:0;translate:0 40%;font-size:.7em}
+.tg.named b .t1{opacity:0;translate:0 -40%}.tg.named b .t2{opacity:1;translate:0 0}
+/* touch screens: no cursor, so the scanner floats beside the card with a "Скануй!" tip; a tap scans */
+.stk{position:relative}
+.mscan{display:none;position:absolute;left:calc(50% + min(160px,41%) - 16px);top:auto;bottom:14px;width:38px;height:58px;pointer-events:none;z-index:3;animation:float 2.6s ease-in-out infinite}
+.mscan img{display:block;width:100%;height:100%;scale:-1 1;transform-origin:55% 85%;filter:drop-shadow(0 10px 8px rgba(60,0,30,.25))}
+.mscan b{position:absolute;left:auto;right:-4px;translate:none;top:calc(100% + 4px);line-height:1.2!important;text-align:center;padding:4px 8px 5px;font-size:11px!important;border:2px solid #1c1c1a;border-radius:12px;background:#1c1c1a;color:#fff;font:700 15px/1 var(--tx);white-space:nowrap;box-shadow:2px 2px 0 rgba(0,0,0,.18);transition:opacity .2s}
+.mscan b::after{content:'';position:absolute;right:14px;bottom:100%;width:10px;height:10px;margin-bottom:-5px;rotate:225deg!important;background:#1c1c1a;border:2.5px solid #1c1c1a;border-width:0 2.5px 2.5px 0;border-bottom-right-radius:4px;rotate:45deg}
+@keyframes float{50%{translate:0 -8px}}
+.stk:has(.tg.zap) .mscan img{animation:recoilF .32s ease-out}
+
+@media (hover:none){.mscan{display:block}.stk.a{margin-bottom:34px}}
+@media (prefers-reduced-motion:reduce){.mscan,.stk:has(.tg.zap) .mscan img{animation:none}}
+@media (prefers-reduced-motion:reduce){.tg.zap .tbeam,.tg.zap .tfront,.scanner.zap img,.scanner.zap::after{animation:none}}
+.stk .tg b{position:absolute;left:0;right:0;top:84.3%;display:grid;place-items:center;text-align:center;font:700 8.2cqw/1 var(--tx);letter-spacing:.02em;color:#111;white-space:nowrap}
+.home p{margin:34px 0 0;font-size:20px;line-height:23px;letter-spacing:-.4px;color:#5a5954}
+
+/* cases */
+.cl{position:absolute;left:50%;top:50%;width:240px;translate:-50% -50%;margin:0;text-align:center;font:400 16px/1.3 var(--tt);letter-spacing:-.2px;color:#5a5954}
+.cl{white-space:nowrap}
+.cl b{display:block;margin-top:6px;font:600 20px/1.1 var(--tx);letter-spacing:-.2px;color:var(--ink)}
+.cl i{font-style:normal;opacity:0;animation:d1 1.8s steps(1) infinite}.cl i:nth-child(2){animation-name:d2}.cl i:nth-child(3){animation-name:d3}
+@keyframes d1{0%{opacity:0}20%,90%{opacity:1}}@keyframes d2{0%{opacity:0}40%,90%{opacity:1}}@keyframes d3{0%{opacity:0}60%,90%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.cl i{animation:none;opacity:1}}
+.case{position:absolute;left:calc(var(--x)*1px);top:calc(var(--y)*1px);width:286.4px;aspect-ratio:286.4/288.2;container-type:inline-size;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.case img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.case .bk{filter:drop-shadow(0 3.7px 9.3px rgba(0,0,0,.1))}
+.case em{position:absolute;left:0;right:0;top:29.5%;font:400 10.6cqw/1.25 var(--px);font-style:normal;text-transform:uppercase;color:var(--pink);letter-spacing:-.18cqw;transition:transform .35s}
+.case:hover,.case:focus-visible{transform:var(--hv);transition-duration:var(--hd,.45s);transition-timing-function:var(--he,cubic-bezier(.3,1.6,.5,1))}
+.case:hover em{transform:var(--hl)}
+.case:nth-child(1){--hv:translate(-10px,-14px) rotate(-5deg);--hl:rotate(3deg) scale(1.06)}
+.case:nth-child(2){--hv:translate(10px,-10px) rotate(4deg);--hl:rotate(-3deg) translateY(-3px);--hd:.55s;--he:cubic-bezier(.2,1.9,.4,1)}
+.case:nth-child(3){--hv:translateY(-18px) scale(1.04,.98);--hl:scale(1.12);--hd:.35s;--he:cubic-bezier(.4,2.2,.5,.9)}
+.case:nth-child(4){--hv:translate(6px,-8px) rotate(-3deg) skewX(-2deg);--hl:translateX(-4px) rotate(2deg);--hd:.6s;--he:cubic-bezier(.25,1.4,.4,1)}
+.case:active{transform:translateY(-4px) scale(.97)}
+/* desktop: suitcases scattered into the four corners around the centred label */
+.case:nth-child(1){rotate:-4deg}.case:nth-child(2){rotate:3deg}.case:nth-child(3){rotate:3deg}.case:nth-child(4){rotate:-3deg}
+.pk{position:absolute;inset:-40% 0 24% 0;overflow:hidden;pointer-events:none}
+.case .fw{clip-path:inset(70.2% 0 0 0)}
+.gr{position:absolute;left:50%;bottom:0;width:64cqw;height:54cqw;transform:translate(-50%,110%);transform-origin:50% 100%}
+.case .gr img{inset:auto;left:0;top:0;width:100%;height:auto;object-fit:initial;opacity:0}
+.gr[data-f="1"] .f1,.gr[data-f="2"] .f2,.gr[data-f="3"] .f3{opacity:1}
+
+/* about */
+.sec.about{overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain}
+.sec.about::-webkit-scrollbar{display:none}
+.more{position:absolute;left:50%;top:626px;translate:-50% 0;display:flex;align-items:center;gap:6px;padding:6px 4px 7px;background:none;border:0;box-shadow:none;font:500 14px/1 var(--tt);color:#32322e;transition:opacity .3s;cursor:var(--cur-p)}
+.more i{font-style:normal;display:inline-block;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{translate:0 4px}}
+.about.down .more{opacity:0;pointer-events:none}
+.life{position:absolute;left:0;top:710px;width:958px;padding-bottom:70px}
+/* a small fan of real photos, same square cards as the barcodes; opens the photo gallery */
+.strip i[data-gal="life"]:nth-child(2){z-index:2} /* real photos: the middle card lies on top of the side ones */
+.real{display:flex;flex-direction:column;align-items:center;gap:20px;padding-top:24px}
+.real .strip{cursor:var(--cur-p)}
+.real:hover .strip i{margin-right:-33px}
+.real .lb{rotate:-2deg}
+/* experience (from her CV): the last four jobs as rows, dates | company + role | three short points */
+.exp{padding:40px 120px 8px;text-align:left}
+.exp-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:18px}
+.exp h2{margin:0;font:400 48px/1 var(--px);letter-spacing:-.5px;text-transform:uppercase;color:var(--ink)}
+.exp-h span{font:400 13px/1 var(--tt);letter-spacing:.04em;text-transform:uppercase;color:#8a8982}
+@media (min-width:641px){.exp-h{justify-content:center}.exp-h span{display:none}.exp h2{text-align:center}}
+.exp ol{margin:0;padding:0;list-style:none}
+.job{display:grid;grid-template-columns:140px minmax(0,1fr) minmax(0,1.35fr);gap:20px;padding:36px 0}
+/* dates stacked: from on the first line, to on the second */
+.job time{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding-top:5px;font:400 13px/1.4 var(--tt);color:#8a8982}
+.job .now{color:var(--ink)}.job .now::before{content:'';display:inline-block;width:7px;height:7px;margin-right:5px;background:var(--pink);vertical-align:1px}
+.job h3{margin:0;font:500 22px/1.15 var(--tx);letter-spacing:-.5px;color:var(--ink)}
+.job h3 a{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:color .2s,text-decoration-color .2s}
+.job h3 a:hover,.job h3 a:focus-visible{color:var(--pink);text-decoration-color:currentColor}
+.job .role{display:block;margin-top:6px;font:400 11.5px/1.3 var(--tt);letter-spacing:.08em;text-transform:uppercase;color:#8a8982}
+.job ul{margin:0;padding:0;list-style:none;display:grid;gap:7px;font:400 15px/1.4 var(--tt);letter-spacing:-.1px;color:#5a5954}
+.job ul li{position:relative;padding-left:18px}
+/* square bullets in the yellow of her sweater */
+.job ul li::before{content:'';position:absolute;left:0;top:.5lh;width:6px;height:6px;translate:0 -50%;background:#f5c518}
+.job b{font-weight:500;color:var(--ink)}
+@media (max-width:640px){.exp{padding:0 0 8px}.exp h2{font-size:clamp(28px,8.5vw,40px)}.job{grid-template-columns:1fr;gap:8px;padding:20px 0}.job time{padding-top:0;flex-direction:row;flex-wrap:wrap;gap:0 4px}.job{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"h h" "r t" "u u";gap:6px 12px}.job>div{display:contents}.job h3{grid-area:h}.job .role{grid-area:r;align-self:baseline;margin-top:0}.job time{grid-area:t;align-self:baseline;justify-self:end;flex-wrap:nowrap;white-space:nowrap}.job ul{grid-area:u;margin-top:4px}.exp-h span{display:none}}
+.dock .swipe{position:absolute;left:50%;bottom:calc(100% + 12px);translate:-50% 0;margin:0;white-space:nowrap;pointer-events:none;font:400 12px/1.2 var(--tt);letter-spacing:.02em;color:#8a8982;background:rgba(248,248,246,.85);padding:4px 10px;border-radius:10px;opacity:0;transition:opacity .4s}.dock:has([data-go="home"][aria-current]) .swipe{opacity:1}.stage.end .dock .swipe{opacity:0}
+@media (min-width:641px){.dock .swipe{display:none}}
+.toend{display:none}@media (max-width:640px){.toend{display:block;margin:36px auto 8px;padding:12px 22px;border:1.5px solid var(--pink);border-radius:999px;background:transparent;color:var(--pink);font:500 15px/1 var(--tt);cursor:pointer}.toend span{display:inline-block;margin-left:4px;animation:nudgeU 1.6s ease-in-out infinite}}@keyframes nudgeU{50%{translate:0 -4px}}
+.dock .swipe span{display:inline-block;margin-left:4px;color:var(--pink);animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{translate:5px 0}}
+@media (prefers-reduced-motion:reduce){.dock .swipe span{animation:none}}
+/* education: accent pixel heading, then the list of places she learned from */
+.edu{padding:72px 120px 0;text-align:center}
+.edu h2{margin:0;font:400 48px/1 var(--px);letter-spacing:-.5px;text-transform:uppercase;color:var(--ink)}
+/* two justified rows: each certificate keeps its own proportions, widths share the row by aspect ratio */
+/* certificates: a strip the visitor flips through with the arrows, a swipe or a sideways scroll; it never moves by itself */
+.edw{position:relative;margin:20px -120px 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+/* the strip stands still until the pointer reaches it, then drifts left; certificates sit at different heights and sizes */
+.edl{display:flex;width:max-content;align-items:flex-start;margin:0;padding:18px 0 40px;list-style:none;text-align:left;will-change:transform}
+.edw{touch-action:pan-y;user-select:none}.edw img{-webkit-user-drag:none;pointer-events:none}.edw.drag,.edw.drag *{cursor:var(--cur-g)!important}
+.edl li{flex:none;height:var(--h);aspect-ratio:var(--a);margin:var(--t) 72px 0 0}
+.ea{position:absolute;top:calc(50% - 8px);translate:0 -50%;z-index:2;width:44px;height:44px;border-radius:50%;background:var(--paper);border:1px solid var(--edge);box-shadow:var(--sh);display:grid;place-items:center;color:#1f1f1f;transition:opacity .2s,scale .2s}
+.ea:hover{scale:1.08}.ea[disabled]{opacity:.3;pointer-events:none}
+.ea svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ea.pv{left:44px}.ea.nx{right:44px}
+.edl:empty{display:none}
+.ec{display:block;width:100%;height:100%;text-align:left;rotate:var(--r,0deg);transition:rotate .3s,translate .3s cubic-bezier(.3,1.5,.5,1)}
+.edl li:nth-child(odd) .ec{--r:-1.5deg}.edl li:nth-child(even) .ec{--r:1.5deg}
+.ec .im{display:block;width:100%;height:100%;border:5px solid #fff;border-radius:11px;background:#fff;overflow:hidden;box-shadow:0 1px 3px rgba(0,40,90,.18),0 8.6px 26px rgba(0,40,90,.18);transition:box-shadow .3s}
+.ec img{display:block;width:100%;height:100%;object-fit:contain;background:#fff}
+.ec b{display:block;margin-top:12px;font:600 17px/1.2 var(--tx);letter-spacing:-.3px;color:var(--ink)}
+.ec small{display:block;margin-top:4px;font:400 14px/1.35 var(--tt);color:#5a5954}
+.ec:hover,.ec:focus-visible{rotate:0deg;translate:0 -6px}
+.ec:hover .im{box-shadow:0 1px 3px rgba(0,40,90,.18),0 16px 32px rgba(0,40,90,.26)}
+.life .ld{margin:0;padding:0 120px;max-width:820px;font:400 18px/1.6 var(--tt);letter-spacing:-.2px;color:#5a5954}
+.life .ld span{display:inline-block;font-size:1.3em;line-height:1;vertical-align:-.15em;margin:0 1px}
+/* carousel: photos of different formats at different heights drift slowly left; hover pauses */
+.car{position:relative;margin-top:120px;height:380px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.car .tr{display:flex;width:max-content;animation:marq 80s linear infinite}
+.car:hover .tr,.car:focus-within .tr{animation-play-state:paused}
+.car .set{display:flex;align-items:flex-start;gap:22px;padding-right:22px}
+@keyframes marq{to{translate:-50% 0}}
+.car[hidden]{display:none!important} /* the photo strip is switched off; its photos still feed the gallery of the real-photo cards */
+@media (prefers-reduced-motion:reduce){.car{overflow-x:auto}.car .tr{animation:none}}
+.ph{position:relative;flex:none;width:calc(var(--w)*1px);height:calc(var(--h)*1px);margin-top:calc(var(--t)*1px);padding:0;border:5px solid #fff;border-radius:11px;background:#fff;box-shadow:0 1px 3px rgba(0,40,90,.18),0 8.6px 26px rgba(0,40,90,.18);overflow:hidden;transition:translate .3s cubic-bezier(.3,1.5,.5,1),scale .3s,box-shadow .3s}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ph:hover,.ph:focus-visible{translate:0 -8px;scale:1.03;z-index:5;box-shadow:0 1px 3px rgba(0,40,90,.18),0 16px 32px rgba(0,40,90,.26)}
+.ab{position:absolute;left:121px;top:49px;width:718px;height:528px}
+.facts{display:contents}
+.ab .me{position:absolute;left:275px;top:48px;width:168px;height:480px;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,40,90,.15))}
+.g{position:absolute;left:calc(var(--x)*1px);top:calc(var(--y)*1px);width:calc(var(--w)*1px);height:calc(var(--h)*1px);cursor:var(--cur-p);touch-action:none;user-select:none;transition:scale .25s}
+.g:hover{scale:1.03}
+.g.drag{cursor:var(--cur-g);z-index:9;scale:1.06}
+.w{position:absolute;left:calc(var(--x)*1px);top:calc(var(--y)*1px);width:calc(var(--w)*1px);height:calc(var(--h)*1px);display:flex;align-items:center;justify-content:center}
+.w>*{flex:none;rotate:calc(var(--r,0)*1deg)}
+.w img{display:block;pointer-events:none}
+.g:not(.drag):hover .w>:not(.strip):not([data-zoom]){animation:wig .6s ease-in-out}
+@keyframes wig{0%,100%{rotate:calc(var(--r,0)*1deg)}25%{rotate:calc(var(--r,0)*1deg + 5deg);translate:0 -3px}60%{rotate:calc(var(--r,0)*1deg - 3deg)}}
+.lb{background:var(--paper);border:1px solid var(--edge);border-radius:8px;box-shadow:var(--sh);padding:6px 7px;font-family:var(--tt);font-size:16px;line-height:1.05;letter-spacing:-.3px;color:#32322e;white-space:pre;text-align:center}
+.ds{filter:drop-shadow(0 8px 14px rgba(0,40,90,.2))}
+.crop{position:relative;overflow:hidden}
+.crop img{position:absolute;top:0;height:100%;max-width:none}
+.photo{border:4.32px solid #fff;border-radius:8.64px;box-shadow:0 8.6px 26px rgba(0,40,90,.18);overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+[data-zoom]{pointer-events:auto!important}
+.g.fz,.g.fz *{cursor:none}
+.g.fz:hover{scale:none}
+.g.fz.drag{scale:1.04}
+@property --p{syntax:'<length>';inherits:true;initial-value:26px}
+.nt{--p:26px;position:relative;width:158.4px;filter:drop-shadow(0 .85px 1.3px rgba(0,40,90,.18)) drop-shadow(0 8px 16px rgba(0,40,90,.14))}
+.nb{font-family:var(--tt);background:var(--pink);border:4.5px solid #fff;border-radius:13px;padding:8px 4px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;text-align:center;
+  position:relative;clip-path:polygon(0 100%,0 max(0px,calc(var(--p) - var(--w,999px))),max(0px,calc(100% - var(--p))) max(0px,calc(var(--p) - var(--w,999px))),min(100%,calc(100% - var(--p) + var(--h,999px))) min(100%,var(--p)),min(100%,calc(100% - var(--p) + var(--h,999px))) 100%)}
+.nb::after{content:'';position:absolute;right:-4.5px;top:-4.5px;width:var(--p);height:var(--p);border-radius:max(0px,min(calc((var(--p) - 30px)*.35),16px)) 0 max(0px,min(calc((var(--p) - 30px)*.35),16px)) 0;background:linear-gradient(45deg,transparent calc(50% - 5px),#fff calc(50% - 5px))}
+.nb p{margin:0;display:flex;flex-direction:column;align-items:center;gap:2px;letter-spacing:-.76px;white-space:nowrap}
+.nb b{display:block;font:500 28px/20px var(--tt)}
+.nb small{display:block;font-size:14.5px;line-height:15px;letter-spacing:-.3px}
+.nb span{align-self:stretch;height:54px;box-sizing:border-box;padding-top:5px;display:grid;place-items:center;background:#fff;border-radius:8px;font:400 48px/1 var(--px);color:#000;text-box:trim-both cap alphabetic}
+/* #round-corners softens the flap's polygon tips: they are the tag's own rounded corners, folded over */
+.curl{position:absolute;right:0;top:0;width:var(--p);height:var(--p);cursor:var(--cur-p);touch-action:none;filter:url(#round-corners) drop-shadow(-2px 3px 2.5px rgba(0,30,60,.22))}
+/* the folded-back flap: the cut corner mirrored over the fold line, trimmed to the card's real size */
+.curl::after{content:'';position:absolute;inset:0;--m:max(0px,calc(var(--p) - var(--w,999px)));--n:min(var(--p),var(--h,999px));
+  /* the peeled part rolls up instead of lying flat: only a strip of width --s next to the fold shows its back */
+  --s:min(var(--p),calc(18px + var(--p)*.4));
+  clip-path:polygon(var(--m) var(--m),0 max(var(--m),var(--s)),min(var(--n),calc(var(--p) - var(--s))) 100%,var(--n) 100%,var(--n) var(--n));
+  border-radius:max(0px,min(calc((var(--p) - 30px)*.35),16px)) 0 max(0px,min(calc((var(--p) - 30px)*.35),16px)) min(calc(var(--p)*.2),26px);
+  background:linear-gradient(45deg,#cfcfcf calc(50% - var(--s)*.707),#f3f3f3 calc(50% - var(--s)*.5),#fff calc(50% - var(--s)*.3),#ececec 49.6%,transparent 50%)}
+.curl::before{content:'';position:absolute;inset:-12px -12px -6px -6px}
+/* idle: the corner twitches, then the sticker peels far enough to show the whole "Я — продакт дизайнерка" underneath, holds, and sticks back */
+.nt.idle{animation:peek-corner 7s ease-in-out infinite}
+.nt.idle .under{visibility:visible}
+@keyframes peek-corner{0%,100%{--p:26px}6%{--p:40px}10%{--p:30px}14%{--p:36px}18%{--p:26px}
+  32%{--p:150px;animation-timing-function:cubic-bezier(.3,1.3,.5,1)}52%{--p:144px}64%{--p:26px;animation-timing-function:cubic-bezier(.3,1.5,.5,1)}}
+.nt.back{transition:--p .55s cubic-bezier(.3,1.45,.5,1)}
+.nt.peeling .curl{cursor:var(--cur-g)}
+.under{position:absolute;inset:0;border-radius:13px;background:#fff7fb;border:1.5px dashed #e7a3c0;display:flex;justify-content:flex-end;align-items:flex-start;padding:7px 8px;text-align:right;font:500 13px/1.1 var(--tt);letter-spacing:-.3px;color:var(--pink)}
+.nt .under{visibility:hidden}.nt.peeling .under,.nt.back .under{visibility:visible}
+.under small{display:block;font:400 11px/1.3 var(--tt);color:#9a6a80;letter-spacing:0;margin-top:4px}
+.strip{display:flex;transition:translate .4s cubic-bezier(.3,1.4,.5,1)}
+.strip i{flex:none;width:88px;height:88px;margin-right:-43px;display:grid;place-items:center;cursor:var(--cur-p);position:relative;transition:margin .4s cubic-bezier(.3,1.4,.5,1),translate .3s,scale .3s}
+.strip i:last-of-type{margin-right:0!important}
+/* count badge: how many photos open behind the fan */
+.strip{position:relative}
+/* "+N more": overlaps the right edge of the last card a little, centred on the cards' height */
+.cnt{position:relative;align-self:center;flex:none;margin-left:-16px;z-index:6;min-width:32px;height:32px;padding:4px 7px 0;border:3px solid #fff;border-radius:16px;background:var(--pink);color:#fff;font:400 20px/1 var(--px);display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,40,90,.25);pointer-events:none}
+.g:not(.drag):hover .strip i{margin-right:-33px}
+.strip i:hover,.strip i:focus-visible{translate:0 -14px;scale:1.1;z-index:5}
+.strip img{width:82px;height:82px;object-fit:cover;border:5.49px solid #fff;border-radius:11px;rotate:-4deg;box-shadow:0 1px 3px rgba(0,40,90,.18);transition:rotate .3s,box-shadow .3s}
+.strip i:hover img{rotate:0deg;box-shadow:0 10px 20px rgba(0,40,90,.25)}
+
+/* loupe: cartoon magnifier, the glass shows the whole scene enlarged */
+.lens{position:fixed;left:0;top:0;width:420px;height:398px;pointer-events:none;z-index:40;opacity:0;scale:.7;transform-origin:169.9px 166.6px;transition:opacity .15s,scale .25s cubic-bezier(.3,1.5,.5,1);filter:drop-shadow(0 14px 20px rgba(0,30,60,.3))}
+.lens.on{opacity:1;scale:1}
+.lens,.lens *{pointer-events:none!important}
+.lens .gl{position:absolute;left:68.1px;top:68.7px;width:203.6px;height:195.8px;border-radius:50%;overflow:hidden;background:#dfe9f2}
+.lens>img{position:absolute;inset:0;width:420px;height:398px}
+.lens .lz{position:absolute;left:0;top:0;transform-origin:0 0}
+.lz *{animation:none!important;transition:none!important}
+
+/* dock */
+.dock{bottom:-24px;gap:16px;padding:6px 10px 9px}
+.dock button{position:relative;width:56px;height:52px;border-radius:14px;display:grid;place-items:center;transition:background .2s}
+.dock button:hover{background:rgba(0,0,0,.05)}
+.dock img{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.dock button:hover img{transform:translateY(-4px) scale(1.12)}
+/* one light rail under all three tabs; the dark marker rides on it and slides to the active tab */
+.dock::before,.dock::after{content:"";position:absolute;left:30px;bottom:9px;height:3px;border-radius:2px;pointer-events:none}
+.dock::before{width:160px;background:rgba(28,28,26,.12)}
+.dock::after{width:16px;background:#1c1c1a;translate:var(--di,0px) 0;transition:translate .45s cubic-bezier(.3,1.25,.5,1)}
+.dock:has(button:nth-of-type(2)[aria-current])::after{--di:72px}
+.dock:has(button:nth-of-type(3)[aria-current])::after{--di:144px}
+@media (prefers-reduced-motion:reduce){.dock::after{transition:none}}
+.tip{position:absolute;left:50%;bottom:calc(100% + 12px);translate:-50% 8px;opacity:0;pointer-events:none;white-space:nowrap;background:#1f1f1f;color:#fef8ff;font-size:13px;font-weight:500;padding:6px 10px;border-radius:8px;transition:opacity .18s,translate .25s cubic-bezier(.3,1.6,.5,1)}
+.tip::after{content:"";position:absolute;left:50%;top:100%;translate:-50% -1px;border:5px solid transparent;border-top-color:#1f1f1f}
+.dock button:hover .tip,.dock button:focus-visible .tip{opacity:1;translate:-50% 0}
+
+/* overlays */
+.sheet,.lbx{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px}
+.sheet{background:rgba(20,30,50,.35)}
+.sheet[hidden],.lbx[hidden]{display:none}
+.card{width:min(420px,100%);background:#f8f8f6;border-radius:24px;padding:28px;box-shadow:0 20px 60px rgba(0,40,90,.3);text-align:center}
+.card h2{margin:0 0 8px;font:400 32px/1.05 var(--px);text-transform:uppercase;color:var(--pink)}
+.card p{margin:0 0 20px;color:#5a5954}
+.card button{background:#1f1f1f;color:#fef8ff;border-radius:12px;padding:12px 22px;font-weight:500;min-height:44px}
+.lbx{background:rgba(14,18,28,.82);backdrop-filter:blur(6px);grid-template-rows:1fr auto;gap:14px;padding:56px 72px 20px}
+.lbx figure{margin:0;display:grid;place-items:center;gap:10px;height:100%;min-height:0}
+.lbx figure img{max-width:100%;max-height:calc(100svh - 200px);border:6px solid #fff;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.4);animation:pop .3s cubic-bezier(.2,1.3,.4,1)}
+.lbx figcaption{color:#fef8ff;font-size:14px}
+.nv,.x{position:absolute;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;transition:background .2s}
+.nv:hover,.x:hover{background:rgba(255,255,255,.28)}
+.nv{top:50%;translate:0 -50%}.pv{left:14px}.nx{right:14px}.x{top:12px;right:14px}
+.nv svg,.x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.th{display:flex;gap:8px;justify-content:center;overflow-x:auto;padding:4px}
+.th button{flex:none;width:44px;height:60px;border-radius:8px;overflow:hidden;opacity:.5;border:2px solid transparent;transition:opacity .2s}
+.th button[aria-current]{opacity:1;border-color:#fff}
+.th img{width:100%;height:100%;object-fit:cover}
+@keyframes pop{from{opacity:0;scale:.92}}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 160%;opacity:0;z-index:30;background:#1f1f1f;color:#fef8ff;padding:10px 16px;border-radius:12px;font-size:14px;transition:translate .3s}
+.toast.show{translate:-50% 0;opacity:1}
+
+/* entrances */
+.on .a{animation:var(--an,rise) .6s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--i,0)*70ms + 150ms)}
+.case.a{--an:drop}.g.a{--an:slap}.stk.a{--an:slap}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes drop{from{opacity:0;transform:translateY(-70px) rotate(-6deg)}}
+@keyframes slap{from{opacity:0;transform:scale(1.25) rotate(-8deg)}}
+@keyframes sl{from{opacity:0;transform:translateX(calc(var(--dir,1)*48px))}}
+@media (prefers-reduced-motion:reduce){.on .a,.g:hover .w>*{animation:none!important}*{transition:none!important}}
+
+/* the end block: past the bottom of About the window slides up and away, leaving an empty block on the grass for the future main CTA; the dock moves to the top edge and the contacts + resume move to the bottom */
+.cta{position:absolute;inset:0;display:grid;place-items:center;opacity:0;translate:0 60px;pointer-events:none;transition:opacity .6s ease .2s,translate .85s cubic-bezier(.3,0,.2,1) .1s}
+.cta-in{width:fit-content;max-width:90%;display:grid;justify-items:stretch;translate:0 -9vh}
+.cta-m{margin:0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;font:400 clamp(28px,5.4vw,64px)/1 var(--px);letter-spacing:-.5px;text-transform:uppercase;color:var(--ink)}
+.cta-m a{color:inherit;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:6px;transition:color .2s,text-decoration-color .2s}
+.cta-m a:hover,.cta-m a:focus-visible{color:var(--pink);text-decoration-color:currentColor}
+.cp{position:relative;flex:none;display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid var(--edge);border-radius:14px;background:var(--paper);backdrop-filter:blur(10px);box-shadow:var(--sh);color:var(--ink);cursor:pointer;transition:scale .2s cubic-bezier(.3,1.5,.5,1),color .2s}
+.cp:hover,.cp:focus-visible{scale:1.08;color:var(--pink)}
+/* end block: heading in the pixel font, then the address as a button in the same style and height as the copy button */
+.cta-h{margin:0 0 36px;font:400 clamp(30px,4.6vw,58px)/1.05 var(--px);letter-spacing:-.5px;text-transform:uppercase;text-align:center;color:var(--ink)}
+.cta-m{font:inherit;gap:10px}
+/* the address button is exactly as wide as the heading's longer line; the copy button hangs to its right */
+.cta-m{position:relative;justify-content:center;flex-wrap:nowrap}
+.cta-m .cp{position:absolute;left:calc(100% + 10px);top:0;width:56px;height:56px;border-radius:16px}
+.cta-m .cta-mail{flex:1 1 auto;justify-content:center;display:inline-flex;align-items:center;height:56px;padding:0 20px;box-sizing:border-box;border:1px solid var(--edge);border-radius:16px;background:var(--paper);backdrop-filter:blur(10px);box-shadow:var(--sh);font:500 22px/1 var(--tx);letter-spacing:.01em;text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap;transition:scale .2s cubic-bezier(.3,1.5,.5,1),color .2s}
+.cta-m .cta-mail:hover,.cta-m .cta-mail:focus-visible{scale:1.04;color:var(--pink);text-decoration:none}
+/* the end block sits on a white window like the other sections; the big "aa" is inside it at the bottom edge, 60% visible */
+.cta{border:1px solid var(--edge);border-radius:30px;overflow:hidden;box-shadow:0 12px 40px rgba(0,40,90,.18);backdrop-filter:blur(7px);background-color:rgba(248,248,246,.78);background-image:linear-gradient(90deg,rgba(205,205,205,.8) 1px,transparent 1px),linear-gradient(rgba(205,205,205,.8) 1px,transparent 1px);background-size:calc(var(--w) / 20) calc(var(--w) / 20)}
+.cta-in{position:relative;z-index:1;translate:0 calc(var(--w) * -.11)}
+.cta-logo{position:absolute;left:50%;bottom:0;width:86%;height:auto;translate:-50% 40%;pointer-events:none}
+.biglogo{display:none}
+@media (max-width:640px){.cta{background-size:32px 32px}.stage.is-about .cta{padding:72px 16px calc(24vw + 28px)}.stage.is-about .cta-in{translate:none}}
+/* the contacts are the last part of «Про мене», in the same white window: scroll past the certificates and they come up; the big "aa" sits at the window's bottom edge, 60% visible. Bars stay where they are. The old separate end block is off. */
+#cta{display:none!important}
+.life{padding-bottom:0}
+.fin{position:relative;height:718px;margin-top:40px;display:grid;align-content:center;justify-content:center;padding-bottom:40px;overflow:hidden;--hf:54px}
+.fin-c .fin-h{margin-bottom:38px}
+.fin-c .fin-s{margin:0 0 34px;text-align:center;font:400 20px/1.2 var(--tt);color:#6f6f6f}
+.fin-c .fin-m{display:flex;flex-direction:column;align-items:center;gap:14px}
+.fin-c .fin-mail{flex:none;height:auto;padding:0;border:0;border-radius:0;background:none;backdrop-filter:none;box-shadow:none;font:500 calc(var(--hf)*.62)/1.1 var(--tx);letter-spacing:0;text-transform:none}
+.fin-c .fin-mail:hover,.fin-c .fin-mail:focus-visible{scale:1.02}
+.fin-c .fin-m .cp{position:relative;left:auto;top:auto;width:auto;height:40px;display:inline-flex;align-items:center;gap:12px;padding:4px 4px 4px 18px;box-sizing:border-box;border:0;border-radius:12px;background:var(--pink);backdrop-filter:none;box-shadow:none;color:#fff;font:500 14px/1 var(--tt);white-space:nowrap;transition:transform .2s}
+.fin-c .fin-m .cp:hover,.fin-c .fin-m .cp:focus-visible{scale:1;color:#fff;transform:translateY(-2px)}
+.fin-c .fin-m .cp-i{width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.fin-c .fin-m .cp svg{width:16px;height:16px;stroke:#fff;stroke-width:1.8}
+@media (max-width:640px){.fin-c .fin-h{margin-bottom:30px}.fin-c .fin-s{margin-bottom:28px;font-size:17px}.fin-c .fin-mail{font-size:5.6vw}.fin-c .fin-m{gap:12px}}
+.fin-f{position:absolute;left:48px;right:48px;bottom:58px;z-index:1;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font:400 16px/1 var(--tt);color:#6f6f6f}
+.fin-f>span{display:flex;align-items:center;gap:5px;white-space:nowrap}.fin-f>span:last-child{justify-content:flex-end}
+.fin-f a{display:inline-flex;align-items:center;gap:4px;color:inherit;text-decoration:none;transition:opacity .2s}
+.fin-top{display:inline-flex;align-items:center;gap:4px;padding:6px 8px;border:0;background:none;font:inherit;color:inherit;cursor:pointer;transition:opacity .2s}
+.fin-f a,.fin-top{transition:color .2s}.fin-f a:hover,.fin-top:hover{color:#1f1f1f}
+.fin-f .fl{width:15px;height:11px;border-radius:2px}.fin-f .ic-cc{width:20px;height:20px}.fin-f .ic-fg{width:10px;height:15px}
+@media (max-width:640px){.fin{padding-bottom:230px!important}.fin-f{left:14px;right:14px;bottom:104px;grid-template-columns:1fr;justify-items:center;gap:12px}.fin-top{order:-1}}
+html body .biglogo{display:block;left:0;width:calc(100vw * 490 / 479.1);max-width:none;z-index:0;translate:0 100%;transition:translate .8s cubic-bezier(.2,1,.3,1)}
+html body.fin-on .biglogo{translate:0 40%}
+.stage{z-index:1}
+.fin-c{width:fit-content;display:grid;justify-items:stretch;position:relative;z-index:1}
+.fin-h{margin:0 0 36px;font:400 var(--hf)/1.05 var(--px);letter-spacing:-.5px;text-transform:uppercase;text-align:center;color:var(--ink)}
+.fin-m{position:relative;display:flex}
+.fin-mail{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;height:calc(var(--hf)*1.2);padding:0 calc(var(--hf)*.5);border:1px solid var(--edge);border-radius:calc(var(--hf)*.3);background:var(--paper);backdrop-filter:blur(10px);box-shadow:var(--sh);font:500 calc(var(--hf)*.64)/1 var(--tx);letter-spacing:.01em;text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap;transition:scale .2s cubic-bezier(.3,1.5,.5,1),color .2s}
+.fin-mail:hover,.fin-mail:focus-visible{scale:1.04;color:var(--pink)}
+.fin-m .cp{position:absolute;left:calc(100% + var(--hf)*.2);top:0;width:calc(var(--hf)*1.2);height:calc(var(--hf)*1.2);border-radius:calc(var(--hf)*.3)}
+.fin-m .cp svg{width:calc(var(--hf)*.6);height:calc(var(--hf)*.6);stroke-width:1.6}
+.fin-logo{position:absolute;left:0;bottom:0;width:calc(100% * 490 / 479.1);max-width:none;height:auto;translate:0 40%;pointer-events:none}
+@media (max-width:640px){.stage .sec.about{padding-bottom:0}.fin{height:auto;min-height:calc(100svh - 140px);margin:56px -14px 0;padding:96px 14px 120px;align-content:center;--hf:6.5vw}.fin-h{margin-bottom:22px}.fin-m{gap:8px}.fin-mail{height:36px;padding:0 12px;border-radius:11px;font-size:3.7vw}.fin-m .cp{position:relative;left:auto;width:36px;height:36px;border-radius:11px}.fin-m .cp svg{width:18px;height:18px}}
+/* desktop: the address scales with the heading so it fills the button (heading-wide), and both buttons grow taller to match */
+@media (min-width:641px){.cta-in{--hf:clamp(30px,4.6vw,58px)}.cta-h{font-size:var(--hf)}
+ .cta-m .cta-mail{height:calc(var(--hf)*1.2);padding:0 calc(var(--hf)*.5);font-size:calc(var(--hf)*.64);border-radius:calc(var(--hf)*.3)}
+ .cta-m .cp{width:calc(var(--hf)*1.2);height:calc(var(--hf)*1.2);left:calc(100% + var(--hf)*.2);border-radius:calc(var(--hf)*.3)}.cta-m .cp svg{width:calc(var(--hf)*.6);height:calc(var(--hf)*.6);stroke-width:1.6}}
+@media (max-width:640px){.cta-h{font-size:6.5vw;margin-bottom:22px}.cta-m .cp{position:relative;left:auto;top:auto}.cta-m .cta-mail{height:36px;padding:0 12px;border-radius:11px;font-size:3.7vw}}
+.cp svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.cp-ok{position:absolute;left:50%;top:calc(100% + 8px);translate:-50% -4px;padding:5px 9px;border-radius:8px;background:var(--ink);color:#fff;font:500 12px/1 var(--tt);letter-spacing:0;text-transform:none;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,translate .2s}
+.cp.ok .cp-ok{opacity:1;translate:-50% 0}
+@media (max-width:640px){.cta-m{font-size:6.4vw}}
+.cta-ph{width:min(560px,100%);aspect-ratio:16/7;border:2px dashed rgba(255,255,255,.85);border-radius:30px;background:rgba(255,255,255,.08);display:grid;place-items:center;padding:16px;text-align:center;font:500 16px/1.3 var(--tt);color:#fff;text-shadow:0 1px 6px rgba(0,40,20,.45)}
+.win{transition:translate .85s cubic-bezier(.5,0,.2,1),opacity .6s ease .1s}
+.stage.end .win{translate:0 calc(-100% - 120px);opacity:0;pointer-events:none}
+.stage.end .cta{opacity:1;translate:0 0;pointer-events:auto}
+.top{transition:top .6s cubic-bezier(.7,0,.2,1),translate .6s cubic-bezier(.7,0,.2,1),opacity .45s}
+.dock{transition:none}
+/* the picture already sits at its bottom edge, so the end block zooms into the grass to bring more of it on screen */
+.bgimg{transform-origin:50% 100%;transition:background-position .35s cubic-bezier(.2,.8,.3,1),scale .9s cubic-bezier(.7,0,.2,1),filter .6s ease}
+body:has(.stage.end) .bgimg{background-position:center 100%;transition:background-position .9s cubic-bezier(.7,0,.2,1),filter .6s ease}
+/* the contacts bar slides up off the top and fades away while the end block comes in */
+.stage.end .top{translate:0 calc(-100% - 60px);opacity:0;pointer-events:none;transition:translate .7s cubic-bezier(.7,0,.2,1),opacity .2s .5s}
+.stage.end .dock{position:fixed;top:24px;bottom:auto}
+/* desktop: the end block is scrolled like a page, not switched: --ep (0..1) follows the wheel/trackpad, the window and the top bar go up as the end block comes up from below; let go halfway and it settles to the nearer side */
+@media (min-width:641px){
+ .stage .win,.stage.end .win{translate:0 calc(var(--ep,0) * -100vh);opacity:1;transition:translate .6s cubic-bezier(.25,.8,.3,1)}
+ .stage .cta,.stage.end .cta{translate:0 calc((1 - var(--ep,0)) * 100vh);opacity:1;transition:translate .6s cubic-bezier(.25,.8,.3,1)}
+ .stage .top,.stage.end .top{translate:0 calc(var(--ep,0) * -100vh);opacity:1;transition:translate .6s cubic-bezier(.25,.8,.3,1)}
+ .stage.drag .win,.stage.drag .cta,.stage.drag .top{transition:none}
+}
+/* a huge "aa" logo rises from the bottom edge of the screen and stays there, cut in half horizontally by the edge */
+.biglogo{position:fixed;left:50%;bottom:0;z-index:1;width:100vw;height:auto;translate:-50% 100%;pointer-events:none;transition:translate .8s cubic-bezier(.2,1,.3,1)}
+.stage.end~.biglogo{translate:-50% 50%;transition-delay:.25s}
+/* with the dock at the top, its tooltips open downwards */
+.stage.end .tip{bottom:auto;top:calc(100% + 12px)}
+.stage.end .tip::after{top:auto;bottom:100%;translate:-50% 1px;border-top-color:transparent;border-bottom-color:#1f1f1f}
+
+/* phones: one tab at a time, swipe sideways */
+.home p br.m{display:none}
+@media (max-width:640px){
+  body{place-items:start center}
+  /* both bars sit centred on the window's edge: the top bar on its top edge, the dock (67px tall, fixed 12px up) on its bottom edge */
+  .stage{--w:calc(100vw - 20px);margin:40px 0 46px}
+  .me-link b{display:none}
+  .win{aspect-ratio:auto;min-height:calc(100svh - 86px);touch-action:pan-y}
+  .cv{position:relative;width:auto;height:auto;min-height:inherit;transform:none!important;background-size:32px 32px;background-position:0 0}
+  .track{display:block;width:auto;transform:none!important}
+  .sec{display:none;height:auto;padding:56px 14px 84px}
+  .sec.on{display:block;animation:sl .4s ease-out}
+  .home{padding-top:72px}
+  /* home sits centred between the top bar (reaches ~30px into the window) and the fixed dock (~11px) */
+  .home.on{display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - 112px);padding:46px 14px 27px}
+  .home h1{font-size:clamp(34px,11vw,56px);line-height:1}
+  .stk{width:auto;height:auto;margin:24px 0}
+  .stk .tg{width:min(320px,82%);height:auto}
+  .home p{font-size:17px;line-height:1.35;margin-top:0}
+  .home p br.d{display:none}
+  .home p br.m{display:inline}
+  .mtx span{font-size:calc(var(--s)*.72)}
+  .cases.on{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-content:space-evenly;min-height:calc(100svh - 110px);padding-bottom:150px}
+  .case{position:relative;left:auto;top:auto;width:94%}
+  /* staggered, like suitcases dropped on the floor: the right column sits lower */
+  .case:nth-child(odd){justify-self:start;rotate:-3deg}
+  .case:nth-child(even){justify-self:end;translate:0 45%;rotate:3deg}
+  .case:nth-child(3){rotate:2deg}.case:nth-child(4){rotate:-2deg}
+  .cl{position:static;width:auto;translate:none;grid-column:1/-1;order:-1;font-size:15px;margin:4px 0 6px;text-align:center;white-space:normal}
+  .cl b{font-size:20px}
+
+  /* phones: name tag on the left, the girl from the waist up on the right, then the facts stack on top of each other as you scroll */
+  .ab{position:static;width:auto;height:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+  .ab .me{position:static;grid-column:2;grid-row:1;justify-self:center;width:min(190px,100%);height:auto;object-fit:contain} /* phones get me-m.webp: the girl cut along the hem of her yellow sweater, with the hand drawn in */
+  .ab>.g{grid-column:1;grid-row:1;justify-self:center;zoom:1}
+  /* clip instead of hidden: the window must not become a scroll box, or the sticky facts would not stick */
+  .win,.cv{overflow:clip}
+  .facts{grid-column:1/-1;grid-row:2;display:flex;flex-direction:row;align-items:center;gap:16px;margin:-40px -14px 0;padding:8px 14px 2svh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 14px;scrollbar-width:none;overscroll-behavior-x:contain}.facts::-webkit-scrollbar{display:none}
+  .facts .g{position:relative;left:auto;top:auto;flex:none;transition:none;scroll-snap-align:start;touch-action:pan-x pan-y}
+  /* even out the facts: each zone scaled so they read about the same size */
+  .facts .g:nth-child(1){zoom:1.1}.facts .g:nth-child(2){zoom:.76}.facts .g:nth-child(3){zoom:1.05;width:240px;height:172px}.facts .g:nth-child(3)>.w:first-child{left:75px;top:-52px;rotate:-90deg}.facts .g:nth-child(3)>.w:last-child{left:50px;top:100px}.facts .g:nth-child(4){zoom:.86}.facts .g:nth-child(5){zoom:1.04}.facts .g:nth-child(6){zoom:.66}
+  /* captions undo their zone's scale, so every caption stays the same size */
+  .facts .g:nth-child(1) .lb{zoom:.8}.facts .g:nth-child(2) .lb{zoom:1.158}.facts .g:nth-child(3) .lb{zoom:.838}.facts .g:nth-child(4) .lb{zoom:1.023}.facts .g:nth-child(5) .lb{zoom:.846}.facts .g:nth-child(6) .lb{zoom:1.333}
+  /* zones with an empty band on top stick higher, so what you see always stops ~24px from the top of the screen */
+
+  /* trim the empty band at the top of a sticker zone, so the 16px gap is what you actually see */
+
+  .sec.about{overflow:visible}
+  .more{display:none}
+  .life{position:static;width:auto;margin-top:32px;padding-bottom:0}
+  .edu{padding:60px 0 0}.sec.about{padding-bottom:32px}
+  .edu h2{font-size:clamp(28px,8.5vw,40px)}
+  .edw{margin:14px -14px 0}.edl{zoom:.7}
+  .ec b{font-size:15px}.ec small{font-size:12.5px}
+  .life .ld{padding:0;font-size:16px}
+  .car{margin:72px -14px 0;height:276px}
+  .car .tr{zoom:.72}
+  .g{position:relative;left:auto;top:auto;zoom:.88;cursor:var(--cur);touch-action:auto}
+  [data-zoom]{cursor:var(--cur-p)}
+  .hint{display:none}
+  .dock{position:fixed;bottom:12px}
+  .lbx{padding:56px 8px 16px}.nv{top:auto;bottom:84px;translate:none}
+  /* end block on phones: the window gives way to a screen-tall block on the grass; dock pinned to the top, contacts to the bottom */
+  .stage.end .win{display:none}
+  .cta{position:relative;inset:auto;display:none;min-height:calc(100svh - 86px);opacity:1;translate:none}
+  .stage.end .cta{display:grid;animation:rise .5s ease-out}
+
+  .stage.end .dock{position:fixed;top:12px;bottom:auto}
+  /* phones: the end block is no longer a mode switched by a gesture; on «Про мене» it simply follows the page, so a light ordinary scroll reaches it */
+  .stage.is-about .cta{display:grid;width:100%;opacity:1;translate:none;pointer-events:auto;min-height:calc(100svh - 120px);margin-top:16px;padding:72px 0 calc(23.4vw + 32px);align-content:center;box-sizing:border-box;animation:none}
+  .stage.is-about .cta-in{translate:none;max-width:100%}
+  .cta-m,.stage.is-about .cta-m{flex-wrap:nowrap;word-break:normal;gap:8px;font-size:4.8vw}
+  .cta-m .cp{width:36px;height:36px;border-radius:11px}.cta-m .cp svg{width:18px;height:18px}
+  body.cta-seen .biglogo{translate:-50% 50%}
+  /* phones, «Про мене»: the top bar stays pinned while reading; at the end block it slides up out of view and the dock rises to take its place */
+  .stage.is-about .top{position:fixed;top:12px}
+  /* the top bar slides straight up (no fade) */
+  body.cta-seen .stage.is-about .top{translate:0 calc(-100% - 40px);pointer-events:none;transition:translate .5s cubic-bezier(.6,0,.3,1)}
+  /* the dock takes the top bar's place; the dive-out / drop-in motion is done by the dock-swap script below */
+  body.cta-seen .stage.is-about .dock{bottom:calc(100% - 79px);transition:none}
+  body.cta-seen .stage.is-about .tip{bottom:auto;top:calc(100% + 12px)}
+  body.cta-seen .stage.is-about .tip::after{top:auto;bottom:100%;translate:-50% 1px;border-top-color:transparent;border-bottom-color:#1f1f1f}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="round-corners" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="b"/><feComponentTransfer in="b" result="m"><feFuncA type="linear" slope="14" intercept="-6"/></feComponentTransfer><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
+<div class="bgimg" aria-hidden="true"></div>
+
+<div class="stage">
+  <header class="bar top">
+    <a class="me-link" href="#home"><span class="ml-ico"><img class="lg" src="img/logo.svg" alt="логотип «aa»" width="59" height="28"></span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Анастасія Александрович, на головну</span></a>
+    <div class="ic">
+      
+      <a href="https://www.linkedin.com/in/anastasiia-aleksandrovych-ux-ui-designer/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="img/i-linkedin.svg" alt=""></a>
+      <a href="https://t.me/AnastasiiaAleksandrovych" target="_blank" rel="noopener" aria-label="Telegram"><img src="img/i-tg.svg" alt=""></a>
+      <a href="#" data-soon class="cv-link">резюме<span><img src="img/i-arrow.svg" alt=""></span></a>
+    </div>
+  </header>
+
+  <main class="win" id="win">
+    <div class="cv" id="cv"><div class="track" id="track">
+      <section class="sec home" id="s-home" data-v="home" aria-label="Головна"><div class="mtx" aria-hidden="true"></div>
+        <h1 class="a" aria-label="Я розумію мову юзерів та бізнесу, метрик та потреб, задач і рішень"><span aria-hidden="true">Я розумію мову</span><span id="tw" aria-hidden="true"><b>юзерів</b> та <b>бізнесу</b></span></h1>
+        <div class="stk a" style="--i:2"><div class="tg" id="tag" tabindex="0" role="button" aria-label="Наліпка «Продакт дизайнерка». Клікни, щоб дізнатись моє ім’я"><div class="tcard"><div class="tfront"><img class="bcimg" src="img/barcode3.webp" alt=""><img class="blank" src="img/barcode-pink.webp" alt=""><span class="big" aria-hidden="true"><img class="hd ol" src="img/me-ol.webp" alt=""><img class="hd" src="img/me-cut2.webp" alt=""><span class="bub"><img src="img/bubble.svg" alt=""><i>Добрий день!</i></span><em><span>АНАСТАСІЯ АЛЕКСАНДРОВИЧ</span></em></span><b><span class="t1">ПРОДАКТ ДИЗАЙНЕРКА</span><span class="t2">АНАСТАСІЯ АЛЕКСАНДРОВИЧ</span></b><i class="tbeam"></i></div></div></div><span class="mscan" aria-hidden="true"><img src="img/scanner.webp" alt=""><b><span class="s1">Скануй і<br>побачиш моє ім’я</span><span class="s2">Скануй і згадаєш<br>мою професію</span></b></span></div>
+        <p class="a" style="--i:3">вже майже 3 роки запитую<br class="m"> “Шоб шо?”<br class="d"> і “А шо якшо..?”<br class="m"> перед тим як дизайнити рішення</p>
+        
+      </section>
+
+      <section class="sec cases" id="s-cases" data-v="cases" aria-label="Кейси"></section>
+
+      <section class="sec about" id="s-about" data-v="about" aria-label="Про мене">
+        <div class="ab" id="ab">
+          <picture style="display:contents"><source media="(max-width:640px)" srcset="img/me2-m.webp"><img class="me a" src="img/me2.webp" alt="Ілюстрована Настя в жовтому светрі, рука на поясі"></picture>
+        </div>
+        <button class="more" id="more">більше про мене <i aria-hidden="true">↓</i></button>
+        <div class="life" id="life"><section class="exp" aria-labelledby="exp-t"><div class="exp-h"><h2 id="exp-t">Мій досвід в дизайні</h2><span>2024 — зараз</span></div><ol>
+<li class="job"><time><span>серп 2026 —</span> <span class="now">зараз</span></time><div><h3><a href="https://didacto.io/" target="_blank" rel="noopener">Didacto</a></h3><span class="role">Product Designer</span></div><ul><li><b>4 великі фічі</b> паралельно</li><li><b>3+ фічі</b> зібрала повністю в <b>Claude</b></li><li>Форма фідбеку для учнів: <b>100+ відгуків на місяць</b></li></ul></li>
+<li class="job"><time><span>вер 2025 —</span> <span>трав 2026</span></time><div><h3><a href="https://www.instagram.com/nadi.a.designer/" target="_blank" rel="noopener">Nadi A Team</a></h3><span class="role">UX/UI &amp; Web Designer</span></div><ul><li><b>9 сайтів</b> у різних нішах</li><li><b>1 B2B SaaS</b> продукт</li></ul></li>
+<li class="job"><time><span>лют 2025 —</span> <span>вер 2025</span></time><div><h3>Фриланс</h3><span class="role">UX/UI Designer</span></div><ul><li><b>12</b> проєктів</li><li><b>ChatGPT</b> і <b>Claude</b> у щоденній роботі</li></ul></li>
+<li class="job"><time><span>лип 2024 —</span> <span>лют 2025</span></time><div><h3><a href="https://sociala.com/" target="_blank" rel="noopener">Sociala</a></h3><span class="role">Product Designer</span></div><ul><li><b>7 ключових</b> юзер-флоу</li><li>Fake door з балансом: <b>+8% реєстрацій</b></li></ul></li>
+</ol><a href="#" data-soon class="exp-cv">переглянути резюме<span><img src="img/i-arrow.svg" alt=""></span></a></section><section class="edu" aria-labelledby="edu-t"><h2 id="edu-t">Я черпала знання дизайну тут:</h2><div class="edw"><ul class="edl" id="edl" aria-label="Сертифікати"></ul></div></section><div class="car" hidden><div class="tr"></div></div><section class="fin" aria-label="Контакти"><div class="fin-c"><h2 class="fin-h">А шо якшо я підсилю<br>твій <span style="color:var(--pink)">продукт</span>?</h2><p class="fin-s">напиши мені і перевіримо</p><div class="fin-m"><a class="fin-mail" href="mailto:aleksandrovychav@gmail.com">aleksandrovychav@gmail.com</a><button type="button" class="cp" id="cp">скопіювати цей довгий email<span class="cp-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg></span><span class="cp-ok">Скопійовано</span></button></div></div><footer class="fin-f"><span>© 2027 Анастасія Александрович <svg class="fl" viewBox="0 0 16 12" aria-label="Україна"><rect width="16" height="6" fill="#0057B7"/><rect y="6" width="16" height="6" fill="#FFD700"/></svg></span><button type="button" class="fin-top" id="totop">На старт <span aria-hidden="true">↑</span></button><span>Створено з <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude code <svg class="ic-cc" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.998 10.949H24V14.051H21V17.079H19.513V20H18V17.079H16.513V20H15V17.079H9V20H7.488V17.079H6V20H4.487V17.079H3V14.05H0V10.95H3V5H20.998V10.949ZM6 10.949H7.488V8.102H6V10.949ZM16.51 10.949H18V8.102H16.51V10.949Z" fill-rule="evenodd" clip-rule="evenodd" fill="#D97757"/></svg></a> та <a href="https://www.figma.com" target="_blank" rel="noopener">Figma <svg class="ic-fg" viewBox="0 0 10.6665 16.0003" aria-hidden="true"><path d="M2.66666 16.0003C4.13866 16.0003 5.33334 14.8057 5.33334 13.3337V10.667H2.66666C1.19467 10.667 0 11.8617 0 13.3337C0 14.8057 1.19467 16.0003 2.66666 16.0003Z" fill="#0ACF83"/><path d="M0 7.99967C0 6.52767 1.19467 5.33301 2.66666 5.33301H5.33334V10.6663H2.66666C1.19467 10.6663 0 9.47167 0 7.99967Z" fill="#A259FF"/><path d="M0 2.66666C0 1.19467 1.19467 0 2.66666 0H5.33334V5.33334H2.66666C1.19467 5.33334 0 4.13866 0 2.66666Z" fill="#F24E1E"/><path d="M5.33314 0H7.99982C9.47182 0 10.6665 1.19467 10.6665 2.66666C10.6665 4.13866 9.47182 5.33334 7.99982 5.33334H5.33314V0Z" fill="#FF7262"/><path d="M10.6663 7.99967C10.6663 9.47167 9.47169 10.6663 7.99969 10.6663C6.52769 10.6663 5.33301 9.47167 5.33301 7.99967C5.33301 6.52767 6.52769 5.33301 7.99969 5.33301C9.47169 5.33301 10.6663 6.52767 10.6663 7.99967Z" fill="#1ABCFE"/></svg></a></span></footer></section></div>
+      </section>
+    </div></div>
+  </main>
+  <section class="cta" id="cta" aria-label="Головна дія" inert><div class="cta-in"><h2 class="cta-h">Ваш продуктовий<br>дизайнер може бути тут</h2><div class="cta-m"><a class="cta-mail" href="mailto:aleksandrovychav@gmail.com">aleksandrovychav@gmail.com</a><button type="button" class="cp" id="cp0" aria-label="Скопіювати пошту"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><span class="cp-ok">Скопійовано</span></button></div></div><img class="cta-logo" src="img/logo.svg" alt="" aria-hidden="true"></section>
+
+  <nav class="bar dock" aria-label="Розділи сайту"><p class="swipe">Для кращого досвіду гортай убік <span aria-hidden="true">→</span></p>
+    <button data-go="home" aria-label="Головна"><img src="img/nav-home.webp" alt="" width="42" height="42"><span class="tip" aria-hidden="true">Головна</span></button>
+    <button data-go="cases" aria-label="Кейси"><img src="img/nav-cases.webp" alt="" width="36" height="29"><span class="tip" aria-hidden="true">Кейси</span></button>
+    <button data-go="about" aria-label="Про мене"><img src="img/avatar2.webp" alt="" width="40" height="40" style="object-fit:contain"><span class="tip" aria-hidden="true">Про мене</span></button>
+  </nav>
+</div>
+
+<img class="biglogo" src="img/logo.svg" alt="" aria-hidden="true">
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sh-t">
+  <div class="card"><h2 id="sh-t"></h2><p>Цей кейс ще пакується. Тут буде сторінка кейсу: задача, процес, рішення й результат.</p><button id="sh-x">Зрозуміло</button></div>
+</div>
+
+<div class="lbx" id="lbx" hidden role="dialog" aria-modal="true" aria-label="Галерея">
+  <figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure>
+  <div class="th" id="lbt"></div>
+  <button class="nv pv" id="lbp" aria-label="Попереднє фото"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="nv nx" id="lbn" aria-label="Наступне фото"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="x" id="lbx-x" aria-label="Закрити галерею"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div class="scanner" id="scanner" aria-hidden="true"><img src="img/scanner.webp" alt="" width="66" height="100"><b class="sctip"><span class="s1">Скануй і<br>побачиш моє ім’я</span><span class="s2">Скануй і згадаєш<br>мою професію</span></b></div>
+<div class="lens" id="lens" aria-hidden="true"><div class="gl"></div><img src="img/lens.webp" alt=""></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const cv=$('#cv'), win=$('#win'), track=$('#track'), mq=matchMedia('(max-width:640px)'), fine=matchMedia('(hover:hover) and (pointer:fine)');
+const scale=()=>win.clientWidth/958;
+
+/* scale the 958×718 canvas to the window */
+const fit=()=>{cv.style.transform=mq.matches?'':`scale(${scale()})`};
+const ro=new ResizeObserver(fit);ro.observe(win);mq.addEventListener('change',fit);
+
+/* cases */
+const cases=[['робиться',45,45],['скоро буде',625,60],['вже почала',70,385],['ще чучуть',605,375]];
+$('#s-cases').innerHTML=cases.map(([t,x,y],i)=>`<button class="case a" style="--x:${x};--y:${y};--i:${i}" data-t="${t}" aria-label="Кейс: ${t}">
+  <img class="bk" src="img/case-back.webp" alt=""><img src="img/case-front.webp" alt=""><em>${t}</em>
+  <span class="pk" aria-hidden="true"><span class="gr" data-f="1"><img class="f1" src="img/pk${i+1}.webp" alt="">${i%2?`<img class="f2" src="img/pk${i===1?4:2}.webp" alt="">`:''}</span></span><img class="fw" src="img/case-front.webp" alt=""></button>`).join('')+`<p class="cl">Я знаю, це схоже на зсув<br> дедлайнів 😅 але насправді <b>КЕЙСИ В ПРОЦЕСІ<span aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></b></p>`;
+
+[1,2,3,4].forEach(n=>{const im=new Image();im.src=`img/pk${n}.webp`;im.decode&&im.decode().catch(()=>{})});
+/* the girl peeks out of a suitcase: pops up, either looks surprised or glances one way then the other, hides */
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),T=(y,r)=>`translate(-50%,${y}%) rotate(${r}deg)`;
+$$('.case').forEach((c,i)=>{
+  /* every case has its own face: 1 surprised, 3 winks (both bounce); 2 glances right then left, 4 glances left then right (both tilt) */
+  const wow=i%2===0,gr=c.querySelector('.gr'),m=i%2?-1:1,rest='1';
+  gr.dataset.f=rest;
+  const kf=(wow?[[0,110,0],[.15,-12,0],[.23,0,0],[.33,-7,2*m],[.41,0,0],[.5,-5,-2*m],[.58,0,0],[.82,0,0],[.88,-5,0],[1,110,0]]
+               :[[0,110,0],[.14,-8,0],[.21,0,0],[.29,2,-5*m],[.46,2,-6*m],[.53,-14,0],[.61,0,5*m],[.8,0,6*m],[.86,-5,0],[1,110,0]])
+    .map(([o,y,r],k,a)=>({offset:o,transform:T(y,r),easing:k===a.length-2?'cubic-bezier(.5,0,.8,.4)':'cubic-bezier(.3,1.25,.5,1)'}));
+  let anim=null,state='idle',timers=[],n=0;
+  const clear=()=>{timers.forEach(clearTimeout);timers=[]};
+  /* hovers 1 and 2 always show her, then every other hover */
+  const play=auto=>{if(state==='show'||calm.matches||(!fine.matches&&auto!==true))return;
+    const D=2600,cur=state==='hide'?getComputedStyle(gr).transform:null;clear();if(anim)anim.cancel();
+    gr.dataset.f=rest;state='show';
+    anim=gr.animate(cur?[{transform:cur,offset:0},...kf.slice(2)]:kf,{duration:D,fill:'forwards'});
+    anim.onfinish=()=>{state='idle';anim=null};
+    timers=wow?[]:[setTimeout(()=>gr.dataset.f='2',.53*D)]};
+  const hide=()=>{if(state!=='show')return;clear();const cur=getComputedStyle(gr).transform;anim.cancel();state='hide';
+    anim=gr.animate([{transform:cur},{transform:T(110,0)}],{duration:260,easing:'cubic-bezier(.5,0,.8,.4)',fill:'forwards'});
+    anim.onfinish=()=>{state='idle';anim=null;gr.dataset.f=rest}};
+  c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')play()});
+  c.addEventListener('focus',()=>{if(c.matches(':focus-visible'))play()});
+  c.addEventListener('pointerleave',hide);c.addEventListener('blur',hide);
+  c._peek=()=>play(true);
+});
+/* phones have no hover: the girl peeks out of the cases by herself, one case after another */
+/* on arriving at Кейси the first girl pops out right away (on every screen), so nobody scrolls past an empty section; phones then keep going case after case */
+(()=>{const order=[0,1,3,2],sc=$('#s-cases');let k=0,t=null,iv=null;
+  const tick=()=>{if(document.hidden||!sc.classList.contains('on'))return;const c=$$('.case')[order[k++%4]];c&&c._peek&&c._peek()};
+  const arm=()=>{clearTimeout(t);clearInterval(iv);if(!sc.classList.contains('on'))return;k=0;t=setTimeout(()=>{tick();if(mq.matches)iv=setInterval(tick,3200)},700)};
+  new MutationObserver(arm).observe(sc,{attributes:true,attributeFilter:['class']});arm()})();
+if('IntersectionObserver' in window){const fn=document.querySelector('.fin');fn&&new IntersectionObserver(es=>{for(const e of es)document.body.classList.toggle('fin-on',e.isIntersecting)},{threshold:.35}).observe(fn)}
+
+/* galleries */
+const N=[1,2,3,4,5,6,7,8,9];
+const gal={
+  details:{title:'люблю помічати деталі',items:N.map(n=>`img/bc${n}-hi.webp`)},
+  stools:{title:'відновлення табурета',items:['img/stool1-hi.webp','img/stool2-hi.webp'],caps:['до','після']},
+  life:{title:'',items:[],caps:[]},
+  puzzle:{title:'складати пазли це моє',items:['img/puzzle-hi.webp']},
+  edu:{title:'',items:[1,2,3,4,5,6].map(n=>`img/cert${n}-hi.webp`),caps:[]}
+};
+/* education: certificates, newest first: [title, where and when] */
+const EDU=[['Product Design Expedition','учасниця, 8 лекцій · жовтень – листопад 2026'],['Product Design Process','Notice Little Things · серпень 2026'],
+  ['UI/UX Design Course','QUARTE Lab · 2025'],['UI/UX Designer','QALight IT School · січень – березень 2024'],
+  ['INT20H 2024: 1 місце','хакатон BEST Kyiv, Mobile Development'],['Dev Challenge XXI','фіналістка · 2024']];
+gal.edu.caps=EDU.map(([t])=>t);
+/* real proportions of each certificate (width / height); portraits in the first row, landscapes in the second */
+const EA=[639/800,565/800,600/800,800/565,800/564,2000/1414];
+/* display order: QALight goes last */
+const EO=[0,1,2,4,5,3];
+gal.edu.items=EO.map(i=>`img/cert${i+1}-hi.webp`);gal.edu.caps=EO.map(i=>EDU[i][0]);
+/* each certificate's height and drop from the top, so the strip looks scattered: [height, top offset] */
+const EP=[[260,0],[215,48],[245,16],[195,72],[225,30],[200,60]];
+/* two identical sets so the loop is seamless; the copy is hidden from screen readers and the tab order */
+$('#edl').innerHTML=[0,1].map(d=>EO.map((i,k)=>{const[t,s]=EDU[i];return `<li style="--a:${EA[i].toFixed(4)};--h:${EP[k][0]}px;--t:${EP[k][1]}px"${d?' aria-hidden="true"':''}><button class="ec" data-i="${k}"${d?' tabindex="-1"':` aria-label="Відкрити сертифікат: ${t}, ${s}"`}><span class="im"><img src="img/cert${i+1}.webp" alt="" loading="lazy"></span></button></li>`}).join('')).join('');
+/* the strip drifts left while the pointer is over it (always on touch screens); drag it, or scroll sideways, to move it by hand */
+(()=>{const ul=$('#edl'),wr=ul.parentElement,touch=matchMedia('(hover:none)');let x=0,hov=false,dr=null,moved=false,last=0;
+  const k=()=>mq.matches?.7:scale()||1,half=()=>ul.scrollWidth/2||1;
+  const wrapX=()=>{const h=half();while(x<=-h)x+=h;while(x>0)x-=h;ul.style.transform=`translateX(${x}px)`};
+  ul._nudge=d=>{x+=d;wrapX()};
+  /* the strip runs once its heading has scrolled into view and pauses while the pointer is over it */
+  const hd=$('#edu-t'),seen=()=>{const a=hd.getBoundingClientRect(),b=wr.getBoundingClientRect();return a.top<innerHeight&&b.bottom>0};
+  const tick=t=>{const dt=Math.min(64,t-(last||t));last=t;if(!hov&&!dr&&!calm.matches&&!document.hidden&&seen()){x-=dt*.035;wrapX()}requestAnimationFrame(tick)};requestAnimationFrame(tick);
+  wr.addEventListener('pointerenter',()=>hov=true);wr.addEventListener('pointerleave',()=>hov=false);
+  wr.addEventListener('pointerdown',e=>{if(e.button)return;dr={x0:e.clientX,x:x,id:e.pointerId};moved=false});
+  wr.addEventListener('pointermove',e=>{if(!dr)return;const dx=(e.clientX-dr.x0)/k();if(!moved&&Math.abs(dx)>5){moved=true;wr.classList.add('drag');try{wr.setPointerCapture(dr.id)}catch(_){}}if(moved){x=dr.x+dx;wrapX()}});
+  const up=()=>{dr=null;wr.classList.remove('drag')};wr.addEventListener('pointerup',up);wr.addEventListener('pointercancel',up);
+  /* a drag is not a click: do not open the certificate after dragging */
+  wr.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+})();
+/* life photos for the carousel: [photo number, width, height, top offset, alt] */
+const life=[[1,190,217,20,'На IT Arena 2025 з бейджем волонтерки'],[6,170,227,110,'На випускному «Будь»'],[5,200,200,0,'Працюю з ноутбуком прямо у ванні в саду'],
+  [9,165,293,60,'Серед лавандового поля в капелюсі'],[2,250,188,170,'З командою на виставці «Дизаріум» 2024, я в жовтому светрі'],[7,180,240,30,'Погляд крізь сторінки книжки'],
+  [4,170,227,140,'Задумливий портрет у помаранчевій куртці'],[8,190,253,10,'На оглядовому майданчику над водою'],[3,170,227,120,'Полароїд із книжкової зустрічі Sans Fiction, я в чорно-білій футболці'],
+  [10,180,240,40,'Сиджу на камені біля гірської річки']];
+const LC={1:'IT Arena 2025',2:'Дизаріум 2024',3:'Читаю книги з Sans Fiction',5:'Літо. Дедлайни. Спека.',6:'Випускний «Будь»'};
+gal.life.items=life.map(([n])=>`img/life${n}-hi.webp`);gal.life.caps=life.map(([n])=>LC[n]||'');
+/* two identical sets so the strip loops seamlessly; the copy is hidden from screen readers and the tab order */
+$('#life .tr').innerHTML=[0,1].map(d=>`<div class="set"${d?' aria-hidden="true"':''}>${life.map(([n,w,h,t,alt],i)=>`<button class="ph" data-i="${i}" style="--w:${w};--h:${h};--t:${t}"${d?' tabindex="-1"':` aria-label="Відкрити фото: ${alt}"`}><img src="img/life${n}.webp" alt="" loading="lazy"></button>`).join('')}</div>`).join('');
+
+/* about collage: groups in Figma coordinates, children as rotated boxes */
+const L=(x,y,w,h,r,t)=>`<div class="w" style="--x:${x};--y:${y};--w:${w};--h:${h}"><div class="lb" style="--r:${r}">${t}</div></div>`;
+const groups=[
+  [-35,-41,289,198,`<div class="w" style="--x:0;--y:59;--w:289;--h:120;justify-content:center"><div class="strip">${N.slice(0,3).map((n,i)=>`<i data-gal="details" data-i="${i}" role="button" tabindex="0" aria-label="Відкрити фото ${n} з 9"><img src="img/bc${n}.webp" alt=""></i>`).join('')}<b class="cnt" aria-hidden="true">+${N.length-3}</b></div></div>`+L(56,173,178,25,0,'люблю помічати деталі ✨')],
+  [-79,105,240,205,`<div class="w" style="--x:0;--y:0;--w:90;--h:205"><div class="crop ds" style="--r:6;width:80.65px;height:198.5px"><img src="img/kvas.webp" alt="Пляшка Львівського квасу" style="width:246.15%;left:-73.08%"></div></div>`+L(92,100,139.3,65,6,'мій напій літа -\nЛьвівський квас 😍')],
+  [512,442,218,160,`<div class="w" style="--x:0;--y:15;--w:218;--h:118;justify-content:center"><div class="strip">${[[0,1,'IT Arena 2025'],[2,5,'працюю з ноутбуком у ванні'],[4,2,'Дизаріум 2024']].map(([i,n,t])=>`<i data-gal="life" data-i="${i}" role="button" tabindex="0" aria-label="Відкрити фото: ${t}"><img src="img/life${n}.webp" alt=""></i>`).join('')}<b class="cnt" aria-hidden="true">+${life.length-3}</b></div></div>`+L(20,128,178,25,-2,'кілька фото з життя 📸')],
+  [568,211,218,217,`<div class="w" style="--x:46.2;--y:0;--w:171.6;--h:216.8"><img class="ds" src="img/printer.webp" alt="3D-принтер" style="--r:6;width:151.3px;height:202.1px;object-fit:contain"></div>`+L(0,103.4,129.6,54,6,'трошки друкую\nна 3Dпринтері 🧱')],
+  [546,0,229,247,`<div class="w" style="--x:.5;--y:0;--w:228.1;--h:211.9"><div class="photo" data-gal="puzzle" data-i="0" role="button" tabindex="0" aria-label="Відкрити фото пазла на весь екран" style="--r:-8;width:212px;height:152px"><img src="img/puzzle.webp" alt="Складений пазл з ілюстрованим Лондоном і Біг-Беном"></div></div>`+L(39.7,172.6,178.4,70.2,-8,'складати пазли це моє 👌')],
+  [-41,258,316,386,`<div class="w" style="--x:0;--y:125.6;--w:197.3;--h:260.1"><img class="ds" src="img/stool1.webp" alt="Табурет до відновлення" data-zoom="img/stool1-hi.webp" data-bw="1" data-bx="0" data-gal="stools" data-i="0" style="--r:-7.93;width:165.8px;height:239.5px;object-fit:cover"></div>
+   <div class="w" style="--x:93.3;--y:0;--w:212.2;--h:260.5"><div class="crop ds" data-zoom="img/stool2-hi.webp" data-bw="1.847" data-bx="-0.4235" data-gal="stools" data-i="1" style="--r:-12.65;width:165.9px;height:229.7px"><img src="img/stool2.webp" alt="Табурет після відновлення" style="width:184.7%;left:-42.35%"></div></div>
+   <div class="w" style="--x:48;--y:74.6;--w:72.1;--h:79.5"><div style="--r:24.03;width:50.06px;height:64.75px;position:relative"><img src="img/arrow1.svg" alt="" style="position:absolute;inset:-1.81% -2.34%;width:104.68%;height:103.62%"></div></div>
+   <div class="w" style="--x:113.5;--y:87.8;--w:24.2;--h:23.5"><div style="--r:24.03;width:18.8px;height:17.35px;position:relative"><img src="img/arrow2.svg" alt="" style="position:absolute;inset:-6.76% -6.24%;width:112.48%;height:113.52%"></div></div>`+L(185,236,116.3,68.1,-5.88,'обожнюю 🤟\nвідновлювати\nдерев’яні меблі')],
+  [375,201,158.4,116.3,`<div class="w" style="--x:0;--y:0;--w:158.4;--h:116.3"><div class="nt" style="--r:-4"><div class="under" aria-hidden="true"><div>Я — продакт<br>дизайнерка</div></div><div class="nb"><p><b>привіт</b><small>моє ім’я</small></p><span>Настя</span></div><i class="curl"></i></div></div>`]
+];
+/* the six fact stickers share a wrapper: invisible on desktop, a sideways carousel on phones; the name tag stays outside it */
+const gh=groups.map(([x,y,w,h,inner],i)=>`<div class="g a" style="--x:${x};--y:${y};--w:${w};--h:${h};--i:${i===6?0:i+2}">${inner}</div>`);/* the name tag lands first, the facts follow */
+$('#ab').insertAdjacentHTML('beforeend',`<div class="facts" aria-label="Факти про мене">${[0,4,1,3,2,5].map(i=>gh[i]).join('')}</div>`+gh[6]);/* phone order of the facts: details, puzzle, kvas, photos, printer, stools */
+/* phones: each fact sticks near the top and the next one slides over it; the one underneath fades away as it gets covered */
+
+
+/* lightbox */
+const lbx=$('#lbx'),lbi=$('#lbi'),lbc=$('#lbc'),lbt=$('#lbt');let cur=null,ci=0,lastFocus=null;
+const paint=()=>{const g=gal[cur];lbi.src=g.items[ci];lbi.alt=`${[g.title,g.caps&&g.caps[ci]].filter(Boolean).join(', ')||'Фото'}, фото ${ci+1}`;lbi.style.animation='none';lbi.offsetWidth;lbi.style.animation='';
+  lbc.textContent=[g.title,g.caps&&g.caps[ci],`${ci+1} / ${g.items.length}`].filter(Boolean).join(' · ');
+  [...lbt.children].forEach((b,i)=>i===ci?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))};
+const openGal=(k,i)=>{cur=k;ci=+i||0;lastFocus=document.activeElement;
+  lbt.innerHTML=gal[k].items.map((s,i)=>`<button data-i="${i}" aria-label="Фото ${i+1}"><img src="${s}" alt=""></button>`).join('');
+  lbx.hidden=false;lens.classList.remove('on');paint();$('#lbx-x').focus()};
+const step=n=>{const len=gal[cur].items.length;ci=(ci+n+len)%len;paint()};
+const closeGal=()=>{lbx.hidden=true;lastFocus&&lastFocus.focus&&lastFocus.focus()};
+$('#lbp').onclick=()=>step(-1);$('#lbn').onclick=()=>step(1);$('#lbx-x').onclick=closeGal;
+lbt.addEventListener('click',e=>{const b=e.target.closest('button');if(b){ci=+b.dataset.i;paint()}});
+lbx.addEventListener('click',e=>{if(e.target===lbx||e.target.tagName==='FIGURE')closeGal()});
+$('#life').addEventListener('click',e=>{const b=e.target.closest('.ph,.real [data-gal]');if(b)openGal('life',b.dataset.i);const c=e.target.closest('.ec');if(c)openGal('edu',c.dataset.i)});
+/* About scrolls; the trees behind the window slide from the middle of the picture down to the grass */
+const about=$('#s-about');
+const syncBg=()=>{if(document.querySelector('.stage.end'))return;let f=.5;if(views[idx]==='about'){const m=mq.matches?document.documentElement.scrollHeight-innerHeight:about.scrollHeight-about.clientHeight,t=mq.matches?scrollY:about.scrollTop;f=.5+.28*(m>0?Math.min(1,t/m):0);about.classList.toggle('down',t>30)}
+  let bl=5-(f-.5)*2.2,ov=0;
+  /* phones: the end block is part of the page, so as it scrolls in the picture slides to the grass and sharpens, like the desktop end view */
+  if(views[idx]==='about'){const ce=document.querySelector('.fin'),H=ce?ce.getBoundingClientRect().height*.8:0,m=mq.matches?document.documentElement.scrollHeight-innerHeight:about.scrollHeight-about.clientHeight,t=mq.matches?scrollY:about.scrollTop;if(H>0){const p=Math.max(0,Math.min(1,1-(m-t)/H));f+=(1-f)*p;bl+=(1.8-bl)*p;ov=p}}
+  document.documentElement.style.setProperty('--ov',ov.toFixed(3));document.documentElement.style.setProperty('--by',(f*100).toFixed(1)+'%');document.documentElement.style.setProperty('--bl',bl.toFixed(2)+'px')};
+about.addEventListener('scroll',syncBg,{passive:true});addEventListener('scroll',()=>{if(mq.matches)syncBg()},{passive:true});
+$('#more').addEventListener('click',()=>about.scrollTo({top:about.scrollHeight,behavior:'smooth'}));
+$$('.strip i').forEach(t=>t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGal(t.dataset.gal||'details',t.dataset.i)}}));
+$$('.photo[data-gal]').forEach(t=>t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGal(t.dataset.gal,t.dataset.i)}}));
+
+/* drag stickers (desktop); a press without movement is a click */
+let d=null,z=10,downT=null,moved=false;
+$$('.g').forEach(g=>{
+  g.addEventListener('pointerdown',e=>{downT=e.target;moved=false;if(mq.matches||e.button)return;
+    const m=(g.style.translate||'0px 0px').split(' ').map(parseFloat);
+    d={g,s:scale(),x0:e.clientX,y0:e.clientY,tx:m[0]||0,ty:m[1]||0};g.setPointerCapture(e.pointerId)});
+  g.addEventListener('pointermove',e=>{if(!d||d.g!==g)return;const dx=e.clientX-d.x0,dy=e.clientY-d.y0;
+    if(!moved&&Math.hypot(dx,dy)<5)return;
+    if(!moved){moved=true;g.classList.add('drag');g.style.zIndex=++z;lens.classList.remove('on')}
+    g.style.translate=`${d.tx+dx/d.s}px ${d.ty+dy/d.s}px`});
+  const end=()=>{if(d&&d.g===g){g.classList.remove('drag');d=null;if(moved)lz=null}};
+  g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);
+  g.addEventListener('click',()=>{if(moved)return;const t=downT&&downT.closest('[data-gal]');if(t&&g.contains(t))openGal(t.dataset.gal,t.dataset.i)});
+  g.addEventListener('dblclick',()=>{g.style.transition='translate .4s';g.style.translate='';setTimeout(()=>g.style.transition='',450)});
+});
+
+/* name tag: pull the curled corner to peel the sticker and read what is underneath */
+(()=>{const nt=$('.nt');if(!nt)return;const curl=nt.querySelector('.curl'),B=26;let st=null,peeled=false,hintT=0;
+  const size=()=>{if(!nt.offsetWidth)return;nt.style.setProperty('--w',nt.offsetWidth+'px');nt.style.setProperty('--h',nt.offsetHeight+'px')};size();
+  /* on phones About is hidden at load, so the card measures 0 and its clip would cut it: measure again whenever it is laid out */
+  new ResizeObserver(size).observe(nt);
+  try{peeled=localStorage.getItem('tagPeeled')==='1'}catch(_){}
+  /* the corner wiggles as a hint 1s after About opens, until the visitor has peeled it once */
+  const about=$('#s-about'),sync=()=>{clearTimeout(hintT);nt.classList.remove('idle');
+    if(about.classList.contains('on'))hintT=setTimeout(()=>{if(!st)nt.classList.add('idle')},1000)};
+  new MutationObserver(sync).observe(about,{attributes:true,attributeFilter:['class']});sync();
+  curl.addEventListener('pointerdown',e=>{e.stopPropagation();if(e.button)return;e.preventDefault();
+    curl.setPointerCapture(e.pointerId);nt.classList.remove('idle','back');nt.classList.add('peeling');
+    clearTimeout(hintT);st={x:e.clientX,y:e.clientY,s:mq.matches?1:scale()||1,max:nt.offsetWidth+nt.offsetHeight*.25};size();nt.style.setProperty('--p',B+'px')});
+  curl.addEventListener('pointermove',e=>{if(!st)return;
+    const v=((st.x-e.clientX)+(e.clientY-st.y))/st.s;
+    const pv=Math.max(B,Math.min(st.max,B+v*1.1));nt.style.setProperty('--p',pv+'px');
+    if(!peeled&&pv>70){peeled=true;try{localStorage.setItem('tagPeeled','1')}catch(_){}}});
+
+  const end=()=>{if(!st)return;st=null;nt.classList.remove('peeling');nt.classList.add('back');
+    nt.style.setProperty('--p',B+'px');setTimeout(()=>{if(st)return;nt.classList.remove('back');nt.style.removeProperty('--p');sync()},600)};
+  curl.addEventListener('pointerup',end);curl.addEventListener('pointercancel',end);
+  curl.addEventListener('click',e=>e.stopPropagation());
+})();
+
+/* loupe over the stools: a live copy of the scene, enlarged inside the glass */
+const lens=$('#lens'),gl=lens.querySelector('.gl'),Z=4.8,GX=101.8,GY=97.9,LX=169.9,LY=166.6;let lz=null;
+const build=()=>{lz=cv.cloneNode(true);lz.removeAttribute('id');lz.classList.add('lz');lz.style.transform='none';
+  lz.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+  lz.querySelectorAll('img').forEach(i=>{const h={'img/stool1.webp':'img/stool1-hi.webp','img/stool2.webp':'img/stool2-hi.webp'}[i.getAttribute('src')];if(h)i.src=h});
+  gl.replaceChildren(lz)};
+const fz=$('[data-zoom]').closest('.g');fz.classList.add('fz');
+let mx=0,my=0,raf=0;
+const place=()=>{raf=0;if(!lz)build();const s=scale(),r=cv.getBoundingClientRect(),x=(mx-r.left)/s,y=(my-r.top)/s,k=s*Z;
+  lz.style.transform=`translate(${GX-x*k}px,${GY-y*k}px) scale(${k})`;lens.style.transform=`translate(${mx-LX}px,${my-LY}px)`};
+const can=()=>fine.matches&&!mq.matches&&lbx.hidden&&!(d&&moved);
+fz.addEventListener('pointerenter',e=>{if(!can())return;mx=e.clientX;my=e.clientY;place();lens.classList.add('on')});
+fz.addEventListener('pointermove',e=>{if(!can()){lens.classList.remove('on');return}mx=e.clientX;my=e.clientY;lens.classList.add('on');if(!raf)raf=requestAnimationFrame(place)});
+fz.addEventListener('pointerleave',()=>lens.classList.remove('on'));
+
+/* floating metrics behind the home screen: alternate sides, random size, speed, start, opacity and blur */
+(()=>{const box=$('.mtx');if(!box)return;const R=(a,b)=>a+Math.random()*(b-a);
+  const W=['price','revenue','retention','UX','MAU/DAU','LTV','usability','CAC','churn rate','ARPU','UI','NPS','conversion','CTR','activation','engagement','MRR','time to value','stickiness','CSAT','AOV'];
+  /* every word moves at the same slow speed and the words on each side are evenly spaced in time, so they never overlap */
+  const n=Math.ceil(W.length/2),D=64*n/3;
+  box.innerHTML=W.map((w,i)=>{const j=i>>1,r=i%2,ph=(j+(r?.5:0))/n;
+    const X=[3,8,5,10,4,9,6,2,7,10,5]; /* only the outer gutters, so words pass beside the headline, never over it */
+    return `<span style="${r?'right':'left'}:${(X[(j+r*5)%X.length]+R(-1,1)).toFixed(1)}%;--s:${R(14,20).toFixed(0)}px;--d:${D}s;--dl:${(-ph*D).toFixed(1)}s;--o:${R(.4,.55).toFixed(2)};--b:${R(.4,.9).toFixed(2)}px;--y:${(96-ph*92).toFixed(0)}%">${w}</span>`}).join('')})();
+/* headline typewriter: types a phrase, erases it, types the next one */
+(()=>{const tw=$('#tw');if(!tw||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const P=[[['юзерів',1],[' та ',0],['бізнесу',1]],[['метрик',1],[' та ',0],['потреб',1]],[['задач',1],[' і ',0],['рішень',1]]];
+  const len=ph=>ph.reduce((a,[t])=>a+t.length,0);
+  const draw=(ph,n)=>{let h='',k=n;for(const[t,c]of ph){if(k<=0)break;const part=t.slice(0,k);k-=t.length;h+=c?`<b>${part}</b>`:part}tw.innerHTML=h+'<i></i>'};
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  (async()=>{let i=0;draw(P[0],len(P[0]));await wait(2600);
+    for(;;){const ph=P[i];tw.classList.add('busy');
+      for(let n=len(ph);n>=0;n--){draw(ph,n);await wait(40)}
+      i=(i+1)%P.length;const nx=P[i];await wait(350);
+      for(let n=1;n<=len(nx);n++){draw(nx,n);await wait(85+Math.random()*50)}
+      tw.classList.remove('busy');await wait(2400)}})()})();
+
+/* barcode tilt */
+const tag=$('#tag');
+$('#s-home').addEventListener('pointermove',e=>{if(tag.classList.contains('scan')){tag.style.setProperty('--rx','0deg');tag.style.setProperty('--ry','0deg');return}const r=tag.getBoundingClientRect(),px=(e.clientX-r.left-r.width/2)/r.width,py=(e.clientY-r.top-r.height/2)/r.height;
+  tag.style.setProperty('--ry',`${Math.max(-1,Math.min(1,px))*14}deg`);tag.style.setProperty('--rx',`${Math.max(-1,Math.min(1,-py))*12}deg`)});
+$('#s-home').addEventListener('pointerleave',()=>{tag.style.setProperty('--rx','0deg');tag.style.setProperty('--ry','0deg')});
+/* click to scan: over the card the cursor becomes a hand scanner; a click runs the laser and the text turns into the name */
+(()=>{const sc=$('#scanner'),fine=matchMedia('(hover:hover) and (pointer:fine)');let busy=false;
+  const scan=()=>{if(busy)return;busy=true;tag.classList.remove('zap');void tag.offsetWidth;tag.classList.add('zap');sc.classList.add('zap');
+    setTimeout(()=>{tag.classList.remove('turn');void tag.offsetWidth;tag.classList.add('turn')},1100);
+    setTimeout(()=>{const on=tag.classList.toggle('named');sc.classList.toggle('done',on);tag.setAttribute('aria-label',on?'Анастасія Александрович. Клікни, щоб побачити мою професію':'Наліпка «Продакт дизайнерка». Клікни, щоб дізнатись моє ім’я')},1325);
+    setTimeout(()=>{tag.classList.remove('zap','turn');sc.classList.remove('zap');busy=false},1700)};
+  tag.addEventListener('pointerenter',e=>{if(!fine.matches||e.pointerType!=='mouse')return;const r=tag.getBoundingClientRect();sc.classList.toggle('fl',e.clientX>r.left+r.width/2);sc.style.translate=`${e.clientX}px ${e.clientY}px`;tag.classList.add('scan');sc.classList.toggle('done',tag.classList.contains('named'));sc.classList.add('on')});
+  tag.addEventListener('pointermove',e=>{if(tag.classList.contains('scan'))sc.style.translate=`${e.clientX}px ${e.clientY}px`});
+  tag.addEventListener('pointerleave',()=>{if(!tag.classList.contains('scan'))return;tag.classList.remove('scan','named');sc.classList.remove('on','done');tag.setAttribute('aria-label','Наліпка «Продакт дизайнерка». Клікни, щоб дізнатись моє ім’я')});
+  tag.addEventListener('click',scan);
+  tag.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();scan()}});
+})();
+
+/* tabs: hash routing, sliding sideways */
+const views=['home','cases','about'];let idx=-1;
+const show=()=>{const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'home',n=views.indexOf(v);
+  track.style.setProperty('--dir',n>idx?1:-1);idx=n;
+  track.style.transform=`translateX(${-n*958}px)`;cv.scrollLeft=0;
+  $$('.sec').forEach(s=>{const on=s.dataset.v===v;s.classList.toggle('on',on);s.inert=!on});
+  stg.classList.toggle('is-about',v==='about');if(mq.matches)cta.inert=v!=='about';
+  $$('.dock button').forEach(b=>b.dataset.go===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  if(mq.matches)scrollTo({top:0});if(typeof syncBg==='function')syncBg()};
+/* end block: entered by scrolling past the bottom of About, left by scrolling back up or by any tab change */
+/* copy the e-mail address; falls back to a hidden field where the clipboard API is blocked */
+$('#cp').addEventListener('click',e=>{const b=e.currentTarget,m='aleksandrovychav@gmail.com',done=()=>{b.classList.add('ok');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('ok'),1400)},old=()=>{const t=document.createElement('textarea');t.value=m;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove();done()};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(m).then(done,old);else old()});
+const stg=$('.stage'),cta=$('#cta');
+let ep=0,snapT;
+const setEnd=on=>{on=false;ep=0;stg.style.setProperty('--ep',ep);if(stg.classList.contains('end')===on)return;stg.classList.toggle('end',on);cta.inert=!on;win.inert=on;stg.querySelector('.top').inert=on;
+  if(on){document.documentElement.style.setProperty('--by','100%');document.documentElement.style.setProperty('--bl','0px');if(mq.matches)scrollTo({top:0})}
+  else{syncBg();if(mq.matches&&views[idx]==='about')requestAnimationFrame(()=>{scrollTo({top:document.documentElement.scrollHeight});syncBg()})}};
+let ct=null;cta.addEventListener('touchstart',e=>{ct=e.touches[0]},{passive:true});
+cta.addEventListener('touchend',e=>{if(!ct)return;const dy=e.changedTouches[0].clientY-ct.clientY;ct=null;if(dy>60)setEnd(false)},{passive:true});
+const go=n=>{if(n<0||n>2){track.animate([{translate:'0'},{translate:`${n<0?28:-28}px`},{translate:'0'}],{duration:320,easing:'ease-out'});return}
+  setEnd(false);if(n!==idx)location.hash=views[n]};
+$$('.dock button').forEach(b=>b.addEventListener('click',()=>go(views.indexOf(b.dataset.go))));
+$('#totop').addEventListener('click',()=>{go(0);setTimeout(()=>{about.scrollTop=0;scrollTo(0,0)},450)});
+addEventListener('hashchange',show);show();
+
+/* wheel or trackpad: one gesture = one tab */
+let lock=false,acc=0,lockUntil=0,unl,scr=false,ov=0;
+/* a gesture = wheel events with no gap over 220ms; the trackpad's momentum after scrolling About to its bottom (or after opening/closing the end block) can never flip the end block, only a new gesture can */
+let wl=0,gid=0,blockG=-1;
+let mwl=0,mwo=0;
+addEventListener('wheel',e=>{if(!lbx.hidden||!sheet.hidden)return;
+  /* narrow windows scroll the page natively; past the bottom of About a little more scroll down opens the end block, a scroll up closes it */
+  if(mq.matches){const now=performance.now();if(now<mwl)return;
+    if(stg.classList.contains('end')){if(e.deltaY<-10){setEnd(false);mwl=now+700}return}
+    const se=document.scrollingElement;
+    if(views[idx]==='about'&&e.deltaY>0&&scrollY+innerHeight>=se.scrollHeight-2){mwo+=e.deltaY;if(mwo>160){mwo=0;setEnd(true);mwl=now+700}}else mwo=0;
+    return}
+  e.preventDefault();
+  /* a sideways gesture over the certificates flips them instead of changing tab */
+  const es=e.target.closest&&e.target.closest('.edl');if(es&&Math.abs(e.deltaX)>Math.abs(e.deltaY)){es._nudge&&es._nudge(-e.deltaX/scale());return}
+  const now=performance.now();if(now-wl>220)gid++;wl=now;clearTimeout(unl);unl=setTimeout(()=>{lock=false;acc=0;scr=false;ov=0},Math.max(200,lockUntil-now));
+  /* the end block follows the scroll: at the bottom of About scrolling down drags it up, in the end block scrolling up drags it back down */
+  if(views[idx]==='about'&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){const ab=$('#s-about'),dy=e.deltaY*(e.deltaMode===1?16:1),bottom=ab.scrollTop>=ab.scrollHeight-ab.clientHeight-1,isEnd=stg.classList.contains('end');
+    if(false){
+      ep=Math.max(0,Math.min(1,ep+dy/Math.max(420,innerHeight*.6)));stg.classList.add('drag');stg.style.setProperty('--ep',ep);
+      if(ep>=1&&!isEnd)setEnd(true);else if(ep<=0&&isEnd)setEnd(false);
+      clearTimeout(snapT);snapT=setTimeout(()=>{stg.classList.remove('drag');if(ep>0&&ep<1){const on=stg.classList.contains('end')?ep>.7:ep>.3;setEnd(on)}},160);
+      lock=false;acc=0;return}}
+  if(views[idx]==='about'&&Math.abs(e.deltaY)>Math.abs(e.deltaX)&&!lock&&!stg.classList.contains('end')){const ab=$('#s-about'),max=ab.scrollHeight-ab.clientHeight,dy=e.deltaY*(e.deltaMode===1?16:1);
+    if((dy>0&&ab.scrollTop<max-1)||(dy<0&&ab.scrollTop>0)){const st0=ab.scrollTop;ab.scrollTop+=dy/scale();scr=true;if(Math.abs(ab.scrollTop-st0)>.5){ov=0;blockG=gid;return}if(dy<0)return}
+    /* still scrolling down at the very bottom: no pause is needed, a little more scroll opens the end block */
+    if(scr){if(dy>0&&gid!==blockG){ov+=dy;if(ov>160){ov=0;scr=false;setEnd(true);blockG=gid;lock=true;acc=0;lockUntil=now+900}}return}}
+  if(gid===blockG&&Math.abs(e.deltaY)>Math.abs(e.deltaX))return;
+  if(lock)return;acc+=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+  if(Math.abs(acc)>30){const s=Math.sign(acc),vert=Math.abs(e.deltaY)>=Math.abs(e.deltaX);
+    /* at the bottom of About one more scroll down opens the end block; in the end block a scroll up closes it */
+    if(stg.classList.contains('end')){if(s<0){setEnd(false);blockG=gid}}else if(s>0&&vert&&views[idx]==='about'){setEnd(true);blockG=gid}else go(idx+s);
+    lock=true;acc=0;lockUntil=now+700}},{passive:false});
+
+/* swipe on touch screens */
+let t0=null;
+/* phones: a sideways swipe changes tab; so does a vertical swipe once the page is scrolled to its end (up at the bottom = next tab, down at the top = previous) */
+let top0=false,bot0=false;
+/* listens on the whole page so a swipe that starts on the certificate strip or the dock still counts; sideways swipes on the strips stay with the strips */
+let strip0=false;
+addEventListener('touchstart',e=>{if(!lbx.hidden||!sheet.hidden||stg.classList.contains('end')){t0=null;return}t0=e.touches[0];strip0=!!e.target.closest('.edl,.car,.facts');const se=document.scrollingElement;top0=scrollY<=1;bot0=scrollY+innerHeight>=se.scrollHeight-40},{passive:true});
+addEventListener('touchend',e=>{if(!t0)return;const t=e.changedTouches[0],dx=t.clientX-t0.clientX,dy=t.clientY-t0.clientY;t0=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){if(!strip0)go(idx+(dx<0?1:-1));return}
+  if(!mq.matches||Math.abs(dy)<36||Math.abs(dy)<Math.abs(dx)*1.2)return;
+  const se=document.scrollingElement,bot1=scrollY+innerHeight>=se.scrollHeight-40;
+  if(dy<0&&(bot0||bot1)){if(idx<2)go(idx+1)}else if(dy>0&&top0&&idx>0)go(idx-1)},{passive:true});
+/* phones: the big logo rises once the end block scrolls into view */
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{for(const e of es)document.body.classList.toggle('cta-seen',mq.matches&&e.isIntersecting&&stg.classList.contains('is-about'))},{threshold:.3}).observe(cta);
+let lt=null;
+lbx.addEventListener('touchstart',e=>{lt=e.touches[0]},{passive:true});
+lbx.addEventListener('touchend',e=>{if(!lt)return;const dx=e.changedTouches[0].clientX-lt.clientX;lt=null;if(Math.abs(dx)>40)step(dx<0?1:-1)},{passive:true});
+
+
+/* dock swap: when the dock moves between the bottom and the top of the screen, it dives out past its old edge and drops back in from the opposite one */
+(()=>{const dk=$('.dock'),still=matchMedia('(prefers-reduced-motion:reduce)');let last=null,an=null;
+  const place=()=>{const r=dk.getBoundingClientRect();return{r,up:r.top+r.height/2<innerHeight/2}};
+  const check=()=>{const p=place();
+    if(last&&p.up!==last.up&&!still.matches){const k=p.r.width/(dk.offsetWidth||1)||1,d0=(last.r.top-p.r.top)/k,
+        out=d0+(last.up?-(last.r.bottom+40):innerHeight-last.r.top+40)/k,inn=(p.up?-(p.r.bottom+40):innerHeight-p.r.top+40)/k;
+      an&&an.cancel();
+      an=dk.animate([{translate:`0 ${d0}px`,easing:'cubic-bezier(.55,0,.8,.4)'},{translate:`0 ${out}px`,offset:.42},{translate:`0 ${inn}px`,offset:.43,easing:'cubic-bezier(.2,.9,.3,1.12)'},{translate:'0 0'}],{duration:900})}
+    last=p};
+  const mo=new MutationObserver(()=>requestAnimationFrame(check));
+  mo.observe(document.body,{attributes:true,attributeFilter:['class']});mo.observe(stg,{attributes:true,attributeFilter:['class']});
+  addEventListener('resize',()=>{last=place()});requestAnimationFrame(()=>{last=place()})})();
+/* keys */
+addEventListener('keydown',e=>{
+  if(!lbx.hidden){if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);else if(e.key==='Escape')closeGal();return}
+  if(!sheet.hidden){if(e.key==='Escape')closeSheet();return}
+  if(e.target.closest('input,textarea'))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown')go(idx+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')go(idx-1)});
+
+/* case sheet + toast */
+const sheet=$('#sheet');
+$('#s-cases').addEventListener('click',e=>{const c=e.target.closest('.case');if(!c)return;$('#sh-t').textContent=c.dataset.t;sheet.hidden=false;$('#sh-x').focus()});
+const closeSheet=()=>{sheet.hidden=true};
+$('#sh-x').addEventListener('click',closeSheet);sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
+const toast=$('#toast');let tt;
+$$('[data-soon]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast.textContent='Тут буде справжнє посилання';toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),1800)}));
+}
+</script>
+</body>
+</html>
