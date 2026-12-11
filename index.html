@@ -438,7 +438,9 @@ a{color:inherit;text-decoration:none}
 .fin-top{display:inline-flex;align-items:center;gap:4px;padding:6px 8px;border:0;background:none;font:inherit;color:inherit;cursor:pointer;transition:opacity .2s}
 .fin-f a,.fin-top{transition:color .2s}.fin-f a:hover,.fin-top:hover{color:#1f1f1f}
 .fin-f .fl{width:15px;height:11px;border-radius:2px}.fin-f .ic-cc{width:20px;height:20px}.fin-f .ic-fg{width:10px;height:15px}
-@media (max-width:640px){.fin{padding-bottom:230px!important}.fin-f{left:14px;right:14px;bottom:104px;grid-template-columns:1fr;justify-items:center;gap:12px}.fin-top{order:-1}}
+@media (max-width:640px){.fin{padding-bottom:36px!important}.fin-f{position:relative;left:auto;right:auto;bottom:auto;margin-top:44px;grid-template-columns:1fr;justify-items:center;gap:12px}
+  /* phones, «Про мене»: room under the window so the big logo on the grass is not hidden behind it */
+  .stage.is-about{margin-bottom:calc(100vw * 229 / 479.1 * .6 + 10px)}.fin-top{order:-1}}
 html body .biglogo{display:block;left:0;width:calc(100vw * 490 / 479.1);max-width:none;z-index:0;translate:0 100%;transition:translate .8s cubic-bezier(.2,1,.3,1)}
 html body.fin-on .biglogo{translate:0 40%}
 .stage{z-index:1}
@@ -450,7 +452,7 @@ html body.fin-on .biglogo{translate:0 40%}
 .fin-m .cp{position:absolute;left:calc(100% + var(--hf)*.2);top:0;width:calc(var(--hf)*1.2);height:calc(var(--hf)*1.2);border-radius:calc(var(--hf)*.3)}
 .fin-m .cp svg{width:calc(var(--hf)*.6);height:calc(var(--hf)*.6);stroke-width:1.6}
 .fin-logo{position:absolute;left:0;bottom:0;width:calc(100% * 490 / 479.1);max-width:none;height:auto;translate:0 40%;pointer-events:none}
-@media (max-width:640px){.stage .sec.about{padding-bottom:0}.fin{height:auto;min-height:calc(100svh - 140px);margin:24px -14px 0;padding:40px 14px 120px;align-content:start;--hf:6.5vw}.fin-h{margin-bottom:22px}.fin-m{gap:8px}.fin-mail{height:36px;padding:0 12px;border-radius:11px;font-size:3.7vw}.fin-m .cp{position:relative;left:auto;width:36px;height:36px;border-radius:11px}.fin-m .cp svg{width:18px;height:18px}}
+@media (max-width:640px){.stage .sec.about{padding-bottom:0}.fin{height:auto;min-height:0;margin:24px -14px 0;padding:40px 14px 120px;align-content:start;--hf:6.5vw}.fin-h{margin-bottom:22px}.fin-m{gap:8px}.fin-mail{height:36px;padding:0 12px;border-radius:11px;font-size:3.7vw}.fin-m .cp{position:relative;left:auto;width:36px;height:36px;border-radius:11px}.fin-m .cp svg{width:18px;height:18px}}
 /* desktop: the address scales with the heading so it fills the button (heading-wide), and both buttons grow taller to match */
 @media (min-width:641px){.cta-in{--hf:clamp(30px,4.6vw,58px)}.cta-h{font-size:var(--hf)}
  .cta-m .cta-mail{height:calc(var(--hf)*1.2);padding:0 calc(var(--hf)*.5);font-size:calc(var(--hf)*.64);border-radius:calc(var(--hf)*.3)}
