@@ -1,0 +1,12 @@
+name: Preview trigger
+
+# A change on any branch other than main starts "Publish site and previews".
+on:
+  push:
+    branches-ignore: [main]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "A branch changed; previews will be republished."

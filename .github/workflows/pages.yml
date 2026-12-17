@@ -1,0 +1,79 @@
+name: Publish site and previews
+
+# Runs in the context of main, so the github-pages environment allows the deployment.
+on:
+  push:
+    branches: [main]
+  delete:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Preview trigger"]
+    types: [completed]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Assemble the site and branch previews
+        run: |
+          python3 - <<'PY'
+          import html, pathlib, re, shutil, subprocess
+          OUT = pathlib.Path('_site')
+          CLARITY = [re.compile(r'<script type="text/javascript">\s*\(function\(c,l,a,r,i,t,y\).*?</script>\n', re.S),
+                     re.compile(r'<script>\n/\* Clarity.*?</script>\n', re.S)]
+          def git(*args):
+              return subprocess.run(['git', *args], check=True, capture_output=True).stdout
+          def export(ref, dest):
+              dest.mkdir(parents=True, exist_ok=True)
+              subprocess.run(['tar', '-x', '-C', str(dest)], input=git('archive', ref), check=True)
+              shutil.rmtree(dest / '.github', ignore_errors=True)
+          shutil.rmtree(OUT, ignore_errors=True)
+          export('origin/main', OUT)
+          previews = []
+          for branch in git('for-each-ref', '--format=%(refname:strip=3)', 'refs/remotes/origin').decode().split():
+              if branch in ('main', 'HEAD'):
+                  continue
+              slug = re.sub(r'[^A-Za-z0-9._-]+', '-', branch).strip('-.') or 'branch'
+              dest = OUT / 'preview' / slug
+              export('origin/' + branch, dest)
+              for page in dest.rglob('*.html'):
+                  text = page.read_text(encoding='utf-8')
+                  for rx in CLARITY:
+                      text = rx.sub('', text)
+                  text = text.replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1)
+                  page.write_text(text, encoding='utf-8')
+              previews.append((branch, slug))
+          rows = ''.join(f'<li><a href="{s}/">{html.escape(b)}</a></li>' for b, s in sorted(previews)) or '<li>Поки немає жодної гілки, крім main.</li>'
+          (OUT / 'preview').mkdir(exist_ok=True)
+          (OUT / 'preview' / 'index.html').write_text(
+              '<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+              '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Чернетки дизайну</title>'
+              '<style>body{font:18px/1.6 system-ui,sans-serif;max-width:640px;margin:48px auto;padding:0 20px}</style></head>'
+              f'<body><h1>Чернетки дизайну</h1><ul>{rows}</ul><p><a href="../">← Справжній сайт</a></p></body></html>',
+              encoding='utf-8')
+          print('previews:', previews)
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
