@@ -578,7 +578,6 @@ body:has(.stage.end) .bgimg{background-position:center 100%;transition:backgroun
 @media (min-width:641px){.ab{left:153px;top:84px;scale:.82;transform-origin:50% 0}.ab .g{left:calc(var(--x)*1.12px + var(--w)*.06px - 43.08px)}.facts .g:nth-child(1){margin:-1px 0 0 30px}.facts .g:nth-child(2){margin:-16px 0 0 30px}.facts .g:nth-child(3){margin:21px 0 0 0px}.facts .g:nth-child(4){margin:41px 0 0 34px}.facts .g:nth-child(5){margin:32px 0 0 29px}.facts .g:nth-child(6){margin:71px 0 0 -30px}.more{top:560px}.life{left:32px;top:672px}}
 /* season + language switchers */
 .sw{display:flex;gap:2px;padding:4px;background:var(--paper);border:1px solid var(--edge);border-radius:14px;box-shadow:var(--sh);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.sw-d{position:fixed;top:24px;z-index:6}.sw-d.sw-l{left:24px}.sw-d.sw-r{right:24px}
 .sw button{position:relative;display:grid;place-items:center;min-width:36px;height:36px;padding:0 10px;border:0;border-radius:10px;background:none;font:500 13px/1 var(--tt);letter-spacing:.3px;color:#5a5954;cursor:var(--cur-p);transition:background .2s,color .2s}
 .sw-s button{font-size:18px;padding:0}
 .sw-g button{font:400 16px/1 var(--px);letter-spacing:0;padding-top:3px;padding-bottom:0}
@@ -594,13 +593,14 @@ body:has(.stage.end) .bgimg{background-position:center 100%;transition:backgroun
 /* seasons: backgrounds (autumn: art not drawn yet) */
 html[data-season=summer] .bgimg{background-image:url(img/bg.webp)}
 html[data-season=spring] .bgimg{background-image:url(img/bg-spring.webp)}
-/* desktop canvas: 1022×750 (64px wider, 32px taller than the 958×718 design; content keeps its size and sits centred) */
-@media (min-width:641px){.stage{--w:min(1024px,calc(100vw - 32px),calc((100svh - 120px) * 1024 / 752))}.win{aspect-ratio:1024/752}.cv{width:1022px;height:750px;background-position:41.08px 17.9px}.track{width:3066px}.sec{flex-basis:1022px;height:750px}.home{padding-top:112px}.hint{left:60px;top:696px}}
-/* mobile burger + drawer */
-.burger,.mnav{display:none}
+/* desktop canvas: 750 units tall, 1022–1200 units wide depending on the screen; each section keeps its 1022-unit layout centred (see lay() in the script) */
+@media (min-width:641px){.stage{--w:1024px;margin:44px 0}.win{aspect-ratio:auto;height:var(--h,752px)}.cv{width:var(--cw,1022px);height:750px;background-position:calc(41.08px + var(--pad,0px)) 17.9px}.track{width:auto;padding-left:var(--pad,0px);gap:calc(var(--pad,0px) * 2)}.sec{flex-basis:1022px;height:750px}.home{padding-top:112px}.hint{left:60px;top:696px}}
+/* burger + drawer: pages, language and season (all screen sizes) */
+.mnav{display:none}
 @media (max-width:640px){
 .top{gap:10px}.top .ic{gap:6px}
 @media (max-width:360px){.top{gap:6px;padding-left:6px}.top .ic{gap:4px}.top .ic a:not(.cv-link),.burger{width:36px!important}.top .cv-link{gap:8px!important;padding-left:12px!important}.top .lg{width:50px;height:auto}}
+}
 .burger{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:12px;background:#fff;color:#1f1f1f;cursor:var(--cur-p)}
 .burger svg,.mnav-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .mnav:not([hidden]){display:block;position:fixed;inset:0;z-index:50}
@@ -623,7 +623,6 @@ html[data-season=spring] .bgimg{background-image:url(img/bg-spring.webp)}
 .mnav .sw{box-shadow:none;background:#fff}
 .mnav .sw button[data-tip]::after{top:auto;bottom:calc(100% + 10px)}
 .mnav .sw-g button[data-tip]::after{right:auto;left:-4px}.mnav .sw-s button[data-tip]::after{left:auto;right:-4px}
-}
 @keyframes mns{from{translate:calc(100% + 20px) 0}}
 @keyframes mnf{from{opacity:0}}
 </style>
@@ -638,7 +637,7 @@ html[data-season=spring] .bgimg{background-image:url(img/bg-spring.webp)}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="round-corners" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="b"/><feComponentTransfer in="b" result="m"><feFuncA type="linear" slope="14" intercept="-6"/></feComponentTransfer><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
-<div class="sw sw-s sw-d sw-l" role="group" aria-label="Сезон"><button type="button" data-season="winter" aria-pressed="false" aria-label="Зима" title="Зима"><span aria-hidden="true">❄️</span></button><button type="button" data-season="spring" aria-pressed="false" aria-label="Весна" title="Весна"><span aria-hidden="true">🌸</span></button><button type="button" data-season="summer" aria-pressed="false" aria-label="Літо" title="Літо"><span aria-hidden="true">🍓</span></button><button type="button" data-season="autumn" aria-pressed="false" data-tip="Ще не намалювала" aria-label="Осінь — ще не намалювала"><span aria-hidden="true">🍁</span></button></div><div class="sw sw-g sw-d sw-r" role="group" aria-label="Мова"><button type="button" data-lang="en" aria-pressed="false" data-tip="Coming soon" aria-label="English — coming soon">EN</button><button type="button" data-lang="ua" aria-pressed="true" aria-label="Українська">UA</button></div><div class="mnav" id="mnav" hidden><div class="mnav-bg" data-close></div><aside class="mnav-p" role="dialog" aria-modal="true" aria-label="Меню">
+<div class="mnav" id="mnav" hidden><div class="mnav-bg" data-close></div><aside class="mnav-p" role="dialog" aria-modal="true" aria-label="Меню">
   <div class="mnav-h"><img src="img/logo-crisp.svg" alt="" width="59" height="28"><div><b>Анастасія Александрович</b><span>Продуктова дизайнерка</span></div><button type="button" class="mnav-x" data-close aria-label="Закрити меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <nav class="mnav-l" aria-label="Сторінки"><button type="button" data-nav="home"><img src="img/nav-home.webp" alt="" width="28" height="28">Головна</button><button type="button" data-nav="cases"><img src="img/nav-cases.webp" alt="" width="28" height="28">Кейси</button><button type="button" data-nav="about"><img src="img/avatar2.webp" alt="" width="28" height="28">Про мене</button></nav>
   <div class="mnav-s"><div class="mnav-row"><div class="sw sw-g  sw-r" role="group" aria-label="Мова"><button type="button" data-lang="en" aria-pressed="false" data-tip="Coming soon" aria-label="English — coming soon">EN</button><button type="button" data-lang="ua" aria-pressed="true" aria-label="Українська">UA</button></div></div><div class="mnav-row"><div class="sw sw-s  sw-l" role="group" aria-label="Сезон"><button type="button" data-season="winter" aria-pressed="false" aria-label="Зима" title="Зима"><span aria-hidden="true">❄️</span></button><button type="button" data-season="spring" aria-pressed="false" aria-label="Весна" title="Весна"><span aria-hidden="true">🌸</span></button><button type="button" data-season="summer" aria-pressed="false" aria-label="Літо" title="Літо"><span aria-hidden="true">🍓</span></button><button type="button" data-season="autumn" aria-pressed="false" data-tip="Ще не намалювала" aria-label="Осінь — ще не намалювала"><span aria-hidden="true">🍁</span></button></div></div></div>
@@ -712,7 +711,17 @@ html[data-season=spring] .bgimg{background-image:url(img/bg-spring.webp)}
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const cv=$('#cv'), win=$('#win'), track=$('#track'), mq=matchMedia('(max-width:640px)'), fine=matchMedia('(hover:hover) and (pointer:fine)');
-const scale=()=>win.clientWidth/1022;
+const scale=()=>win.clientHeight/750;
+/* desktop: the window fills the screen in proportion. Its height is what is left after the top bar and the dock (at most 125% of the design),
+   its width follows up to a 1.6 ratio; the 1022-unit layout of each section stays centred and the extra width is grid on both sides */
+let CW=1022;const stg0=document.querySelector('.stage');
+const lay=()=>{if(mq.matches){CW=1022;stg0.style.removeProperty('--w');stg0.style.removeProperty('--h');cv.style.removeProperty('--cw');cv.style.removeProperty('--pad');return}
+  const aw=innerWidth-2*Math.max(16,innerWidth*.04),ah=innerHeight-88;
+  const h=Math.max(300,Math.min(ah,aw*750/1022,750*1.25)),w=Math.min(aw,h*1.6);
+  CW=Math.round(w/h*750);
+  stg0.style.setProperty('--w',w+2+'px');stg0.style.setProperty('--h',h+2+'px');cv.style.setProperty('--cw',CW+'px');cv.style.setProperty('--pad',(CW-1022)/2+'px');
+  try{if(idx>=0)track.style.transform=`translateX(${-idx*CW}px)`}catch(e){}};
+lay();addEventListener('resize',lay);mq.addEventListener('change',lay);
 
 /* scale the 1022×750 canvas to the window */
 const fit=()=>{cv.style.transform=mq.matches?'':`scale(${scale()})`};
@@ -954,7 +963,7 @@ const show=()=>{const v=views.includes(location.hash.slice(1))?location.hash.sli
   /* phones: the old tab slides out sideways while the new one slides in, whichever way the swipe went */
   xfA.forEach(a=>a.finish());const prev=$('.sec.on'),pr=mq.matches&&idx>=0&&n!==idx&&prev&&!matchMedia('(prefers-reduced-motion:reduce)').matches?prev.getBoundingClientRect():null,dir=n>idx?1:-1;
   track.style.setProperty('--dir',n>idx?1:-1);idx=n;
-  track.style.transform=`translateX(${-n*1022}px)`;cv.scrollLeft=0;
+  track.style.transform=`translateX(${-n*CW}px)`;cv.scrollLeft=0;
   $$('.sec').forEach(s=>{const on=s.dataset.v===v;s.classList.toggle('on',on);s.inert=!on});
   stg.classList.toggle('is-about',v==='about');if(mq.matches)cta.inert=v!=='about';
   $$('.dock button').forEach(b=>b.dataset.go===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
@@ -1088,8 +1097,7 @@ const open=()=>{sync();mn.hidden=false;bt.setAttribute('aria-expanded','true');d
 const close=()=>{if(mn.hidden)return;mn.hidden=true;bt.setAttribute('aria-expanded','false');document.documentElement.style.overflow='';bt.focus()};
 bt.addEventListener('click',open);mn.querySelectorAll('[data-close]').forEach(e=>e.addEventListener('click',close));
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-mn.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{close();const d=document.querySelector('.dock button[data-go='+b.dataset.nav+']');d&&d.click()}));
-matchMedia('(max-width:640px)').addEventListener('change',e=>{if(!e.matches)close()})})();
+mn.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{close();const d=document.querySelector('.dock button[data-go='+b.dataset.nav+']');d&&d.click()}));})();
 </script>
 </body>
 </html>
