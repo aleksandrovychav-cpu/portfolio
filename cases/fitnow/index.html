@@ -24,6 +24,21 @@ h1,h2,h3,p{margin:0}
 .q{color:var(--pink);font-weight:500}
 .sc .ey,.sc .cd small,.sc .pass small,.sc .grp small,.sc .ba small{font:400 16px/1.2 var(--px);text-transform:uppercase;letter-spacing:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ── типографіка: 6 стилів ──
+   H1 — головний заголовок · H2 — заголовок розділу · H3 — підзаголовок (блоки, картки, назви рішень)
+   текст — опис, таблиці, списки · лейба — SOMA 14 капсом · дрібний — підписи, чипи, кнопки */
+.sc main h2,.sc .h2{font:400 48px/1 var(--px)!important;text-transform:uppercase;letter-spacing:-.5px}
+.sc main h3,.sc .h3{font:500 22px/1.2 var(--tx)!important;letter-spacing:-.3px}
+.sc main h4{font:500 18px/1.25 var(--tx)!important;letter-spacing:-.2px}
+.sc main p,.sc main li,.sc main td,.sc .lead,.sc .bad,.sc main .q,.sc .cpn,.sc main .hole .vs div,.sc main .hole .eq{font-family:var(--tt)!important;font-size:16px!important}
+.sc main small,.sc main .ey,.sc main th,.sc .dhy b,.sc .dimpl b,.sc .rtab td:first-child,.sc .impl3 small,.sc .ba small,.sc .sum .cd small{font:400 14px/1.2 var(--px)!important;text-transform:uppercase;letter-spacing:0}
+.sc main figcaption,.sc main .chip,.sc main .tg,.sc .allc,.sc .stores a,.sc main .ph,.sc main .hole .eq i{font-family:var(--tt)!important;font-size:14px!important}
+.sc main .hole .eq i{font-weight:500}
+.sc main p.lead{font-size:16px!important}
+.sc main b{font-family:var(--tt)}
+.sc .stores a{font-weight:500}
+.sc main button.cp{font-size:14px}
 </style>
 </head>
 <body>
@@ -40,6 +55,40 @@ main{display:grid;gap:96px;padding-bottom:40px}
 .lay{padding:72px 64px 96px}
 main{width:100%}
 .bar{position:absolute;left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;background:var(--paper);border:1px solid var(--edge);border-radius:18px;box-shadow:0 8px 24px rgba(0,40,90,.18);backdrop-filter:blur(10px)}
+/* хедер як на головній */
+.top{top:-24px;gap:14px;padding:6px 6px 6px 8px;white-space:nowrap}
+.top a{color:inherit;text-decoration:none}
+.me-link{display:flex;align-items:center;gap:9px}
+.me-link .ml-ico{position:relative;display:block;width:59px;height:28px;flex:none}
+.me-link .ml-ico .lg{position:absolute;left:50%;top:50%;translate:-50% -50%;display:block;width:59px;height:28px;transition:scale .3s cubic-bezier(.3,1.5,.5,1)}
+.me-link:hover .lg,.me-link:focus-visible .lg{scale:1.06}
+.ic{display:flex;gap:8px}
+.ic a{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;transition:transform .2s}
+.ic a:hover{transform:translateY(-2px)}
+.ic img{width:20px;height:20px}
+.cv-link{display:flex!important;align-items:center;width:auto!important;gap:12px;padding:4px 4px 4px 18px;background:#1f1f1f!important;color:#fef8ff!important;font:500 14px/1 var(--tt)}
+.cv-link span{width:32px;height:32px;border-radius:10px;background:#3a3a3a;display:grid;place-items:center}
+.cv-link span img{width:16px;height:16px}
+@media (max-width:640px){.top{gap:10px}.top .ic{gap:6px}}
+@media (max-width:360px){.top{gap:6px;padding-left:6px}.top .ic{gap:4px}.top .ic a:not(.cv-link){width:36px}.top .cv-link{gap:8px!important;padding-left:12px!important}.top .lg{width:50px}}
+/* до всіх кейсів: при скролі кнопка кріпиться на рівні хедера */
+.pinb{top:-24px;left:64px;transform:none;padding:6px;opacity:0;translate:0 -8px;pointer-events:none;transition:opacity .2s,translate .25s}
+.pinb.on{opacity:1;translate:0 0;pointer-events:auto}
+.pinb .allc{box-shadow:none}
+@media (max-width:640px){.pinb{left:10px}}
+/* до всіх кейсів */
+.allc{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 12px;border-radius:12px;background:#fff;color:var(--ink);font:500 14px/1 var(--tt);text-decoration:none;box-shadow:0 2px 8px rgba(0,40,90,.08);transition:transform .2s}
+.allc:hover{transform:translateY(-2px)}
+.allc svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none}
+/* опис ліворуч, паспорт праворуч */
+.hgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:48px;align-items:start}
+.hgrid .pass{grid-template-columns:minmax(0,1fr);gap:0;padding:0}
+/* паспорт рядками: назва ліворуч, значення праворуч, тонкі лінії між рядками */
+.sc main .hgrid .pass{gap:10px;border:0!important}
+.sc main .hgrid .pass>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;align-items:baseline;padding:0;border:0}
+.sc main .hgrid .pass small{font:400 16px/1.3 var(--tt)!important;text-transform:none!important;color:var(--mut)}
+.sc main .hgrid .pass b{font:400 16px/1.3 var(--tt)!important;color:var(--ink)}
+@media (max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr);gap:24px}}
 .topb{top:-24px;padding:6px}
 .topb .bk{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 10px;border:0;border-radius:12px;background:#fff;font:500 14px/1 var(--tt);color:var(--ink);cursor:pointer;transition:transform .2s}
 .topb .bk:hover{transform:translateY(-2px)}
@@ -71,7 +120,15 @@ main{width:100%}
 
 </style>
 <div class="stage">
-<div class="bar topb"><button class="bk" aria-label="Назад" onclick="history.length>1?history.back():location.href='../../'"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>назад</button></div>
+<div class="bar pinb" aria-hidden="true"><a class="allc" href="../../#cases" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>до всіх кейсів</a></div>
+<header class="bar top">
+  <a class="me-link" href="../../#home"><span class="ml-ico"><img class="lg" src="../../img/logo-crisp.svg" alt="логотип «aa»" width="59" height="28"></span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Анастасія Александрович, на головну</span></a>
+  <div class="ic">
+    <a href="https://www.linkedin.com/in/anastasiia-aleksandrovych-ux-ui-designer/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="../../img/i-linkedin.svg" alt=""></a>
+    <a href="https://t.me/AnastasiiaAleksandrovych" target="_blank" rel="noopener" aria-label="Telegram"><img src="../../img/i-tg.svg" alt=""></a>
+    <a href="#" data-soon class="cv-link" title="тут буде справжнє посилання">резюме<span><img src="../../img/i-arrow.svg" alt=""></span></a>
+  </div>
+</header>
 <div class="win" role="dialog" aria-modal="true" aria-label="Кейс FitNow">
 <div class="sc" id="sc">
 <div class="lay">
@@ -122,14 +179,17 @@ main{width:100%}
 .stores a:hover{background:#000}
 </style>
 <div class="hero sec">
-  <div class="htop"><p class="ey">мобільний застосунок · фітнес-агрегатор · нова модель монетизації</p><div class="stores"><a href="https://apps.apple.com/ua/app/id6737423122" target="_blank" rel="noopener">App Store<span>↗</span></a><a href="https://play.google.com/store/apps/details?id=io.fitnow" target="_blank" rel="noopener">Google Play<span>↗</span></a></div></div>
+  <div class="htop"><a class="allc" href="../../#cases"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>до всіх кейсів</a><div class="stores"><a href="https://apps.apple.com/ua/app/id6737423122" target="_blank" rel="noopener">App Store<span>↗</span></a><a href="https://play.google.com/store/apps/details?id=io.fitnow" target="_blank" rel="noopener">Google Play<span>↗</span></a></div></div>
+  <p class="ey">мобільний застосунок · фітнес-агрегатор · нова модель монетизації</p>
   <h1>зміна моделі монетизації FitNow для підвищення <span>Package purchase rate</span></h1>
+  <div class="hgrid">
   <p class="lead">FitNow — один застосунок для різних фітнес-клубів, студій і активностей: користувач бронює візити в заклади в одному місці. до редизайну продукт продавав пакети балів на бронювання, але їх майже не купували: користувачі платили гривнями за кожен візит. тож власники вирішили перейти на підписку — регулярний платіж, який стимулює тренуватися частіше.</p>
-</div>
 <div class="pass">
   <div><small>тип</small><b>B2C, підписка</b></div>
   <div><small>платформа</small><b>iOS / Android</b></div>
   <div><small>інструменти</small><b>Figma, FigJam, ChatGPT</b></div>
+</div>
+  </div>
 </div>
 <div class="shot">
   <div class="ph phone">профіль з підпискою</div>
@@ -266,6 +326,7 @@ METRICS_END-->
 .dhy .dhy2{margin-top:24px}
 .sc .ba .phs .phone{max-width:200px}
 .impl3 .flow,.dec .tit .flow{grid-template-columns:repeat(auto-fill,minmax(150px,210px));justify-content:center}
+.warn{margin:0;padding-left:18px;display:grid;gap:6px;font-size:16px;color:var(--mut);line-height:1.3}
 .dtag{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .dhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
 .sc .ba{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
@@ -340,14 +401,6 @@ METRICS_END-->
 
 <div id="decs" class="sec" style="gap:40px"></div>
 
-<div class="sec">
-  <h3 class="h3">мої застереження замовнику</h3>
-  <div class="props">
-    <div class="cd"><small>складність тарифів із балами</small><p>попередила, що це важко зрозуміти, — така проблема є навіть у конкурентів</p></div>
-    <div class="cd"><small>щедре роздавання балів</small><p>застерегла від надто щедрого нарахування балів</p></div>
-    <div class="cd"><small>«завислі» бали</small><p>знайшла дірку в правилах — детально вище</p></div>
-  </div>
-</div>
 <style>.props{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 52px}.props .cd{display:grid;gap:10px;align-content:start}.props .chip{justify-self:start;background:none!important;border:0!important;padding:0!important;color:var(--soft)!important;font-size:13px!important}.tit{display:grid;gap:14px;margin-top:8px}@media (max-width:760px){.props{grid-template-columns:minmax(0,1fr)}}</style>
 
 
@@ -370,6 +423,10 @@ METRICS_END-->
 @media (max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <h2 class="h2">висновки та рефлексія</h2>
+<div class="sec" style="gap:14px">
+  <h3 class="h3">чого я навчилася</h3>
+  <div class="learn" id="learn"></div>
+</div>
 <div class="sec pkb" style="gap:22px">
   <h3 class="h3">що я зробила б інакше, якби робила ще раз</h3>
   <div class="ctab rtab"><div class="ctw"><table>
@@ -382,10 +439,6 @@ METRICS_END-->
     </tbody>
   </table></div></div>
   <style>.rtab .ctw{background:#fff;box-shadow:none}.rtab table{min-width:560px}.rtab td{color:var(--ink)!important;vertical-align:top}.rtab td:first-child{width:40px;font:400 20px/1 var(--px);color:var(--pink)!important}.rtab td:nth-child(2){font-weight:500;white-space:nowrap}</style>
-</div>
-<div class="sec" style="gap:14px">
-  <h3 class="h3">чого я навчилася</h3>
-  <div class="learn" id="learn"></div>
 </div>
 </section>
 
@@ -504,16 +557,19 @@ const D=[
  {t:'профіль',type:'ba',
   hyp:Q('гіпотеза для профілю'),
   before:Q('яким був профіль до'),bs:[PH('профіль до')],
-  impl:Q('що змінилося в профілі'),as:[PH('профіль після')]},
- {t:'тарифи й зміна тарифу',type:'ba',init:1,
+  impl:Q('що змінилося в профілі'),as:[PH('профіль після')],
+  states:[['','підписки немає'],['','активний пробний період'],['','підписка на перерві']]},
+ {t:'тарифи й зміна тарифу',type:'ba',
+  warn:['складність тарифів із балами — попередила, що це важко зрозуміти; така проблема є навіть у конкурентів','щедре роздавання балів — застерегла від надто щедрого нарахування балів'],
   hyp:hy[1][2],
   before:'користувач обирав пакет балів на бронювання, але пакети майже не купували — платили за кожен візит',bs:[OLD],bl:'до · пакети балів',
   impl:'тарифи Start / Basic / Max, а бали поруч переведені в кількість занять («55 балів ≈ 3 заняття») · новий тариф вмикається після поточного, а невикористані бали згорають — попереджаємо в модалці · зміна тарифу під час перерви завершує перерву',as:[NEW],al:'після · тарифи',
   initNote:'назви Start / Basic / Max і бали → кількість занять'},
- {t:'стейти профілю',type:'states',
-  hyp:Q('гіпотеза для стейтів профілю'),
-  impl:'профіль показує, в якому стані підписка користувача, і що він може зробити далі',
-  shots:[['','підписки немає'],['','активний пробний період'],['','активна підписка'],['','підписка на перерві']]},
+ {t:'флоу скасування підписки',type:'flow',init:1,
+  hyp:hy[2][2],
+  impl:'«чому йдеш з FitNow?» → «треба перерва?» — пауза до 60 днів без втрати тарифу й балансу → якщо все ж скасовує, доступ лишається до кінця оплаченого періоду. відповіді опитування йдуть в аналітику для маркетингу',
+  shots:[['img/cancel-1.png','1 · опитування: чому йдеш'],['img/cancel-2.png','2 · пропозиція перерви'],['img/cancel-4.png','3 · підтвердження скасування'],['img/cancel-3.png','4 · перерву активовано']],
+  initNote:'опитування при скасуванні й утримання, з якого виросла перерва'},
  {t:'промокоди для сертифікатів',type:'flow',init:1,
   hyp:Q('гіпотеза для промокодів'),
   impl:Q('як працює внесення промокоду з сертифіката'),
@@ -521,19 +577,15 @@ const D=[
  {t:'флоу купівлі балів',type:'flow',
   hyp:Q('гіпотеза для купівлі балів'),
   impl:Q('як влаштований флоу купівлі балів'),
-  shots:[['','купівля балів · 1'],['','купівля балів · 2'],['','купівля балів · 3']]},
- {t:'флоу скасування підписки',type:'flow',init:1,
-  hyp:hy[2][2],
-  impl:'«чому йдеш з FitNow?» → «треба перерва?» — пауза до 60 днів без втрати тарифу й балансу → якщо все ж скасовує, доступ лишається до кінця оплаченого періоду. відповіді опитування йдуть в аналітику для маркетингу',
-  shots:[['img/cancel-1.png','1 · опитування: чому йдеш'],['img/cancel-2.png','2 · пропозиція перерви'],['img/cancel-4.png','3 · підтвердження скасування'],['img/cancel-3.png','4 · перерву активовано']],
-  initNote:'опитування при скасуванні й утримання, з якого виросла перерва'}];
+  shots:[['','купівля балів · 1'],['','купівля балів · 2'],['','купівля балів · 3']]}];
 const FIG=([src,c])=>`<figure>${src?IMG(src,c):PH(c)}<figcaption>${c}</figcaption></figure>`;
 $('decs').innerHTML=D.map((d,i)=>{
-  const head=`<div class="dhead"><div><div class="dtag"><span class="ey">рішення ${i+1}</span>${d.init?`<span class="chip p" title="${d.initNote||''}">ініціатива поза ТЗ</span>`:''}</div><h3 class="h3">${d.t}</h3></div><div class="dhy"><b>гіпотеза</b><p>${d.hyp}</p>${d.type!=='ba'?`<b class="dhy2">реалізація</b><p>${d.impl}</p>`:''}</div></div>`;
+  const head=`<div class="dhead"><div><div class="dtag"><span class="ey">рішення ${i+1}</span>${d.init?`<span class="chip p" title="${d.initNote||''}">ініціатива поза ТЗ</span>`:''}</div><h3 class="h3">${d.t}</h3></div><div class="dhy"><b>гіпотеза</b><p>${d.hyp}</p>${d.type!=='ba'?`<b class="dhy2">реалізація</b><p>${d.impl}</p>`:''}${d.warn?`<b class="dhy2">мої застереження замовнику</b><ul class="warn">${d.warn.map(w=>`<li>${w}</li>`).join('')}</ul>`:''}</div></div>`;
   const body=d.type==='ba'
    ?`<div class="ba"><div><small>${d.bl||'до'}</small><p class="bad">${d.before}</p><div class="phs">${d.bs.join('')}</div></div><div class="aft"><small>${d.al||'після'}</small><p class="bad">${d.impl}</p><div class="phs">${d.as.join('')}</div></div></div>`
    :`<div class="impl3"><div class="flow">${d.shots.map(FIG).join('')}</div></div>`;
-  return `<div class="dec">${head}${body}</div>`;}).join('');
+  const st=d.states?`<div class="tit"><small class="ey">профіль в інших станах</small><div class="impl3"><div class="flow">${d.states.map(FIG).join('')}</div></div></div>`:'';
+  return `<div class="dec">${head}${body}${st}</div>`;}).join('');
 {const d=document.querySelectorAll('#decs .dec')[2];if(d)d.insertAdjacentHTML('beforeend','<div class="tit"><small class="ey">ітерації екрана тарифів</small><div class="flow"><div class="ph phone">чернетка</div><div class="ph phone">ітерація 2</div><div class="ph phone">ітерація 3</div><div class="ph phone">фінал</div></div></div>');}
 
 const learn=[
@@ -547,6 +599,7 @@ $('learn').innerHTML=learn.map(([a,b])=>`<div>${LIC}<h4>${a}</h4><p>${b}</p></di
 /* ключові інсайти — такі самі картки з іконкою */
 document.querySelectorAll('.learn>div').forEach(d=>{if(!d.querySelector('.lic'))d.insertAdjacentHTML('afterbegin',LIC)});
 
+document.querySelectorAll('[data-soon]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
 const sc=$('sc'),tabs=[...document.querySelectorAll('.dock button')],secs=tabs.map(b=>$(b.dataset.to));
 /* вікно такого самого розміру, як на головній: висота — те, що лишається між верхнім баром і доком (до 125% макета), ширина — до 1,6 від висоти */
 const stg=document.querySelector('.stage'),mq=matchMedia('(max-width:640px)');
@@ -559,6 +612,7 @@ lay();mq.addEventListener('change',lay);
 const upd=()=>{let cur=0;secs.forEach((s,i)=>{if(s&&s.offsetTop-sc.clientHeight*.35<=sc.scrollTop)cur=i});if(sc.scrollTop+sc.clientHeight>=sc.scrollHeight-4)cur=secs.length-1;tabs.forEach((b,i)=>i===cur?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));};
 addEventListener('resize',()=>{lay();upd()});
 sc.addEventListener('scroll',upd,{passive:true});upd();
+{const hb=document.querySelector('.hero .allc'),pb=document.querySelector('.pinb');const pin=()=>{const on=hb.getBoundingClientRect().bottom<sc.getBoundingClientRect().top+8;pb.classList.toggle('on',on);pb.setAttribute('aria-hidden',!on);pb.querySelector('a').tabIndex=on?0:-1};sc.addEventListener('scroll',pin,{passive:true});pin();}
 tabs.forEach((b,i)=>b.addEventListener('click',()=>sc.scrollTo({top:secs[i].offsetTop-24})));
 $('cp').addEventListener('click',async()=>{const b=$('cp'),t=b.firstChild.textContent;try{await navigator.clipboard.writeText('aleksandrovychav@gmail.com');b.firstChild.textContent='скопійовано ';}catch(e){b.firstChild.textContent='не вдалося — виділи адресу вище ';}setTimeout(()=>b.firstChild.textContent=t,1800);});
 }
