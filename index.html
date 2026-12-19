@@ -253,7 +253,6 @@ html[data-season=summer] .mtx .sf::before{content:'';width:calc(var(--s)*.85);he
 @media (min-width:641px){.dock .swipe{display:none}}
 .toend{display:none}@media (max-width:640px){.toend{display:block;margin:36px auto 8px;padding:12px 22px;border:1.5px solid var(--pink);border-radius:999px;background:transparent;color:var(--pink);font:500 15px/1 var(--tt);cursor:pointer}.toend span{display:inline-block;margin-left:4px;animation:nudgeU 1.6s ease-in-out infinite}}@keyframes nudgeU{50%{translate:0 -4px}}
 .dock .swipe span{display:inline-block;margin-left:4px;color:var(--pink);animation:nudge 1.6s ease-in-out infinite}
-@keyframes nudge{50%{translate:5px 0}}
 @media (prefers-reduced-motion:reduce){.dock .swipe span{animation:none}}
 /* education: accent pixel heading, then the list of places she learned from */
 .edu{padding:72px 120px 0;text-align:center}
@@ -601,7 +600,10 @@ body:has(.stage.end) .bgimg{background-position:center 100%;transition:backgroun
 .sw-s button{font-size:18px;padding:0}
 .sw-g button{font:400 16px/1 var(--px);letter-spacing:0;padding-top:3px;padding-bottom:0}
 .sw button:hover{background:rgba(0,0,0,.05);color:#1f1f1f}
-.sw button[aria-pressed=true]{background:#1f1f1f;color:#fff}
+/* the active option is marked like the dock's tabs: a light rail under the options and a short dark marker under the active one */
+.sw{position:relative}.sw::before{content:'';position:absolute;left:10px;right:10px;bottom:4px;height:3px;border-radius:2px;background:rgba(28,28,26,.12);pointer-events:none}
+.sw button[aria-pressed=true]{color:#1f1f1f}
+.sw button[aria-pressed=true]::before{content:'';position:absolute;left:50%;bottom:0;width:16px;height:3px;translate:-50% 0;border-radius:2px;background:#1c1c1a}
 .sw-s button:not([aria-pressed=true]) span{filter:saturate(.75);opacity:.85}
 .sw-s button[data-tip] span{filter:grayscale(1);opacity:.45}
 .sw button[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 10px);right:-4px;padding:7px 10px;border-radius:8px;background:#1f1f1f;color:#fff;font:500 12px/1 var(--tt);white-space:nowrap;opacity:0;translate:0 -4px;pointer-events:none;transition:opacity .2s,translate .2s}
@@ -631,13 +633,16 @@ html[data-season=spring] .bgimg{background-image:url(img/bg-spring.webp)}
 .mnav-l button[aria-current=page]{background:#fff;color:#1f1f1f;box-shadow:0 4px 14px rgba(0,40,90,.1)}
 .mnav-s{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:16px 2px 2px;border-top:1px solid rgba(0,0,0,.07)}
 .mnav-row{display:block}
-.mnav .sw button{min-width:32px;height:32px}.mnav .sw-g button{padding:3px 8px 0}.mnav .sw-s button{font-size:16px}
+.mnav .sw button{min-width:36px;height:38px;padding-bottom:6px}.mnav .sw-g button{padding:3px 8px 6px}.mnav .sw-s button{font-size:16px;padding:0 0 6px}
 .mnav-row>span{font:400 14px/1.2 var(--tt);color:#6f6f6f}
 .mnav .sw{box-shadow:none;background:#fff}
 .mnav .sw button[data-tip]::after{top:auto;bottom:calc(100% + 10px)}
 .mnav .sw-g button[data-tip]::after{right:auto;left:-4px}.mnav .sw-s button[data-tip]::after{left:auto;right:-4px}
 @keyframes mns{from{opacity:0;translate:0 -8px}}
 @keyframes mnf{from{opacity:0}}
+/* desktop: the sections are stacked one under another and the canvas scrolls up and down between them, not sideways */
+@media (min-width:641px){.track{flex-direction:column;width:var(--cw,1022px);height:auto;padding-left:0;gap:0}
+  .sec{flex:0 0 750px;width:1022px;margin-left:var(--pad,0px)}.sec.about{flex:0 0 750px;width:var(--cw,1022px);margin-left:0}}
 </style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -695,7 +700,7 @@ html[data-season=spring] .bgimg{background-image:url(img/bg-spring.webp)}
   </main>
   <section class="cta" id="cta" aria-label="Головна дія" inert><div class="cta-in"><h2 class="cta-h">Ваш продуктовий<br>дизайнер може бути тут</h2><div class="cta-m"><a class="cta-mail" href="mailto:aleksandrovychav@gmail.com">aleksandrovychav@gmail.com</a><button type="button" class="cp" id="cp0" aria-label="Скопіювати пошту"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><span class="cp-ok">скопійовано</span></button></div></div><img class="cta-logo" src="img/logo.svg" alt="" aria-hidden="true"></section>
 
-  <nav class="bar dock" aria-label="Розділи сайту"><p class="swipe">для кращого досвіду гортай убік <span aria-hidden="true">→</span></p>
+  <nav class="bar dock" aria-label="Розділи сайту"><p class="swipe">для кращого досвіду гортай вниз <span aria-hidden="true">↓</span></p>
     <button data-go="home" aria-label="Головна"><img src="img/nav-home.webp" alt="" width="42" height="42"><span class="tip" aria-hidden="true">головна</span></button>
     <button data-go="cases" aria-label="Кейси"><img src="img/nav-cases.webp" alt="" width="36" height="29"><span class="tip" aria-hidden="true">кейси</span></button>
     <button data-go="about" aria-label="Про мене"><img src="img/avatar2.webp" alt="" width="40" height="40" style="object-fit:contain"><span class="tip" aria-hidden="true">про мене</span></button>
@@ -732,7 +737,7 @@ const lay=()=>{if(mq.matches){CW=1022;cv.style.removeProperty('--k');stg0.style.
   const h=Math.max(300,Math.min(ah,aw*750/1022,750*1.25)),w=Math.min(aw,h*1.6);
   CW=Math.round(w/h*750);
   stg0.style.setProperty('--w',w+2+'px');stg0.style.setProperty('--h',h+2+'px');cv.style.setProperty('--cw',CW+'px');cv.style.setProperty('--pad',(CW-1022)/2+'px');cv.style.setProperty('--k',Math.min(1,Math.max(0,(CW-1022)/178)).toFixed(3));
-  try{if(idx>=0)track.style.transform=`translateX(${-idx*CW}px)`}catch(e){}};
+  try{if(idx>=0)track.style.transform=`translateY(${-idx*750}px)`}catch(e){}};
 lay();addEventListener('resize',lay);mq.addEventListener('change',lay);
 
 /* scale the 1022×750 canvas to the window */
@@ -973,17 +978,17 @@ $('#s-home').addEventListener('pointerleave',()=>{tag.style.setProperty('--rx','
 const views=['home','cases','about'];let idx=-1;
 let xfA=[];
 const show=()=>{const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'home',n=views.indexOf(v);
-  /* phones: the old tab slides out sideways while the new one slides in, whichever way the swipe went */
+  /* phones: the old tab slides up and fades while the new one comes up from below (or the other way when going back) */
   xfA.forEach(a=>a.finish());const prev=$('.sec.on'),pr=mq.matches&&idx>=0&&n!==idx&&prev&&!matchMedia('(prefers-reduced-motion:reduce)').matches?prev.getBoundingClientRect():null,dir=n>idx?1:-1;
   track.style.setProperty('--dir',n>idx?1:-1);idx=n;
-  track.style.transform=`translateX(${-n*CW}px)`;cv.scrollLeft=0;
+  track.style.transform=`translateY(${-n*750}px)`;cv.scrollLeft=0;cv.scrollTop=0;
   $$('.sec').forEach(s=>{const on=s.dataset.v===v;s.classList.toggle('on',on);s.inert=!on});
   stg.classList.toggle('is-about',v==='about');if(mq.matches)cta.inert=v!=='about';
   $$('.dock button').forEach(b=>b.dataset.go===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   if(mq.matches)scrollTo({top:0,behavior:'instant'});
   if(pr){const next=$('.sec.on'),tr=track.getBoundingClientRect(),o={duration:480,easing:'cubic-bezier(.32,.72,0,1)'};
     prev.classList.add('out');prev.style.top=(pr.top-tr.top)+'px';track.classList.add('xf');
-    xfA=[prev.animate([{transform:'translateX(0)'},{transform:`translateX(${-dir*100}%)`}],o),next.animate([{transform:`translateX(${dir*100}%)`},{transform:'translateX(0)'}],o)];
+    xfA=[prev.animate([{transform:'translateY(0)',opacity:1},{transform:`translateY(${-dir*35}vh)`,opacity:0}],o),next.animate([{transform:`translateY(${dir*35}vh)`,opacity:0},{transform:'translateY(0)',opacity:1}],o)];
     xfA[1].onfinish=xfA[1].oncancel=()=>{prev.classList.remove('out');prev.style.top='';track.classList.remove('xf');xfA=[]}}
   if(typeof syncBg==='function')syncBg()};
 /* end block: entered by scrolling past the bottom of About, left by scrolling back up or by any tab change */
@@ -997,7 +1002,7 @@ const setEnd=on=>{on=false;ep=0;stg.style.setProperty('--ep',ep);if(stg.classLis
   else{syncBg();if(mq.matches&&views[idx]==='about')requestAnimationFrame(()=>{scrollTo({top:document.documentElement.scrollHeight});syncBg()})}};
 let ct=null;cta.addEventListener('touchstart',e=>{ct=e.touches[0]},{passive:true});
 cta.addEventListener('touchend',e=>{if(!ct)return;const dy=e.changedTouches[0].clientY-ct.clientY;ct=null;if(dy>60)setEnd(false)},{passive:true});
-const go=n=>{if(n<0||n>2){track.animate([{translate:'0'},{translate:`${n<0?28:-28}px`},{translate:'0'}],{duration:320,easing:'ease-out'});return}
+const go=n=>{if(n<0||n>2){track.animate([{translate:'0'},{translate:`0 ${n<0?28:-28}px`},{translate:'0'}],{duration:320,easing:'ease-out'});return}
   setEnd(false);if(n!==idx)location.hash=views[n]};
 $$('.dock button').forEach(b=>b.addEventListener('click',()=>go(views.indexOf(b.dataset.go))));
 (()=>{const dk=$('.dock'),wn=$('#win');const f=()=>{if(!mq.matches){dk.classList.remove('rest');return}const h=dk.offsetHeight;dk.style.setProperty('--dh',h+'px');const lim=innerHeight-12-h/2;dk.classList.toggle('rest',wn.getBoundingClientRect().bottom<=lim)};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);addEventListener('hashchange',()=>setTimeout(f,60));f()})();
@@ -1074,7 +1079,8 @@ addEventListener('keydown',e=>{
   if(!lbx.hidden){if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);else if(e.key==='Escape')closeGal();return}
   if(!sheet.hidden){if(e.key==='Escape')closeSheet();return}
   if(e.target.closest('input,textarea'))return;
-  if(e.key==='ArrowRight'||e.key==='PageDown')go(idx+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')go(idx-1)});
+  const ab=views[idx]==='about';
+  if(e.key==='PageDown'||(e.key==='ArrowDown'&&!ab)||e.key==='ArrowRight')go(idx+1);else if(e.key==='PageUp'||(e.key==='ArrowUp'&&!ab)||e.key==='ArrowLeft')go(idx-1)});
 
 /* case sheet + toast */
 const sheet=$('#sheet');
