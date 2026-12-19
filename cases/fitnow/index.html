@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кейс FitNow — Анастасія Александрович</title>
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="claude:search" content="Чернетка сторінки кейсу для портфоліо у вигляді модального вікна поверх сайту. Кейс про редизайн підписки у фітнес-застосунку: задача, дослідження, гіпотези, рішення й результати. Матове вікно з сіткою на тлі зимового фото, піксельні заголовки, липке меню й індикатор прогресу скролу у відсотках.">
+<style>
+@font-face{font-family:"Fixel";src:url(../../fonts/FixelDisplay-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fixel";src:url(../../fonts/FixelDisplay-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Fixel";src:url(../../fonts/FixelDisplay-Bold.woff2) format("woff2");font-weight:600 800;font-display:swap}
+@font-face{font-family:"Fixel Text";src:url(../../fonts/FixelText-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fixel Text";src:url(../../fonts/FixelText-Medium.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:"SOMA Slice";src:url(../../fonts/SOMASlice-Regular.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#2a0510;--pink:#BA1E4C;--yel:#FFD84D;--txt:#1f1f1f;--mut:#5a5954;--soft:#8a8982;--paper:rgba(248,248,246,.85);--edge:rgba(255,255,255,.7);--line:#dedcd6;--sh:0 8px 24px rgba(0,40,90,.12);--px:"SOMA Slice","Courier New",monospace;--tx:"Fixel",system-ui,sans-serif;--tt:"Fixel Text","Fixel",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{font:16px/1.5 var(--tt);color:var(--txt);background:#7fb8ea;display:grid;place-items:center;overflow:hidden}
+.bg{position:fixed;inset:-20px;background:url(../../img/bg-xmas.webp) center/cover;filter:blur(5px);z-index:-1}
+h1,h2,h3,p{margin:0}
+.q{color:var(--pink);font-weight:500}
+.sc .ey,.sc .cd small,.sc .pass small,.sc .grp small,.sc .ba small{font:400 16px/1.2 var(--px);text-transform:uppercase;letter-spacing:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<style>
+.shell{display:flex;align-items:flex-start;gap:20px}
+.win{position:relative;flex:none;width:min(1022px,calc(100vw - 254px));height:min(750px,calc(100svh - 24px));border:1px solid var(--edge);border-radius:30px;overflow:hidden;box-shadow:0 12px 40px rgba(0,40,90,.18);backdrop-filter:blur(7px)}
+.sc{position:absolute;inset:0;overflow-y:auto;scroll-behavior:smooth;scrollbar-width:none;background-color:rgba(248,248,246,.88);background-image:linear-gradient(90deg,rgba(205,205,205,.55) 1px,transparent 1px),linear-gradient(rgba(205,205,205,.55) 1px,transparent 1px);background-size:32px 32px;background-attachment:local}
+.sc::-webkit-scrollbar{display:none}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:24px;padding:36px 32px 0}
+nav .tb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:stretch}
+nav .tl{display:grid;gap:8px;align-content:start}
+nav .pg{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0;padding:4px 0}
+nav .pg b{font:400 12px/1 var(--px);color:var(--ink)}
+nav .pg i{position:relative;flex:1;width:4px;border-radius:2px;background:rgba(28,28,26,.12);overflow:hidden}
+nav .pg i::after{content:'';position:absolute;left:0;top:0;width:100%;height:var(--p,0%);background:var(--ink);border-radius:2px;transition:height .15s}
+.x{position:absolute;top:16px;right:16px;z-index:5;width:44px;height:44px;border-radius:14px;border:1px solid var(--edge);background:var(--paper);box-shadow:var(--sh);backdrop-filter:blur(10px);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.x svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none}
+nav{width:190px;flex:none;display:grid;gap:8px;padding:26px 14px;border:1px solid var(--edge);border-radius:24px;background:var(--paper);box-shadow:var(--sh);backdrop-filter:blur(10px)}
+nav .bk{display:flex;align-items:center;gap:8px;width:fit-content;margin:0 0 22px -4px;padding:6px 10px 6px 6px;border:0;border-radius:10px;background:transparent;font:400 13px/1 var(--tt);color:var(--soft);cursor:pointer}
+nav .bk:hover{background:rgba(0,0,0,.04);color:var(--ink)}
+nav .bk svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none}
+@media (max-width:1100px){nav{display:none}.win{width:min(1022px,calc(100vw - 24px))}}
+nav .pn{font:600 20px/1.1 var(--tx);letter-spacing:-.4px;color:var(--ink);margin-bottom:30px}
+nav .ps{font-size:12px;color:var(--soft);margin-bottom:30px}
+nav a{display:block;padding:12px 10px;border-radius:10px;font:400 14px/1.2 var(--tt);color:var(--soft);text-decoration:none;transition:background .2s,color .2s}
+nav a:hover{background:rgba(0,0,0,.04);color:var(--txt)}
+nav a.on{color:var(--ink);font-weight:500;background:#fff}
+nav a.on::before{content:'';display:inline-block;width:7px;height:7px;margin-right:7px;background:var(--yel);box-shadow:0 0 0 1px var(--ink);vertical-align:1px}
+.pr{position:sticky;top:36px;align-self:start;height:calc(min(750px,100svh - 24px) - 72px);display:grid;grid-template-rows:auto 1fr;justify-items:center;gap:10px}
+.pr b{font:400 14px/1 var(--px);color:var(--ink)}
+.pr i{position:relative;width:3px;border-radius:2px;background:rgba(28,28,26,.12);overflow:hidden}
+.pr i::after{content:'';position:absolute;left:0;top:0;width:100%;height:var(--p,0%);background:var(--ink);border-radius:2px}
+main{display:grid;gap:96px;padding-bottom:40px}
+@media (max-width:760px){.lay{grid-template-columns:minmax(0,1fr);padding:72px 16px 0}nav,.pr{display:none}}
+</style>
+<div class="shell">
+<nav aria-label="Розділи кейсу">
+  <button class="bk" aria-label="Назад" onclick="history.length>1?history.back():location.href='../../'"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>назад</button>
+  <span class="pn">FitNow</span>
+  <div class="tb"><div class="tl">
+  <a href="#s1" class="on">проблематика</a>
+  
+  <a href="#s3">дослідження</a>
+  <a href="#s5">рішення</a>
+  <a href="#s6">рефлексія</a>
+  </div></div>
+</nav>
+<div class="win" role="dialog" aria-modal="true" aria-label="Кейс FitNow">
+<div class="sc" id="sc">
+<div class="lay">
+
+<main>
+<style>
+.sec{display:grid;gap:22px;scroll-margin-top:32px}
+.ey{font:500 13px/1.3 var(--tt);color:var(--soft)}
+.h2{font:400 44px/1 var(--px);text-transform:uppercase;letter-spacing:-.5px;color:var(--ink)}
+.h3{font:500 22px/1.2 var(--tx);letter-spacing:-.4px;color:var(--ink)}
+.lead{font-size:17px;line-height:1.6;color:var(--mut);max-width:62ch}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:14px}
+.cd{background:#fff;border-radius:22px;padding:20px;box-shadow:0 2px 10px rgba(0,40,90,.05);display:grid;gap:6px;align-content:start}
+.cd small{font-size:12px;color:var(--soft)}
+.cd h4{margin:0;font:500 18px/1.1 var(--tx);letter-spacing:-.3px;color:var(--ink)}
+.cd p{font-size:14px;line-height:1.5;color:var(--mut)}
+.chip{display:inline-flex;align-items:center;gap:6px;width:fit-content;padding:4px 11px;border-radius:99px;border:1px solid var(--ink);font:500 12px/1.3 var(--tt);color:var(--ink);background:#fff}
+.chip.f{background:var(--ink);color:#fff}
+.chip.p{border-color:var(--pink);color:var(--pink)}
+.ph{border:1.5px dashed #c9c6bf;background:rgba(255,255,255,.6);border-radius:20px;display:grid;place-items:center;text-align:center;padding:14px;font:500 12px/1.35 var(--tt);color:var(--soft)}
+.phone{aspect-ratio:393/852;border-radius:24px}
+.phs{display:flex;gap:14px;flex-wrap:wrap}
+.phs .phone{flex:1 1 120px;max-width:170px}
+</style>
+
+<section class="sec" id="s1">
+<style>
+.hero h1{font:400 52px/1 var(--px);text-transform:uppercase;letter-spacing:-1px;color:var(--ink)}
+.hero h1 span{color:var(--pink)}
+.sum .cd{border-top:0}
+.sc .sum .cd[style*=background]{margin-top:-25px;align-self:start}
+.sc .row.sum{gap:20px}
+.sum .cd small{font:400 16px/1.2 var(--px);text-transform:uppercase}
+.sum .cd:nth-child(3){background:var(--ink)}
+.sum .cd:nth-child(3) h4,.sum .cd:nth-child(3) small{color:#fff}
+.sum .cd:nth-child(3) p{color:#e7d6db}
+.shot{background:rgba(255,255,255,.55);border-radius:26px;padding:22px;display:flex;justify-content:center;gap:18px}
+.shot .phone{width:150px;flex:none}
+.pass{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pass small{display:block;font-size:12px;color:var(--soft)}
+.pass b{font:500 15px/1.3 var(--tx);color:var(--ink)}
+.team .cd h4{font-size:16px}
+.htop{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.stores{display:flex;gap:8px;flex:none}
+.sc .hero .htop{margin-bottom:24px}
+.stores a{display:inline-flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;border-radius:12px;background:#1f1f1f;color:#fff;font:600 13px/1 var(--tt);text-decoration:none}
+.stores a span{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:rgba(255,255,255,.14);font-size:12px}
+.stores a:hover{background:#000}
+</style>
+<div class="hero sec">
+  <div class="htop"><p class="ey">мобільний застосунок · фітнес-агрегатор · нова модель монетизації</p><div class="stores"><a href="https://apps.apple.com/ua/app/id6737423122" target="_blank" rel="noopener">App Store<span>↗</span></a><a href="https://play.google.com/store/apps/details?id=io.fitnow" target="_blank" rel="noopener">Google Play<span>↗</span></a></div></div>
+  <h1>зміна моделі монетизації FitNow для підвищення <span>Package purchase rate</span></h1>
+  <p class="lead">FitNow — один застосунок для різних фітнес-клубів, студій і активностей: користувач бронює візити в заклади в одному місці. до редизайну продукт продавав пакети балів на бронювання, але їх майже не купували: користувачі платили гривнями за кожен візит. тож власники вирішили перейти на підписку — регулярний платіж, який стимулює тренуватися частіше.</p>
+</div>
+<div class="pass">
+  <div><small>тип</small><b>B2C, підписка</b></div>
+  <div><small>платформа</small><b>iOS / Android</b></div>
+  <div><small>інструменти</small><b>Figma, FigJam, ChatGPT</b></div>
+</div>
+<div class="shot">
+  <div class="ph phone">профіль з підпискою</div>
+  <div class="ph phone">тарифи</div>
+  <div class="ph phone">«треба перерва?»</div>
+</div>
+<div class="row sum">
+  <div class="cd" style="background:#F2F2F2"><small style="color:#000">проблема</small><h4 style="color:#000">низький Package purchase rate</h4><p>користувачі платили за кожен візит замість пакетів — без чіткого стимулу бронювати частіше</p></div>
+  <div class="cd" style="background:#F2F2F2"><small style="color:#000">що я зробила</small><h4 style="color:#000">флоу підписки й супутні сценарії</h4><p>тарифи, докупівля балів, перерва, спосіб оплати · корективи онбордингу й профілю · дизайн емейлу</p></div>
+  <div class="cd" style="background:#FFD84D"><small style="color:#000">результат</small><h4 style="color:#000">мої флоу стали основою релізу</h4><p style="color:#000">77,65% екранів увійшли в продукт. команда спростила модель монетизації — відмовилась від балів на користь оплати в гривнях, — але частково побудувала її на моїх рішеннях</p></div>
+</div>
+</section>
+
+<section class="sec" id="s3">
+<style>
+.ins{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;align-items:center}
+.ins .ph{height:140px}
+.ins h4{margin:0 0 4px;font:500 17px/1.3 var(--tx);color:var(--ink)}
+.ins p{font-size:14px;color:var(--mut)}
+@media (max-width:600px){.ins{grid-template-columns:minmax(0,1fr)}}
+.kano{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.kano div{background:#fff;border-radius:18px;padding:14px;display:grid;gap:8px;align-content:start}
+.kano b{font:400 14px/1.1 var(--px);text-transform:uppercase;color:var(--ink)}
+.kano small{font-size:12px;color:var(--soft);line-height:1.35}
+.kano span{font-size:12.5px;line-height:1.3;padding:5px 8px;border-radius:9px;background:#f3f1ec}
+.kano div:first-child b{color:var(--pink)}
+@media (max-width:760px){.kano{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<h2 class="h2">дослідження</h2>
+<p class="lead">перш ніж щось малювати, я провела аудит існуючого застосунку та подивилася, яких конкурентів команда аналізувала раніше. потім зробила новий аудит конкурентів — суто за моделями монетизації. дослідження з користувачами не проводили через стислі терміни й бюджет. якби була можливість, я б провела щонайменше 5 інтерв’ю з представниками різних когорт користувачів.</p>
+<figure class="ctab">
+<div class="ctw"><table>
+<thead><tr><th>продукт</th><th>ніша</th><th>знижка</th><th>головний тариф</th><th>ціна</th><th>ціль</th></tr></thead>
+<tbody>
+<tr><td><span class="cpn"><img class="lg" src="img/cp-logo.png" alt="">ClassPass</span></td><td>фітнес-маркетплейс</td><td><span class="tg">промо для нових</span></td><td>підписка з кредитами</td><td>$19–249 / міс.</td><td>одна студія → різноманіття тренувань</td></tr>
+<tr><td><span class="cpn"><img class="lg" src="img/wh-logo.png" alt="">Wellhub</span></td><td>фітнес і wellness</td><td><span class="tg">корпоративні умови</span></td><td>10 рівнів підписки</td><td>залежить від тарифу й країни</td><td>обмежений доступ → ширша мережа</td></tr>
+<tr><td><span class="cpn"><img class="lg" src="img/usc-logo.png" alt=""><span>Urban Sports<br>Club</span></span></td><td>фітнес-маркетплейс</td><td><span class="tg">річна економія</span></td><td>Essential / Classic / Premium / Max</td><td>залежить від тарифу й країни</td><td>обмежений доступ → більше тренувань</td></tr>
+<tr class="fn"><td><span class="cpn"><img class="lg" src="img/fn-logo.png" alt="">FitNow</span></td><td>фітнес-агрегатор</td><td><span class="tg" style="white-space:normal">7 днів безкоштовно<br>+ бонусні бали</span></td><td>Start / Basic / Max</td><td>≈ $22–71 / міс.</td><td>разові візити → регулярні тренування</td></tr>
+</tbody></table></div>
+<figcaption>як конкуренти монетизують доступ до тренувань — на момент аудиту</figcaption>
+</figure>
+<style>
+.ctab{margin:0;display:grid;gap:10px}
+.ctw{overflow-x:auto;background:rgba(255,255,255,.85);border:5px solid #fff;border-radius:22px;box-shadow:0 6px 18px rgba(0,40,90,.12)}
+.ctab table{width:100%;min-width:720px;border-collapse:collapse;font:400 15px/1.35 var(--tt);color:var(--ink)}
+.ctab th{text-align:left;font:400 13px/1.2 var(--tt);color:var(--soft);padding:14px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ctab td{padding:16px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--mut)}
+.ctab tr:last-child td{border-bottom:0}
+.ctab td:first-child{color:var(--ink);font-weight:500}
+.ctab .cpn{display:inline-flex;flex-direction:column;align-items:flex-start;gap:8px;white-space:nowrap}
+.ctab .cpn .lg{width:28px;height:28px;border-radius:8px;object-fit:cover;flex:none}
+.ctab .cpn .lg+i{display:none}
+.ctab .cpn i{display:grid;place-items:center;min-width:28px;height:28px;padding:0 4px;border-radius:8px;color:#fff;font:600 10px/1 var(--tt);font-style:normal}
+.ctab .tg{display:inline-block;padding:4px 10px;border-radius:8px;background:#FCE4EC;color:var(--pink);font-size:13px;white-space:nowrap}
+.ctab figcaption{font:400 14px/1.4 var(--tt);color:var(--soft)}
+</style>
+<div class="sec" style="gap:16px">
+  <h3 class="h3">ключові інсайти</h3>
+  <div class="learn">
+    <div><h4>утримувати користувача при відписці</h4><p>→ з цього виникла фіча перерви підписки</p></div>
+    <div><h4>питати, чому користувач скасовує підписку</h4><p>→ відповіді збираються в аналітику для маркетингу</p></div>
+    <div><h4>питати в онбордингу «як часто ти проводиш час фізично активно?»</h4><p>→ на основі відповіді запропонувати тариф</p></div>
+    <div><h4>пропонувати своє місто, якщо його ще немає серед доступних</h4><p>→ на основі цього знатимемо, які міста потенційно цікаві користувачам</p></div>
+  </div>
+</div>
+</section>
+
+<style>
+.mm{display:flex;flex-wrap:wrap;align-items:center;gap:22px;background:var(--yel);border-radius:26px;padding:24px 28px;border:1.5px solid var(--ink)}
+.mm .big{font:700 64px/1 var(--tx);letter-spacing:-2px;color:var(--ink)}
+.mm div{display:grid;gap:6px;flex:1 1 260px}
+.mm h4{margin:0;font:500 22px/1.2 var(--tx);color:var(--ink)}
+.mm p{font-size:14px;color:#4a453c}
+.sc .mm small{color:#4a453c}
+.sc .cd[style*=background] p,.sc .cd[style*=background] small{color:#4a453c!important}
+.mmrow{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:14px;align-items:stretch}
+.mmrow .mm{align-content:center}
+.mmrow .row{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media (max-width:760px){.mmrow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<!--METRICS_START
+<h2 class="h2">метрики</h2>
+<p class="lead">метрики я вивела з гіпотез, які показані нижче в рішеннях: кожна гіпотеза має метрику, яка її перевіряє.</p>
+<div class="mmrow">
+<div class="mm">
+  <div><small class="ey">north star metric</small><h4>Active paid subscribers — кількість активних платних підписників</h4><p>на неї впливає багато чого: маркетинг, кількість закладів у застосунку, ціни, сезонність. мій дизайн впливає на частину з цього: пробний період і тарифи приводять підписників, а перерва втримує тих, кому потрібна пауза.</p></div>
+</div>
+<div class="row">
+  <small class="ey">другорядні метрики</small>
+  <div class="cd"><h4>конверсія в підписку (CR)</h4><p>частка користувачів, які оформили підписку</p></div>
+  <div class="cd"><h4>Trial-to-Paid CR</h4><p>конверсія з пробного періоду в платну підписку</p></div>
+  <div class="cd"><h4>Pause rate і Churn rate</h4><p>частка тих, хто при скасуванні обирає перерву, і відтік підписників</p></div>
+  <div class="cd"><h4>Add-on purchase rate</h4><p>конверсія підписників у докупівлю балів</p></div>
+</div>
+</div>
+METRICS_END-->
+
+<section class="sec" id="s5">
+<style>
+.grp{display:grid;gap:8px}
+.grp small{font-size:12px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.stcols{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+.stg{display:grid;gap:20px}
+@media (max-width:760px){.stcols{grid-template-columns:minmax(0,1fr)}}
+.its{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.its div{display:grid;gap:6px}
+.its .ph{height:120px;color:var(--pink)}
+.its span{font-size:12px;text-align:center;color:var(--soft);font-weight:400}
+@media (max-width:600px){.its{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dec{display:grid;gap:20px;padding-top:32px;border-top:1px solid var(--line)}
+.dec .ps2 .hm{margin-top:12px}
+.dec .ps2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;font-size:16px;line-height:1.6;color:var(--mut)}
+.dec .ps2 b{display:block;font:400 16px/1.2 var(--px);text-transform:uppercase;color:var(--ink);margin-bottom:10px}
+@media (max-width:600px){.dec .ps2{grid-template-columns:minmax(0,1fr)!important}}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ba>div{display:grid;gap:8px}
+.ba small{font:400 12px/1 var(--px);text-transform:uppercase;color:var(--soft)}
+.ba .aft small{color:var(--pink)}
+.ba .phs .phone{max-width:240px;flex:1 1 0;min-width:0}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:start}
+.flow figure{margin:0;display:grid;gap:12px}
+.flow figcaption{font:400 14px/1.35 var(--tt);color:var(--mut);text-align:center}
+@media (max-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ba{gap:32px}
+.sc .ba>div{background:#F2F2F2;border:5px solid #fff;border-radius:24px;box-shadow:0 6px 18px rgba(0,40,90,.18);padding:24px 24px 32px;gap:20px;align-content:start}
+.sc .ba>.aft{background:var(--yel)}
+.sc .ba small,.sc .ba .aft small{color:#000}
+.sc .ba .phs{justify-content:center}
+.sc .impl3{display:grid;gap:20px;background:var(--yel);border:5px solid #fff;border-radius:24px;box-shadow:0 6px 18px rgba(0,40,90,.18);padding:24px 24px 32px}
+.sc .impl3 small{font:400 16px/1.2 var(--px);text-transform:uppercase;color:#000}
+.sc .impl3 .bad{font-size:16px;color:#2a2620!important;line-height:1.35!important}
+.sc .impl3 figcaption{color:#2a2620!important}
+.dhy .dhy2{margin-top:24px}
+.dhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.sc .ba{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.dhy{padding:0 5px}
+@media (max-width:600px){.sc .ba{grid-template-columns:minmax(0,1fr)}}
+.dhead>div:first-child{display:grid;gap:12px}
+.dhy b,.dimpl b{display:block;font:400 16px/1.2 var(--px);text-transform:uppercase;color:var(--ink);margin-bottom:10px}
+.dhy p,.dimpl p{font-size:16px;color:var(--mut)}
+.sc .ba .bad{font-size:16px;color:#2a2620!important;line-height:1.35!important}
+@media (max-width:760px){.dhead{grid-template-columns:minmax(0,1fr);gap:16px}}
+.phone.shotimg{display:block;width:100%;height:auto;object-fit:cover;border:4px solid #fff;border-radius:22px;box-shadow:0 6px 18px rgba(0,40,90,.18);background:#fff}
+.hole{background:#fff;border-radius:26px;padding:26px;display:grid;gap:18px;border:1.5px solid var(--pink)}
+.hole .eq{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font:500 15px/1.3 var(--tx);color:var(--ink)}
+.hole .eq span{background:#1f1f1f;color:#fff;border-radius:12px;padding:8px 12px}
+.hole .eq i{font-style:normal;color:var(--pink);font:400 18px/1 var(--px)}
+.hole .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hole .two .ph{height:220px}
+.hole .two{align-items:start}
+.shotx{margin:0;display:grid;gap:10px}
+.shotx img{display:block;width:100%;height:auto;border:5px solid #fff;border-radius:18px;box-shadow:0 6px 18px rgba(0,40,90,.18);background:#fff}
+.shotx figcaption{font:400 14px/1.4 var(--tt);color:var(--mut);text-align:center}
+.hole .vs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hole .vs div{border-radius:18px;padding:16px;background:#f7f5f0;font-size:14px;color:var(--mut)}
+.hole .vs b{display:block;font:500 15px/1.3 var(--tx);color:var(--ink);margin-bottom:6px}
+@media (max-width:600px){.hole .two,.hole .vs,.ba{grid-template-columns:minmax(0,1fr)}}
+.qt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+@media (max-width:760px){.qt{grid-template-columns:minmax(0,1fr)}}
+.qt blockquote{margin:0;background:#fff;border-radius:20px;padding:18px 20px;display:grid;gap:6px}
+.qt blockquote p:first-child{font:500 16px/1.4 var(--tx);color:var(--ink)}
+.qt blockquote p:last-child{font-size:13.5px;color:var(--mut)}
+.err{display:flex;gap:12px;flex-wrap:wrap}
+.err .phone{flex:1 1 90px;max-width:120px;font-size:11px}
+</style>
+<h2 class="h2">рішення</h2>
+
+<div class="sec" style="gap:14px">
+  <h3 class="h3">я зробила схему станів, а вже потім екрани</h3>
+  <div class="stcols"><p class="lead" style="font-size:15px;margin:0">у новій моделі в користувача багато можливих станів. кожен стан змінює те, що він бачить у профілі, на екрані тарифів і під час бронювання. тому спершу я зібрала всі стани й переходи між ними на одній схемі, і тільки потім малювала екрани.</p>
+  <div class="stg"><div class="chips" id="st1"></div>
+  </div></div>
+</div>
+
+<div class="sec" style="gap:12px">
+  <h3 class="h3">4 ітерації екранів</h3>
+  <p class="lead" style="margin:0">кожен набір екранів поступово доповнювався й змінювався разом із корективами в правилах продукту, які виникали по ходу роботи</p>
+  <div class="its">
+    <div><div class="ph">основний шлях — пробний, підписка, скасування</div><span class="q">ітерація 1</span></div>
+    <div><div class="ph">додані стани «раніше мав пробний», «підписка була», «бали закінчились»</div><span class="q">ітерація 2</span></div>
+    <div><div class="ph">перерва, зміна тарифу, докупівля балів, стани помилок</div><span class="q">ітерація 3</span></div>
+    <div><div class="ph">баланс без підписки, спосіб оплати, перенесення балів</div><span class="q">ітерація 4</span></div>
+  </div>
+  <figure class="shotx"><a href="img/scheme.webp" target="_blank" rel="noopener"><img src="img/scheme.webp" alt="схема станів підписки в Figma: оформлення, пробний період, підписка, перерва" loading="lazy"></a><figcaption>набори екранів і переходи між станами в Figma · натисни, щоб відкрити в повному розмірі</figcaption></figure>
+</div>
+
+
+<div class="sec loomb">
+  <h3 class="h3">115 хвилин пояснень у <img src="img/loom-logo.png" alt="Loom" style="height:.95em;width:auto;vertical-align:-.12em;margin:0 .1em"> замість чекання на міт</h3>
+  <div class="loomc"><p class="lead">зібрати всіх на міт вдавалося не завжди, тому кожну ітерацію я пояснювала в Loom: проходила екрани в Figma і розповідала, чому зробила саме так. замовники дивилися відео, коли їм зручно, і робота не стояла. за проєкт вийшло 23 відео.</p><figure class="shotx"><img src="img/loom.webp" alt="папка Fitnow в Loom з 23 відео-поясненнями дизайну" loading="lazy"><figcaption>папка в Loom: 23 відео до 5 хвилин</figcaption></figure></div>
+</div>
+<style>.loomc{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}.loomc .lead{margin:0}@media (max-width:760px){.loomc{grid-template-columns:minmax(0,1fr)}}</style>
+
+<style>.sc .hole.pk .shotx,.sc .hole.pk .shotx img{box-shadow:none!important;filter:none!important}.sc .hole.pk{background:var(--pink);border-radius:32px;padding:40px}.sc .hole.pk .h3,.sc .hole.pk .lead{color:#fff!important}.sc .hole.pk .eq i{color:#fff!important}.sc .hole.pk .shotx figcaption{color:rgba(255,255,255,.82)!important}@media (max-width:600px){.sc .hole.pk{padding:24px}}</style>
+<div class="hole pk">
+  <h3 class="h3">знайшла «дірку» в правилах балів</h3>
+  <div class="eq"><span>куплені бали<br>не згорають</span><i>+</i><span>докупити можна<br>лише з підпискою</span><i>=</i><span>після скасування<br>«завислий» баланс</span></div>
+  <p class="lead" style="font-size:15px">за наданими мені правилами продукту виникала потенційно можлива ситуація: користувач має залишок на балансі, але не може його витратити, а поповнити баланс без підписки не може. я показала цей сценарій Product Manager — він назвав зауваження влучним і взяв паузу, щоб переглянути правила.</p>
+  <div class="two">
+    <figure class="shotx"><img src="img/hole-1.png" alt="моє повідомлення Product Manager: логіка «куплені бали не згорають» створює UX-проблему без активної підписки" loading="lazy"><figcaption>я показую Product Manager сценарій із «завислими» балами</figcaption></figure>
+    <figure class="shotx"><img src="img/hole-2.png" alt="відповідь Product Manager: дуже влучне зауваження, тут закладена логічна помилка" loading="lazy"><figcaption>Product Manager: «дуже влучне зауваження» — і пауза, щоб переглянути правила</figcaption></figure>
+  </div>
+</div>
+
+<div id="decs" class="sec" style="gap:40px"></div>
+
+<div class="sec">
+  <h3 class="h3">мої пропозиції поза ТЗ</h3>
+  <div class="ctab ptab"><div class="ctw"><table>
+<thead><tr><th>пропозиція</th><th>суть</th><th>де в кейсі</th></tr></thead>
+<tbody>
+<tr><td>назви тарифів</td><td>Start / Basic / Max замість безіменних пакетів</td><td>рішення 2</td></tr>
+<tr><td>бали → заняття</td><td>поруч із балами показувати кількість занять: користувачу важливі не бали, а що й скільки він за них може зробити</td><td>рішення 2</td></tr>
+<tr><td>утримання при відписці</td><td>не відпускати користувача одразу — з цього виросла фіча перерви підписки</td><td>рішення 3</td></tr>
+<tr><td>опитування при скасуванні</td><td>питати, чому користувач скасовує підписку, і збирати з цього аналітику для маркетингу</td><td>рішення 3</td></tr>
+<tr><td>питання в онбордингу</td><td>«як часто ти проводиш час фізично активно?» — щоб на основі відповіді запропонувати тариф</td><td>—</td></tr>
+<tr><td>місто користувача</td><td>дати запропонувати своє місто, якщо FitNow там ще немає</td><td>—</td></tr>
+</tbody></table></div></div>
+<style>.ptab table{min-width:600px}.ptab td{color:var(--ink)!important;vertical-align:top}.ptab td:first-child{font-weight:500;white-space:nowrap}.ptab td:last-child{white-space:nowrap;color:var(--pink)!important}</style>
+</div>
+
+<div class="sec">
+  <h3 class="h3">мої застереження замовнику</h3>
+  <div class="props">
+    <div class="cd"><small>складність тарифів із балами</small><p>попередила, що це важко зрозуміти, — така проблема є навіть у конкурентів</p></div>
+    <div class="cd"><small>щедре роздавання балів</small><p>застерегла від надто щедрого нарахування балів</p></div>
+    <div class="cd"><small>«завислі» бали</small><p>знайшла дірку в правилах — детально вище</p></div>
+  </div>
+</div>
+<style>.props{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 52px}.props .cd{display:grid;gap:10px;align-content:start}.props .chip{justify-self:start;background:none!important;border:0!important;padding:0!important;color:var(--soft)!important;font-size:13px!important}.tit{display:grid;gap:14px;margin-top:8px}@media (max-width:760px){.props{grid-template-columns:minmax(0,1fr)}}</style>
+
+
+
+
+</section>
+
+<section class="sec" id="s6">
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px}
+.stats div{background:#fff;border-radius:22px;padding:22px;display:grid;gap:8px;align-content:start}
+.stats b{font:700 40px/1 var(--tx);letter-spacing:-1.2px;color:var(--ink);width:fit-content;background:linear-gradient(transparent 58%,var(--yel) 58%)}
+.stats b.s{font-size:28px;letter-spacing:-.6px}
+.stats p{font-size:14px;color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 32px;counter-reset:s}
+.steps div{position:relative;background:#fff;border-radius:20px;padding:26px 28px;display:grid;gap:12px;align-content:start}
+.steps div::before{counter-increment:s;content:counter(s);font:400 22px/1 var(--px);color:var(--pink)}
+.steps h4{margin:0;font:500 16px/1.25 var(--tx);color:var(--ink)}
+.steps p{font-size:15px;line-height:1.5;color:var(--mut)}
+@media (max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.learn{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.learn div{border-left:3px solid var(--pink);padding:4px 0 4px 16px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+@media (max-width:760px){.learn div{grid-template-columns:minmax(0,1fr);gap:6px}}
+.learn h4{margin:0;font:500 17px/1.3 var(--tx);color:var(--ink)}
+.learn p{font-size:14px;color:var(--mut)}
+</style>
+<h2 class="h2">рефлексія</h2>
+<div class="sec pkb" style="gap:22px">
+  <h3 class="h3">що я зробила б інакше, якби робила ще раз</h3>
+  <div class="ctab rtab"><div class="ctw"><table>
+    <thead><tr><th>#</th><th>що зробила б</th><th>як</th></tr></thead>
+    <tbody>
+    <tr><td>1</td><td>дослідження користувачів</td><td>провести інтерв’ю з різними когортами до старту дизайну</td></tr>
+    <tr><td>2</td><td>модель монетизації</td><td>разом із командою перевірити економіку тарифів до дизайну</td></tr>
+    <tr><td>3</td><td>граничні випадки правил</td><td>пройти всі стани на схемі до того, як малювати екрани</td></tr>
+    <tr><td>4</td><td>тестування дизайну перед релізом</td><td>юзабіліті-тест ключових флоу на 5 користувачах</td></tr>
+    </tbody>
+  </table></div></div>
+  <style>.rtab .ctw{background:#fff;box-shadow:none}.rtab table{min-width:560px}.rtab td{color:var(--ink)!important;vertical-align:top}.rtab td:first-child{width:40px;font:400 20px/1 var(--px);color:var(--pink)!important}.rtab td:nth-child(2){font-weight:500;white-space:nowrap}</style>
+</div>
+<div class="sec" style="gap:14px">
+  <h3 class="h3">чого я навчилася</h3>
+  <div class="learn" id="learn"></div>
+</div>
+</section>
+
+<section class="sec">
+<style>
+.oc{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:10px 6%}
+.suit{position:relative;aspect-ratio:286.4/288.2;container-type:inline-size;text-decoration:none;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.suit:nth-child(1){rotate:-3deg}.suit:nth-child(2){rotate:3deg}
+.suit:hover{transform:translateY(-10px)}
+.suit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.suit .bk{filter:drop-shadow(0 4px 10px rgba(0,0,0,.1))}
+.suit .fw{clip-path:inset(70.2% 0 0 0)}
+.suit em{position:absolute;left:0;right:0;top:29.5%;text-align:center;font:400 10.6cqw/1.25 var(--px);font-style:normal;text-transform:uppercase;color:var(--pink)}
+.fin{display:grid;justify-items:center;text-align:center;gap:18px;padding:70px 0 60px}
+.fin h2{font:400 48px/1 var(--px);text-transform:uppercase;letter-spacing:-.5px;color:var(--ink)}
+.fin h2 span{color:var(--pink)}
+.fin p{font-size:20px;color:#6f6f6f}
+.fin a{font:500 32px/1.1 var(--tx);color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.fin a:hover{color:var(--pink)}
+.cp{display:inline-flex;align-items:center;gap:12px;height:44px;padding:4px 4px 4px 18px;border:0;border-radius:12px;background:var(--pink);color:#fff;font:500 14px/1 var(--tt);cursor:pointer}
+.cp span{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.cp svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:1.8}
+@media (max-width:600px){.fin h2{font-size:30px}.fin a{font-size:22px}}
+</style>
+<div class="fin">
+  <h2>А шо якшо я підсилю<br>твій <span>продукт</span>?</h2>
+  <p>напиши мені і перевіримо</p>
+  <a href="mailto:aleksandrovychav@gmail.com">aleksandrovychav@gmail.com</a>
+  <button class="cp" id="cp">скопіювати цей довгий email<span><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg></span></button>
+</div>
+</section>
+<style>
+/* зближення зі стилем головної: контент просто на сітці, без білих карток */
+.sc .h2{font-size:48px;letter-spacing:-.5px;text-align:left}
+.sc .hero h1{font-size:72px}
+.sc .row{gap:28px 52px}
+.sc .stats{gap:14px 30px}
+.sc .mmrow{gap:52px}
+.sc .mmrow .row{gap:28px}
+.sc .mm{padding:32px 36px}
+.sc .cd:not([style*=background]),.sc .stats div,.sc .steps div,.sc .qt blockquote,.sc details{background:transparent;box-shadow:none;border-radius:0;border-top:0;padding:0}
+.sc .cd[style*=background],.sc .mm{border:5px solid #fff;border-radius:24px;box-shadow:0 6px 18px rgba(0,40,90,.18)}
+.sc .hole{background:transparent;border:0;border-radius:0;box-shadow:none;padding:32px 0 0}
+.sc .hole .vs div{background:transparent;border-top:0;border-radius:0;padding:0}
+.sc .dec{border-top:0}
+.sc .shot{margin-bottom:16px}
+.sc .pass{border-top:0;border-bottom:0}
+.sc .dc{background:transparent;color:var(--ink);border-left:4px solid var(--pink);border-radius:0;padding:4px 0 4px 24px}
+.sc .dc small{color:var(--pink);opacity:1}
+.sc .chip{border-color:transparent;background:rgba(255,255,255,.65)}
+.sc .chip.f{background:var(--ink);color:#fff}
+.sc .chip.p{background:rgba(255,255,255,.65);color:var(--pink)}
+/* мінімальні розміри тексту, як на головні */
+.sc p.lead{font-size:17px!important}
+.sc .cd p,.sc .mm p,.sc .ins p,.sc details p,.sc .stats p,.sc .steps p,.sc .learn p,.sc .qt blockquote p:last-child,.sc .hole .vs div{font-size:16px;line-height:1.5}
+.sc .ph{font-size:15px;line-height:1.4}
+.sc .its span,.sc .pass small,.sc .grp small,.sc .ey{font-size:14px}
+.sc .chip{font-size:14px;padding:6px 13px}
+.sc .pass b,.sc .hole .eq,.sc .hole .vs b{font-size:16px}
+.sc .err .phone{font-size:13px}
+.sc .cp{font-size:15px}
+.sc .learn div{position:relative;border-left:0;padding:0 0 0 22px}
+/* однакові відступи перед підрозділами */
+.sc main>section>:is(.sec,.hole):has(>h3):not(h2+*),.sc main>section>#decs{margin-top:48px}
+.sc #decs{gap:70px!important}
+.sc .dec{padding-top:0}
+.sc .hole{padding-top:0}
+.sc .learn div::before{content:'';position:absolute;left:0;top:7px;width:8px;height:8px;background:var(--yel)}
+/* міжрядковий відступ в описах — 120% */
+.sc main p,.sc .dec .ps2,.sc .hole .vs div{line-height:1.2!important}
+</style>
+</main>
+<div class="pr" aria-hidden="true"><b id="pc2">0%</b><i id="pb2"></i></div>
+
+</div>
+</div>
+</div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+
+const hy=[
+ ['H1','бонуси в пробному періоді','якщо в пробному періоді показати бонусні бали й що буде після нього, то Trial-to-Paid CR зросте, бо користувачі зрозуміють нову модель на практиці','Trial-to-Paid CR'],
+ ['H2','прозорі правила тарифів','якщо на екрані тарифів пояснити, що змінюється при переході між тарифами і з балами, то конверсія в підписку (CR) зросте, бо правила не лякатимуть і менше користувачів кинуть оформлення','конверсія в підписку (CR)'],
+ ['H3','перерва замість скасування','якщо при скасуванні запропонувати перерву, то Pause rate зросте, а Churn rate знизиться, бо частині користувачів потрібна пауза, а не відмова від сервісу','Pause rate / Churn rate'],
+ ['H4','утримання способу оплати','якщо перед видаленням картки пояснити наслідки, то Involuntary churn — відтік через невдалі списання — знизиться','Involuntary churn (відтік через невдалі списання)']];
+
+
+const st1=['пробного періоду ще не було','пробний період уже був, зараз без підписки','підписка раніше була, зараз немає','активний пробний період','активна підписка','підписка на перерві'];
+const st2=['основні бали майже закінчились','основні бали закінчились','бонусні бали використані','додаткові бали докуплені'];
+const S=i=>`<span class="chip">${st1[i]}</span>`,B=i=>`<span class="chip">${st2[i]}</span>`;
+$('st1').innerHTML=[S(1),S(0),S(4),S(2),S(3),S(5),B(0),B(1),B(2),B(3)].join('');
+
+const decs=[
+ ['пробний період: від безкоштовних занять до бонусних балів','нова модель користувачеві незнайома','спершу 2–4 безкоштовні заняття в тарифі → 5 пробних занять на 7 днів → у фіналі 7 днів із бонусними балами 40 / 60 / 80, окремо від основних','Trial-to-Paid CR ↑ (очікувано) · <span class="q">[чому відмовилась від кожного варіанту]</span>'],
+ ['тарифи й зміна тарифу','складні правила переходу між тарифами','тарифи Start / Basic / Max, а бали поруч переведені в кількість занять («55 балів ≈ 3 заняття») · новий тариф вмикається після поточного, а невикористані бали згорають — попереджаємо в модалці · зміна тарифу під час перерви завершує перерву','CR у підписку ↑ (очікувано)'],
+ ['скасування: опитування → перерва → підтвердження','скасування було безповоротним','«чому йдеш з FitNow?» → «треба перерва?» — пауза до 60 днів без втрати тарифу й балансу → якщо все ж скасовує, доступ лишається до кінця оплаченого періоду. відповіді опитування йдуть в аналітику для маркетингу','Churn rate ↓ (очікувано)']];
+const OLD='<img class="phone shotimg" src="img/old-packages.png" alt="старий екран: купівля пакетів балів" loading="lazy">';
+const NEW='<img class="phone shotimg" src="img/new-tariffs.png" alt="новий екран: тарифи Start, Basic, Max із бонусними балами та 7-денним пробним періодом" loading="lazy">';
+const BEF=[
+ 'користувач купував пакети балів або платив гривнями за кожен візит; пробного періоду в моделі не було',
+ 'користувач обирав пакет балів на бронювання, але пакети майже не купували — платили за кожен візит',
+ 'скасування було безповоротним'];
+$('decs').innerHTML=decs.map(([t,p,s,v],i)=>`<div class="dec"><div class="dhead"><div><span class="ey">рішення ${i+1}</span><h3 class="h3">${t}</h3></div><div class="dhy"><b>гіпотеза</b><p>${hy[i][2]}</p>${i===2?`<b class="dhy2">реалізація</b><p>${s}</p>`:''}</div></div>${i===2?`<div class="impl3"><div class="ba"></div></div>`:`<div class="ba"><div><small>до${i===1?' · пакети балів':''}</small><p class="bad">${BEF[i]}</p><div class="phs">${i===1?OLD:'<div class="ph phone">старий екран</div><div class="ph phone">старий екран</div>'}</div></div><div class="aft"><small>після · ${i===1?'тарифи':'підписка'}</small><p class="bad">${s}</p><div class="phs">${i===1?NEW:'<div class="ph phone">новий екран</div><div class="ph phone">новий екран</div>'}</div></div></div>`}</div>`).join('');
+
+
+const FLOW=[['img/cancel-1.png','1 · опитування: чому йдеш'],['img/cancel-2.png','2 · пропозиція перерви'],['img/cancel-4.png','3 · підтвердження скасування'],['img/cancel-3.png','4 · перерву активовано']];
+{const d2=document.querySelectorAll('#decs .dec')[1];if(d2)d2.insertAdjacentHTML('beforeend','<div class="tit"><small class="ey">ітерації екрана тарифів</small><div class="flow"><div class="ph phone">чернетка</div><div class="ph phone">ітерація 2</div><div class="ph phone">ітерація 3</div><div class="ph phone">фінал</div></div></div>');}
+{const d3=document.querySelectorAll('#decs .dec')[2];if(d3)d3.querySelector('.ba').outerHTML='<div class="flow">'+FLOW.map(([s,c])=>`<figure><img class="phone shotimg" src="${s}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')+'</div>';}
+
+const learn=[
+ ['монетизацію спершу рахуємо, потім малюємо','до дизайну перевіряю, чи команда порахувала економіку'],
+ ['проблему я знайшла правильно, рішення — ні','тепер шукаю правило, яке створює проблему, а не лікую наслідок'],
+ ['складні правила → схема станів','спершу всі переходи на схемі, потім екрани'],
+ ['прозорість vs конверсія','такі рішення явно узгоджую з бізнесом']];
+$('learn').innerHTML=learn.map(([a,b])=>`<div><h4>${a}</h4><p>${b}</p></div>`).join('');
+
+const sc=$('sc'),links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const upd=()=>{const max=sc.scrollHeight-sc.clientHeight,p=max>0?Math.round(sc.scrollTop/max*100):0;$('pc2').textContent=p+'%';$('pb2').style.setProperty('--p',p+'%');let cur=0;secs.forEach((s,i)=>{if(s.offsetTop-sc.clientHeight*.35<=sc.scrollTop)cur=i});links.forEach((a,i)=>a.classList.toggle('on',i===cur));};
+addEventListener('resize',()=>upd());
+sc.addEventListener('scroll',upd,{passive:true});upd();
+links.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();sc.scrollTo({top:secs[i].offsetTop-24});}));
+$('cp').addEventListener('click',async()=>{const b=$('cp'),t=b.firstChild.textContent;try{await navigator.clipboard.writeText('aleksandrovychav@gmail.com');b.firstChild.textContent='скопійовано ';}catch(e){b.firstChild.textContent='не вдалося — виділи адресу вище ';}setTimeout(()=>b.firstChild.textContent=t,1800);});
+}
+</script>
+</body>
+</html>
