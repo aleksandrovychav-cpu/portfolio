@@ -579,7 +579,7 @@ body:has(.stage.end) .bgimg{background-position:center 100%;transition:backgroun
   body.cta-seen .stage.is-about .tip::after{top:auto;bottom:100%;translate:-50% 1px;border-top-color:transparent;border-bottom-color:#1f1f1f}
 }
 @media (min-width:641px){.ab{left:153px;top:84px;scale:.82;transform-origin:50% 0}.ab .g{left:calc(var(--x)*1.12px + var(--w)*.06px - 43.08px)}.facts .g:nth-child(1){margin:-1px 0 0 30px}.facts .g:nth-child(2){margin:-16px 0 0 30px}.facts .g:nth-child(3){margin:21px 0 0 0px}.facts .g:nth-child(4){margin:41px 0 0 34px}.facts .g:nth-child(5){margin:32px 0 0 29px}.facts .g:nth-child(6){margin:71px 0 0 -30px}.more{top:560px}.life{left:0;top:672px;width:100%}}
-@media (min-width:641px){.sec.about{flex-basis:var(--cw,1022px);margin-left:calc(var(--pad,0px) * -1)}.ab{left:calc(153px + var(--pad,0px))}.exp{padding-left:64px;padding-right:64px}.edu{padding-left:64px;padding-right:64px}.edw{margin-left:0;margin-right:0}.fin-f{left:64px;right:64px}.fin{height:750px;padding-bottom:87px}}
+@media (min-width:641px){.sec.about{flex-basis:var(--cw,1022px);margin-left:calc(var(--pad,0px) * -1)}.facts .g{transform:translate(calc(var(--dx,0) * var(--k,0) * 1px),calc(var(--dy,0) * var(--k,0) * 1px))}.facts .g:nth-child(1){--dx:-33;--dy:-41}.facts .g:nth-child(2){--dx:-2;--dy:34}.facts .g:nth-child(3){--dx:-130;--dy:-7}.facts .g:nth-child(4){--dx:112;--dy:-5}.facts .g:nth-child(5){--dx:30;--dy:46}.facts .g:nth-child(6){--dx:-70;--dy:-6}.ab{left:calc(153px + var(--pad,0px))}.exp{padding-left:64px;padding-right:64px}.edu{padding-left:64px;padding-right:64px}.edw{margin-left:0;margin-right:0}.fin-f{left:64px;right:64px}.fin{height:750px;padding-bottom:87px}}
 /* season + language switchers */
 .sw{display:flex;gap:2px;padding:4px;background:var(--paper);border:1px solid var(--edge);border-radius:14px;box-shadow:var(--sh);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .sw button{position:relative;display:grid;place-items:center;min-width:36px;height:36px;padding:0 10px;border:0;border-radius:10px;background:none;font:500 13px/1 var(--tt);letter-spacing:.3px;color:#5a5954;cursor:var(--cur-p);transition:background .2s,color .2s}
@@ -712,11 +712,11 @@ const scale=()=>win.clientHeight/750;
 /* desktop: the window fills the screen in proportion. Its height is what is left after the top bar and the dock (at most 125% of the design),
    its width follows up to a 1.6 ratio; the 1022-unit layout of each section stays centred and the extra width is grid on both sides */
 let CW=1022;const stg0=document.querySelector('.stage');
-const lay=()=>{if(mq.matches){CW=1022;stg0.style.removeProperty('--w');stg0.style.removeProperty('--h');cv.style.removeProperty('--cw');cv.style.removeProperty('--pad');return}
+const lay=()=>{if(mq.matches){CW=1022;cv.style.removeProperty('--k');stg0.style.removeProperty('--w');stg0.style.removeProperty('--h');cv.style.removeProperty('--cw');cv.style.removeProperty('--pad');return}
   const aw=innerWidth-2*Math.max(16,innerWidth*.04),ah=innerHeight-88;
   const h=Math.max(300,Math.min(ah,aw*750/1022,750*1.25)),w=Math.min(aw,h*1.6);
   CW=Math.round(w/h*750);
-  stg0.style.setProperty('--w',w+2+'px');stg0.style.setProperty('--h',h+2+'px');cv.style.setProperty('--cw',CW+'px');cv.style.setProperty('--pad',(CW-1022)/2+'px');
+  stg0.style.setProperty('--w',w+2+'px');stg0.style.setProperty('--h',h+2+'px');cv.style.setProperty('--cw',CW+'px');cv.style.setProperty('--pad',(CW-1022)/2+'px');cv.style.setProperty('--k',Math.min(1,Math.max(0,(CW-1022)/178)).toFixed(3));
   try{if(idx>=0)track.style.transform=`translateX(${-idx*CW}px)`}catch(e){}};
 lay();addEventListener('resize',lay);mq.addEventListener('change',lay);
 
