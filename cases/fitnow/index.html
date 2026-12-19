@@ -30,49 +30,47 @@ h1,h2,h3,p{margin:0}
 <div class="bg" aria-hidden="true"></div>
 
 <style>
-.shell{display:flex;align-items:flex-start;gap:20px}
 .win{position:relative;flex:none;width:min(1022px,calc(100vw - 254px));height:min(750px,calc(100svh - 24px));border:1px solid var(--edge);border-radius:30px;overflow:hidden;box-shadow:0 12px 40px rgba(0,40,90,.18);backdrop-filter:blur(7px)}
 .sc{position:absolute;inset:0;overflow-y:auto;scroll-behavior:smooth;scrollbar-width:none;background-color:rgba(248,248,246,.88);background-image:linear-gradient(90deg,rgba(205,205,205,.55) 1px,transparent 1px),linear-gradient(rgba(205,205,205,.55) 1px,transparent 1px);background-size:32px 32px;background-attachment:local}
 .sc::-webkit-scrollbar{display:none}
-.lay{display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:24px;padding:36px 32px 0}
-nav .tb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:stretch}
-nav .tl{display:grid;gap:8px;align-content:start}
-nav .pg{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0;padding:4px 0}
-nav .pg b{font:400 12px/1 var(--px);color:var(--ink)}
-nav .pg i{position:relative;flex:1;width:4px;border-radius:2px;background:rgba(28,28,26,.12);overflow:hidden}
-nav .pg i::after{content:'';position:absolute;left:0;top:0;width:100%;height:var(--p,0%);background:var(--ink);border-radius:2px;transition:height .15s}
-.x{position:absolute;top:16px;right:16px;z-index:5;width:44px;height:44px;border-radius:14px;border:1px solid var(--edge);background:var(--paper);box-shadow:var(--sh);backdrop-filter:blur(10px);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
-.x svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none}
-nav{width:190px;flex:none;display:grid;gap:8px;padding:26px 14px;border:1px solid var(--edge);border-radius:24px;background:var(--paper);box-shadow:var(--sh);backdrop-filter:blur(10px)}
-nav .bk{display:flex;align-items:center;gap:8px;width:fit-content;margin:0 0 22px -4px;padding:6px 10px 6px 6px;border:0;border-radius:10px;background:transparent;font:400 13px/1 var(--tt);color:var(--soft);cursor:pointer}
-nav .bk:hover{background:rgba(0,0,0,.04);color:var(--ink)}
-nav .bk svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none}
-@media (max-width:1100px){nav{display:none}.win{width:min(1022px,calc(100vw - 24px))}}
-nav .pn{font:600 20px/1.1 var(--tx);letter-spacing:-.4px;color:var(--ink);margin-bottom:30px}
-nav .ps{font-size:12px;color:var(--soft);margin-bottom:30px}
-nav a{display:block;padding:12px 10px;border-radius:10px;font:400 14px/1.2 var(--tt);color:var(--soft);text-decoration:none;transition:background .2s,color .2s}
-nav a:hover{background:rgba(0,0,0,.04);color:var(--txt)}
-nav a.on{color:var(--ink);font-weight:500;background:#fff}
-nav a.on::before{content:'';display:inline-block;width:7px;height:7px;margin-right:7px;background:var(--yel);box-shadow:0 0 0 1px var(--ink);vertical-align:1px}
-.pr{position:sticky;top:36px;align-self:start;height:calc(min(750px,100svh - 24px) - 72px);display:grid;grid-template-rows:auto 1fr;justify-items:center;gap:10px}
-.pr b{font:400 14px/1 var(--px);color:var(--ink)}
-.pr i{position:relative;width:3px;border-radius:2px;background:rgba(28,28,26,.12);overflow:hidden}
-.pr i::after{content:'';position:absolute;left:0;top:0;width:100%;height:var(--p,0%);background:var(--ink);border-radius:2px}
 main{display:grid;gap:96px;padding-bottom:40px}
-@media (max-width:760px){.lay{grid-template-columns:minmax(0,1fr);padding:72px 16px 0}nav,.pr{display:none}}
+.stage{--w:1024px;--h:752px;position:relative;width:var(--w);margin:44px 0}
+.stage .win{width:100%;height:var(--h)}
+.lay{padding:56px 48px 96px}
+main{max-width:958px;margin:0 auto;width:100%}
+.bar{position:absolute;left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;background:var(--paper);border:1px solid var(--edge);border-radius:18px;box-shadow:0 8px 24px rgba(0,40,90,.18);backdrop-filter:blur(10px)}
+.topb{top:-24px;padding:6px}
+.topb .bk{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 10px;border:0;border-radius:12px;background:#fff;font:500 14px/1 var(--tt);color:var(--ink);cursor:pointer;transition:transform .2s}
+.topb .bk:hover{transform:translateY(-2px)}
+.topb .bk svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none}
+.dock{bottom:-24px;gap:16px;padding:6px 10px 9px}
+.dock button{position:relative;width:56px;height:52px;padding:0;border:0;border-radius:14px;background:transparent;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.dock button:hover{background:rgba(0,0,0,.05)}
+.dock img{width:42px;height:42px;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.dock button:hover img{transform:translateY(-4px) scale(1.12)}
+/* одна світла доріжка під усіма табами; темний маркер їде до активної */
+.dock::before,.dock::after{content:"";position:absolute;left:30px;bottom:9px;height:3px;border-radius:2px;pointer-events:none}
+.dock::before{width:232px;background:rgba(28,28,26,.12)}
+.dock::after{width:16px;background:#1c1c1a;translate:var(--di,0px) 0;transition:translate .45s cubic-bezier(.3,1.25,.5,1)}
+.dock:has(button:nth-of-type(2)[aria-current])::after{--di:72px}
+.dock:has(button:nth-of-type(3)[aria-current])::after{--di:144px}
+.dock:has(button:nth-of-type(4)[aria-current])::after{--di:216px}
+.tip{position:absolute;left:50%;bottom:calc(100% + 12px);translate:-50% 8px;opacity:0;pointer-events:none;white-space:nowrap;background:#1f1f1f;color:#fef8ff;font:500 13px/1.2 var(--tt);padding:6px 10px;border-radius:8px;transition:opacity .18s,translate .25s cubic-bezier(.3,1.6,.5,1)}
+.tip::after{content:"";position:absolute;left:50%;top:100%;translate:-50% -1px;border:5px solid transparent;border-top-color:#1f1f1f}
+.dock button:hover .tip,.dock button:focus-visible .tip{opacity:1;translate:-50% 0}
+@media (prefers-reduced-motion:reduce){.dock::after{transition:none}}
+@media (max-width:640px){
+  body{place-items:start center;overflow:auto}
+  .stage{--w:calc(100vw - 20px);margin:40px 0 46px}
+  .stage .win{height:calc(100svh - 86px)}
+  .lay{padding:56px 16px 96px}
+  .dock{position:fixed;bottom:12px}
+  .tip{display:none}
+}
+
 </style>
-<div class="shell">
-<nav aria-label="Розділи кейсу">
-  <button class="bk" aria-label="Назад" onclick="history.length>1?history.back():location.href='../../'"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>назад</button>
-  <span class="pn">FitNow</span>
-  <div class="tb"><div class="tl">
-  <a href="#s1" class="on">проблематика</a>
-  
-  <a href="#s3">дослідження</a>
-  <a href="#s5">рішення</a>
-  <a href="#s6">рефлексія</a>
-  </div></div>
-</nav>
+<div class="stage">
+<div class="bar topb"><button class="bk" aria-label="Назад" onclick="history.length>1?history.back():location.href='../../'"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>назад</button></div>
 <div class="win" role="dialog" aria-modal="true" aria-label="Кейс FitNow">
 <div class="sc" id="sc">
 <div class="lay">
@@ -381,11 +379,6 @@ METRICS_END-->
 .steps h4{margin:0;font:500 16px/1.25 var(--tx);color:var(--ink)}
 .steps p{font-size:15px;line-height:1.5;color:var(--mut)}
 @media (max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.learn{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-.learn div{border-left:3px solid var(--pink);padding:4px 0 4px 16px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
-@media (max-width:760px){.learn div{grid-template-columns:minmax(0,1fr);gap:6px}}
-.learn h4{margin:0;font:500 17px/1.3 var(--tx);color:var(--ink)}
-.learn p{font-size:14px;color:var(--mut)}
 </style>
 <h2 class="h2">рефлексія</h2>
 <div class="sec pkb" style="gap:22px">
@@ -465,22 +458,31 @@ METRICS_END-->
 .sc .pass b,.sc .hole .eq,.sc .hole .vs b{font-size:16px}
 .sc .err .phone{font-size:13px}
 .sc .cp{font-size:15px}
-.sc .learn div{position:relative;border-left:0;padding:0 0 0 22px}
 /* однакові відступи перед підрозділами */
 .sc main>section>:is(.sec,.hole):has(>h3):not(h2+*),.sc main>section>#decs{margin-top:48px}
 .sc #decs{gap:70px!important}
 .sc .dec{padding-top:0}
 .sc .hole{padding-top:0}
-.sc .learn div::before{content:'';position:absolute;left:0;top:7px;width:8px;height:8px;background:var(--yel)}
 /* міжрядковий відступ в описах — 120% */
 .sc main p,.sc .dec .ps2,.sc .hole .vs div{line-height:1.2!important}
+/* чого я навчилася: 4 картки 2×2 */
+.learn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.learn>div{background:#f7f7f6;border:1px solid #e8e7e3;border-radius:28px;padding:32px;display:grid;gap:10px;align-content:start}
+.learn .lic{width:30px;height:30px;margin-bottom:26px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}
+.learn h4{margin:0;font:500 22px/1.2 var(--tx);letter-spacing:-.3px;color:var(--ink)}
+.sc .learn p{font-size:17px;color:var(--mut);line-height:1.45!important}
+@media (max-width:760px){.learn{grid-template-columns:minmax(0,1fr)}.learn>div{padding:24px}}
 </style>
 </main>
-<div class="pr" aria-hidden="true"><b id="pc2">0%</b><i id="pb2"></i></div>
-
 </div>
 </div>
 </div>
+<nav class="bar dock" aria-label="Розділи кейсу">
+  <button data-to="s1" aria-label="Про проект" aria-current="true"><img src="../../img/nav-home.webp" alt="" width="42" height="42"><span class="tip" aria-hidden="true">про проект</span></button>
+  <button data-to="s3" aria-label="Дослідження"><img src="../../img/nav-home.webp" alt="" width="42" height="42"><span class="tip" aria-hidden="true">дослідження</span></button>
+  <button data-to="s5" aria-label="Рішення"><img src="../../img/nav-home.webp" alt="" width="42" height="42"><span class="tip" aria-hidden="true">рішення</span></button>
+  <button data-to="s6" aria-label="Висновки"><img src="../../img/nav-home.webp" alt="" width="42" height="42"><span class="tip" aria-hidden="true">висновки</span></button>
+</nav>
 </div>
 
 <script>
@@ -521,13 +523,23 @@ const learn=[
  ['проблему я знайшла правильно, рішення — ні','тепер шукаю правило, яке створює проблему, а не лікую наслідок'],
  ['складні правила → схема станів','спершу всі переходи на схемі, потім екрани'],
  ['прозорість vs конверсія','такі рішення явно узгоджую з бізнесом']];
-$('learn').innerHTML=learn.map(([a,b])=>`<div><h4>${a}</h4><p>${b}</p></div>`).join('');
+/* іконка-заглушка: заміни svg у LIC на свою */
+const LIC='<svg class="lic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M6.3 17.7l2.8-2.8M14.9 9.1l2.8-2.8"/></svg>';
+$('learn').innerHTML=learn.map(([a,b])=>`<div>${LIC}<h4>${a}</h4><p>${b}</p></div>`).join('');
 
-const sc=$('sc'),links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
-const upd=()=>{const max=sc.scrollHeight-sc.clientHeight,p=max>0?Math.round(sc.scrollTop/max*100):0;$('pc2').textContent=p+'%';$('pb2').style.setProperty('--p',p+'%');let cur=0;secs.forEach((s,i)=>{if(s.offsetTop-sc.clientHeight*.35<=sc.scrollTop)cur=i});links.forEach((a,i)=>a.classList.toggle('on',i===cur));};
-addEventListener('resize',()=>upd());
+const sc=$('sc'),tabs=[...document.querySelectorAll('.dock button')],secs=tabs.map(b=>$(b.dataset.to));
+/* вікно такого самого розміру, як на головній: висота — те, що лишається між верхнім баром і доком (до 125% макета), ширина — до 1,6 від висоти */
+const stg=document.querySelector('.stage'),mq=matchMedia('(max-width:640px)');
+const lay=()=>{if(mq.matches){stg.style.removeProperty('--w');stg.style.removeProperty('--h');return}
+  const aw=innerWidth-2*Math.max(16,innerWidth*.04),ah=innerHeight-88;
+  const h=Math.max(300,Math.min(ah,aw*750/1022,750*1.25)),w=Math.min(aw,h*1.6);
+  stg.style.setProperty('--w',w+2+'px');stg.style.setProperty('--h',h+2+'px');};
+lay();mq.addEventListener('change',lay);
+/* при скролі в доку перемикається активна таба */
+const upd=()=>{let cur=0;secs.forEach((s,i)=>{if(s&&s.offsetTop-sc.clientHeight*.35<=sc.scrollTop)cur=i});if(sc.scrollTop+sc.clientHeight>=sc.scrollHeight-4)cur=secs.length-1;tabs.forEach((b,i)=>i===cur?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));};
+addEventListener('resize',()=>{lay();upd()});
 sc.addEventListener('scroll',upd,{passive:true});upd();
-links.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();sc.scrollTo({top:secs[i].offsetTop-24});}));
+tabs.forEach((b,i)=>b.addEventListener('click',()=>sc.scrollTo({top:secs[i].offsetTop-24})));
 $('cp').addEventListener('click',async()=>{const b=$('cp'),t=b.firstChild.textContent;try{await navigator.clipboard.writeText('aleksandrovychav@gmail.com');b.firstChild.textContent='скопійовано ';}catch(e){b.firstChild.textContent='не вдалося — виділи адресу вище ';}setTimeout(()=>b.firstChild.textContent=t,1800);});
 }
 </script>
