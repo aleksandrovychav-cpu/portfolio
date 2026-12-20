@@ -190,7 +190,7 @@ html[data-season=summer] .mtx .sf::before{content:'';width:calc(var(--s)*.85);he
 .cl i{font-style:normal;opacity:0;animation:d1 1.8s steps(1) infinite}.cl i:nth-child(2){animation-name:d2}.cl i:nth-child(3){animation-name:d3}
 @keyframes d1{0%{opacity:0}20%,90%{opacity:1}}@keyframes d2{0%{opacity:0}40%,90%{opacity:1}}@keyframes d3{0%{opacity:0}60%,90%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.cl i{animation:none;opacity:1}}
-.case{position:absolute;left:calc(var(--x)*1px + var(--sd,0)*var(--pad,0px)*.55);top:calc(var(--y)*1px);width:316px;aspect-ratio:286.4/288.2;container-type:inline-size;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.case{position:absolute;left:calc(var(--x)*1px);top:calc(var(--y)*1px);width:316px;aspect-ratio:286.4/288.2;container-type:inline-size;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .case img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .case .bk{filter:drop-shadow(0 3.7px 9.3px rgba(0,0,0,.1))}
 .case em{position:absolute;left:0;right:0;top:29.5%;font:400 10.6cqw/1.25 var(--px);font-style:normal;text-transform:uppercase;color:var(--pink);letter-spacing:-.18cqw;transition:transform .35s}
@@ -202,8 +202,7 @@ html[data-season=summer] .mtx .sf::before{content:'';width:calc(var(--s)*.85);he
 .case:nth-child(4){--hv:translate(6px,-8px) rotate(-3deg) skewX(-2deg);--hl:translateX(-4px) rotate(2deg);--hd:.6s;--he:cubic-bezier(.25,1.4,.4,1)}
 .case:active{transform:translateY(-4px) scale(.97)}
 /* desktop: suitcases scattered into the four corners around the centred label */
-/* the suitcases stand level, not tilted; on wide screens the left and right pairs move apart into the extra width */
-.case:nth-child(odd){--sd:-1}.case:nth-child(even){--sd:1}
+/* the suitcases stand level, not tilted */
 .pk{position:absolute;inset:-40% 0 24% 0;overflow:hidden;pointer-events:none}
 .case .fw{clip-path:inset(70.2% 0 0 0)}
 .gr{position:absolute;left:50%;bottom:0;width:64cqw;height:54cqw;transform:translate(-50%,110%);transform-origin:50% 100%}
@@ -770,7 +769,7 @@ const ro=new ResizeObserver(fit);ro.observe(win);mq.addEventListener('change',fi
 /* cases */
 /* the first suitcase holds a real case: its card with the product logo, name, headline and tags sticks out of it */
 const FN=`<span class="doc" aria-hidden="true"><i class="sh s1"></i><i class="sh s2"></i><span class="sh s0"><b>FitNow</b><span class="dt">зміна моделі монетизації для підвищення Package purchase rate</span><span class="tg"><i>mobile app</i><i>B2C</i><i>фітнес</i></span></span><img class="dl" src="img/fitnow.svg" alt=""></span><span class="vw">переглянути кейс</span>`;
-const cases=[['FitNow',4,0],['скоро буде',638,8],['вже почала',20,348],['ще чучуть',622,340]];
+const cases=[['FitNow',34,0],['скоро буде',608,8],['вже почала',46,348],['ще чучуть',596,340]];
 $('#s-cases').innerHTML=cases.map(([t,x,y],i)=>`<button class="case a" style="--x:${x+32};--y:${y+16};--i:${i}" data-t="${t}" aria-label="Кейс: ${t}">
   <img class="bk" src="img/case-back.webp" alt=""><img src="img/case-front${i===0?'-fn':''}.webp" alt="">${i===0?FN:`<em>${t}</em>
   <span class="pk" aria-hidden="true"><span class="gr" data-f="1"><img class="f1" src="img/pk${i+1}.webp" alt="">${i%2?`<img class="f2" src="img/pk${i===1?4:2}.webp" alt="">`:''}</span></span>`}<img class="fw" src="img/case-front${i===0?'-fn':''}.webp" alt=""></button>`).join('')+`<p class="cl">я знаю, це схоже на зсув<br> дедлайнів 😅 але насправді <b>КЕЙСИ В ПРОЦЕСІ<span aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></b></p>`;
