@@ -190,7 +190,7 @@ html[data-season=summer] .mtx .sf::before{content:'';width:calc(var(--s)*.85);he
 .cl i{font-style:normal;opacity:0;animation:d1 1.8s steps(1) infinite}.cl i:nth-child(2){animation-name:d2}.cl i:nth-child(3){animation-name:d3}
 @keyframes d1{0%{opacity:0}20%,90%{opacity:1}}@keyframes d2{0%{opacity:0}40%,90%{opacity:1}}@keyframes d3{0%{opacity:0}60%,90%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.cl i{animation:none;opacity:1}}
-.case{position:absolute;left:calc(var(--x)*1px);top:calc(var(--y)*1px);width:286.4px;aspect-ratio:286.4/288.2;container-type:inline-size;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.case{position:absolute;left:calc(var(--x)*1px + var(--sd,0)*var(--pad,0px)*.55);top:calc(var(--y)*1px);width:316px;aspect-ratio:286.4/288.2;container-type:inline-size;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .case img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .case .bk{filter:drop-shadow(0 3.7px 9.3px rgba(0,0,0,.1))}
 .case em{position:absolute;left:0;right:0;top:29.5%;font:400 10.6cqw/1.25 var(--px);font-style:normal;text-transform:uppercase;color:var(--pink);letter-spacing:-.18cqw;transition:transform .35s}
@@ -202,7 +202,8 @@ html[data-season=summer] .mtx .sf::before{content:'';width:calc(var(--s)*.85);he
 .case:nth-child(4){--hv:translate(6px,-8px) rotate(-3deg) skewX(-2deg);--hl:translateX(-4px) rotate(2deg);--hd:.6s;--he:cubic-bezier(.25,1.4,.4,1)}
 .case:active{transform:translateY(-4px) scale(.97)}
 /* desktop: suitcases scattered into the four corners around the centred label */
-.case:nth-child(1){rotate:-4deg}.case:nth-child(2){rotate:3deg}.case:nth-child(3){rotate:3deg}.case:nth-child(4){rotate:-3deg}
+/* the suitcases stand level, not tilted; on wide screens the left and right pairs move apart into the extra width */
+.case:nth-child(odd){--sd:-1}.case:nth-child(even){--sd:1}
 .pk{position:absolute;inset:-40% 0 24% 0;overflow:hidden;pointer-events:none}
 .case .fw{clip-path:inset(70.2% 0 0 0)}
 .gr{position:absolute;left:50%;bottom:0;width:64cqw;height:54cqw;transform:translate(-50%,110%);transform-origin:50% 100%}
@@ -217,13 +218,19 @@ html[data-season=summer] .mtx .sf::before{content:'';width:calc(var(--s)*.85);he
 .case:hover .doc .s2,.case:focus-visible .doc .s2{rotate:-8deg;translate:-7cqw 2cqw}
 .case:hover .doc .s0,.case:focus-visible .doc .s0{translate:0 -1.5cqw}
 .case:hover .doc .dl,.case:focus-visible .doc .dl{rotate:4deg;translate:1cqw -2cqw}
+/* under the FitNow suitcase a quiet "view case" button shows on hover; it sits inside the suitcase's hover area, so pointing at it keeps it open */
+.case .vw{position:absolute;left:50%;top:calc(100% - 4px);translate:-50% -6px;padding:9px 16px;background:var(--paper);border:1px solid var(--edge);border-radius:12px;box-shadow:var(--sh);font:500 14px/1 var(--tt);letter-spacing:-.1px;color:#32322e;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,translate .3s cubic-bezier(.3,1.4,.5,1),background .2s}
+.case .vw::before{content:'';position:absolute;left:-20px;right:-20px;bottom:100%;height:16px}
+.case:hover .vw,.case:focus-visible .vw{opacity:1;translate:-50% 0;pointer-events:auto}
+.case .vw:hover{background:#fff}
+@media (max-width:640px){.case .vw{display:none}}
 .doc .s0{display:flex;flex-direction:column;align-items:flex-start;padding:5.4cqw 5.4cqw 0;text-align:left}
 .doc .s0 b{font:500 10cqw/1 var(--tx);letter-spacing:-.25cqw;color:var(--ink)}
 .doc .dt{margin-top:1.8cqw;font:400 4.7cqw/1.17 var(--tt);letter-spacing:-.05cqw;color:#5a5954}
 .doc .tg{display:flex;flex-wrap:wrap;gap:1cqw 4cqw;margin-top:2.4cqw}
 .doc .tg i{font:400 4.2cqw/1 var(--tt);font-style:normal;color:#8a8982;white-space:nowrap}
 .doc .tg i::before{content:'';display:inline-block;width:1.9cqw;height:1.9cqw;margin-right:1.4cqw;background:#02066f;vertical-align:.3cqw}
-.case .doc .dl{inset:auto;left:55%;top:6%;width:33%;height:auto;filter:drop-shadow(0 .6cqw 1.2cqw rgba(0,0,40,.25))}
+.case .doc .dl{inset:auto;left:52%;top:7%;width:30%;height:auto;filter:drop-shadow(0 .6cqw 1.2cqw rgba(0,0,40,.25))}
 .gr[data-f="1"] .f1,.gr[data-f="2"] .f2,.gr[data-f="3"] .f3{opacity:1}
 
 /* about */
@@ -551,9 +558,8 @@ body:has(.stage.end) .bgimg{background-position:center 100%;transition:backgroun
   .cases.on{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-content:space-evenly;min-height:calc(100svh - 110px);padding-bottom:150px}
   .case{position:relative;left:auto;top:auto;width:94%}
   /* staggered, like suitcases dropped on the floor: the right column sits lower */
-  .case:nth-child(odd){justify-self:start;rotate:-3deg}
-  .case:nth-child(even){justify-self:end;translate:0 45%;rotate:3deg}
-  .case:nth-child(3){rotate:2deg}.case:nth-child(4){rotate:-2deg}
+  .case:nth-child(odd){justify-self:start}
+  .case:nth-child(even){justify-self:end;translate:0 45%}
   .cl{position:static;width:auto;translate:none;grid-column:1/-1;order:-1;font-size:15px;margin:4px 0 6px;text-align:center;white-space:normal}
   .cl b{font-size:20px}
 
@@ -763,8 +769,8 @@ const ro=new ResizeObserver(fit);ro.observe(win);mq.addEventListener('change',fi
 
 /* cases */
 /* the first suitcase holds a real case: its card with the product logo, name, headline and tags sticks out of it */
-const FN=`<span class="doc" aria-hidden="true"><i class="sh s1"></i><i class="sh s2"></i><span class="sh s0"><b>FitNow</b><span class="dt">зміна моделі монетизації для підвищення Package purchase rate</span><span class="tg"><i>mobile app</i><i>B2C</i><i>фітнес</i></span></span><img class="dl" src="img/fitnow.svg" alt=""></span>`;
-const cases=[['FitNow',45,45],['скоро буде',625,60],['вже почала',70,385],['ще чучуть',605,375]];
+const FN=`<span class="doc" aria-hidden="true"><i class="sh s1"></i><i class="sh s2"></i><span class="sh s0"><b>FitNow</b><span class="dt">зміна моделі монетизації для підвищення Package purchase rate</span><span class="tg"><i>mobile app</i><i>B2C</i><i>фітнес</i></span></span><img class="dl" src="img/fitnow.svg" alt=""></span><span class="vw">переглянути кейс</span>`;
+const cases=[['FitNow',4,0],['скоро буде',638,8],['вже почала',20,348],['ще чучуть',622,340]];
 $('#s-cases').innerHTML=cases.map(([t,x,y],i)=>`<button class="case a" style="--x:${x+32};--y:${y+16};--i:${i}" data-t="${t}" aria-label="Кейс: ${t}">
   <img class="bk" src="img/case-back.webp" alt=""><img src="img/case-front${i===0?'-fn':''}.webp" alt="">${i===0?FN:`<em>${t}</em>
   <span class="pk" aria-hidden="true"><span class="gr" data-f="1"><img class="f1" src="img/pk${i+1}.webp" alt="">${i%2?`<img class="f2" src="img/pk${i===1?4:2}.webp" alt="">`:''}</span></span>`}<img class="fw" src="img/case-front${i===0?'-fn':''}.webp" alt=""></button>`).join('')+`<p class="cl">я знаю, це схоже на зсув<br> дедлайнів 😅 але насправді <b>КЕЙСИ В ПРОЦЕСІ<span aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></b></p>`;
