@@ -62,6 +62,50 @@ h1,h2,h3,p{margin:0}
 /* ключові інсайти — 3 картки в ряд */
 .sc #s3 .learn{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:760px){.sc #s3 .learn{grid-template-columns:minmax(0,1fr)}}
+
+/* лейба «гіпотеза» — помаранчева */
+.sc main .dhy>b:first-child{color:var(--yel)!important}
+/* висновки — 3 картки в ряд */
+.sc #learn{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.sc #learn{grid-template-columns:minmax(0,1fr)}}
+/* «дірка»: скріни вирівняні по низу, підпис в 1 рядок */
+.sc .hole .two{align-items:end}
+.sc .hole .two figcaption{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* більші екрани дизайну */
+.sc .ba .phs>figure{max-width:260px!important}
+.sc .ba .phs .phone{max-width:260px!important}
+.sc .impl3 .flow{grid-template-columns:repeat(auto-fit,minmax(170px,260px))!important;justify-content:center!important}
+.sc .bastk .impl3:not(.gry) .flow{grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:minmax(0,260px)!important}
+.sc .bastk .gry .flow{grid-template-columns:minmax(0,260px)!important;justify-content:center!important}
+/* клік — відкрити скрін окремо */
+.sc main .phone,.sc main .flow img,.sc main .shotx img,.sc main .shot img{cursor:zoom-in}
+.lbx{position:fixed;inset:0;z-index:9999;display:none;place-items:center;background:rgba(10,12,40,.86);padding:64px 24px 24px;overflow:auto}
+.lbx.on{display:grid}
+.lbx figure{margin:0;display:grid;gap:14px;justify-items:center;max-width:100%}
+.lbx img{display:block;max-width:min(96vw,1400px);max-height:calc(100svh - 170px);width:auto;height:auto;border-radius:18px;background:#fff;cursor:zoom-in}
+.lbx.zoom{place-items:start center}.lbx.zoom img{max-width:none;max-height:none;cursor:zoom-out}
+.lbx figcaption{font:400 15px/1.4 var(--tt);color:rgba(255,255,255,.85);text-align:center}
+.lbx button{position:fixed;top:14px;right:16px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--ink);font:400 26px/1 var(--tt);cursor:pointer}
+/* схеми (кейси, ітерації) — без білої обводки й тіні */
+.sc .shotx>a>img{border:0!important;box-shadow:none!important;background:none!important}
+/* профіль: картки балансу в стовпчик поруч з екраном */
+.sc .ba .phs .pcards{flex:1 1 0;max-width:300px;display:grid;gap:18px;align-content:center}
+.sc .ba .phs .pcards figure{margin:0;display:grid;gap:8px;justify-items:center;text-align:center}
+.sc .ba .phs .pcards img{display:block;width:100%;height:auto;border-radius:16px;cursor:zoom-in}
+/* флоу скасування — 4 скріни в один ряд */
+.sc .impl3.blu .flow{grid-auto-flow:column!important;grid-template-columns:none!important;grid-auto-columns:minmax(0,220px)!important;justify-content:center!important}
+/* купівля балів — телефони до і після однакового розміру */
+.sc .bastk .gry .flow{grid-template-columns:minmax(0,240px)!important}
+.sc .bastk .impl3:not(.gry) .flow{grid-auto-columns:minmax(0,240px)!important}
+/* єдиний розмір телефонів: 260px; менші лише коли кілька в ряд */
+.sc .bastk .gry .flow{grid-template-columns:minmax(0,260px)!important}
+.sc .bastk .impl3:not(.gry) .flow{grid-auto-columns:minmax(0,260px)!important}
+.sc .bastk .gry{justify-self:stretch!important}
+/* підпис одразу під скріном */
+.sc .ba .phs{align-items:center}
+.sc .ba .phs>figure{align-self:center;align-content:start}
+.sc .ba .phs .pcards{max-width:230px!important;gap:10px!important}
+.sc .ba .phs .pcards figure{gap:4px!important}
 </style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -221,15 +265,10 @@ main{width:100%}
 </div>
   </div>
 </div>
-<div class="shot">
-  <div class="ph phone">профіль з підпискою</div>
-  <div class="ph phone">тарифи</div>
-  <div class="ph phone">«треба перерва?»</div>
-</div>
 <div class="row sum">
   <div class="cd" style="background:#F2F2F2"><small style="color:#000">проблема</small><h4 style="color:#000">низький Package purchase rate</h4><p>користувачі платили за кожен візит замість пакетів — без чіткого стимулу бронювати частіше</p></div>
   <div class="cd" style="background:#F2F2F2"><small style="color:#000">що я зробила</small><h4 style="color:#000">флоу підписки й супутні сценарії</h4><p>тарифи, докупівля балів, перерва, спосіб оплати · корективи онбордингу й профілю · дизайн емейлу</p></div>
-  <div class="cd orng" style="background:var(--yel)"><small style="color:#fff">результат</small><h4 style="color:#fff">мої флоу стали основою релізу</h4></div>
+  <div class="cd orng" style="background:var(--yel)"><small style="color:#fff">результат</small><h4 style="color:#fff">77% моїх екранів стали основою релізу</h4><p style="color:#fff">команда спростила модель монетизації — відмовилась від балів на користь оплати в гривнях, — але частково побудувала її на моїх рішеннях</p></div>
 </div>
 </section>
 
@@ -282,8 +321,8 @@ main{width:100%}
   <h3 class="h3">ключові інсайти</h3>
   <div class="learn">
     <div><h4>утримувати користувача при відписці й питати, чому він скасовує підписку</h4><p>→ з цього виникла фіча перерви, а відповіді збираються в аналітику для маркетингу</p></div>
-    <div><h4>питати в онбордингу «як часто ти проводиш час фізично активно?»</h4><p>→ на основі відповіді запропонувати тариф</p></div>
-    <div><h4>пропонувати своє місто, якщо його ще немає серед доступних</h4><p>→ на основі цього знатимемо, які міста потенційно цікаві користувачам</p></div>
+    <div><h4>питати про те, заради чого користувач прийшов у застосунок</h4><p>→ FitNow відкривають, щоб тренуватися, тож питання «як часто ти проводиш час фізично активно?» прямо пов’язане з його ціллю. за відповіддю бачимо, наскільки він активний, і пропонуємо тариф під його ритм</p></div>
+    <div><h4>не губити користувача з міста, де FitNow ще немає</h4><p>→ якщо він дав доступ до геолокації, а його міста немає серед доступних, він може вписати, де хоче користуватися FitNow. так ми лишаємо з ним контакт і бачимо, в яких містах є попит</p></div>
   </div>
 </div>
 </section>
@@ -422,7 +461,7 @@ METRICS_END-->
   <div class="stcols"><p class="lead" style="font-size:15px;margin:0">у новій моделі в користувача багато можливих станів. кожен стан змінює те, що він бачить у профілі, на екрані тарифів і під час бронювання. тому спершу я зібрала всі стани й переходи між ними на одній схемі, і тільки потім малювала екрани.</p>
   <div class="stg"><div class="chips" id="st1"></div>
   </div></div>
-  <figure class="shotx"><a href="img/schema-v1.webp" target="_blank" rel="noopener"><img src="img/schema-v1.webp" alt="схемопис, версія 1: стани користувача й екрани для кожного з них" loading="lazy"></a><figcaption>схемопис, версія 1 · натисни, щоб відкрити в повному розмірі</figcaption></figure>
+  <figure class="shotx"><a href="img/schema-v1c.webp" target="_blank" rel="noopener"><img src="img/schema-v1c.webp" alt="схемопис, версія 1: стани користувача й екрани для кожного з них" loading="lazy"></a><figcaption>схемопис, версія 1 · натисни, щоб збільшити</figcaption></figure>
 </div>
 
 
@@ -430,13 +469,7 @@ METRICS_END-->
 <div class="sec" style="gap:12px">
   <h3 class="h3">4 ітерації екранів</h3>
   <p class="lead" style="margin:0">кожен набір екранів поступово доповнювався й змінювався разом із корективами в правилах продукту, які виникали по ходу роботи</p>
-  <div class="its">
-    <div><div class="ph">основний шлях — пробний, підписка, скасування</div><span class="q">ітерація 1</span></div>
-    <div><div class="ph">додані стани «раніше мав пробний», «підписка була», «бали закінчились»</div><span class="q">ітерація 2</span></div>
-    <div><div class="ph">перерва, зміна тарифу, докупівля балів, стани помилок</div><span class="q">ітерація 3</span></div>
-    <div><div class="ph">баланс без підписки, спосіб оплати, перенесення балів</div><span class="q">ітерація 4</span></div>
-  </div>
-  <figure class="shotx"><a href="img/scheme.webp" target="_blank" rel="noopener"><img src="img/scheme.webp" alt="схема станів підписки в Figma: оформлення, пробний період, підписка, перерва" loading="lazy"></a><figcaption>набори екранів і переходи між станами в Figma · натисни, щоб відкрити в повному розмірі</figcaption></figure>
+  <figure class="shotx"><a href="img/scheme-iter2.webp" target="_blank" rel="noopener"><img src="img/scheme-iter2.webp" alt="4 ітерації екранів у Figma: оформлення підписки, пробний період і підписка з усіма станами" loading="lazy"></a><figcaption>4 ітерації екранів і переходи між станами в Figma · натисни, щоб збільшити</figcaption></figure>
 </div>
 
 
@@ -445,11 +478,10 @@ METRICS_END-->
   <h3 class="h3">знайшла «дірку» в правилах балів</h3>
   <div class="hsw">
   <p class="lead" style="font-size:15px">за наданими мені правилами продукту виникала потенційно можлива ситуація: користувач має залишок на балансі, але не може його витратити, а поповнити баланс без підписки не може. я показала цей сценарій Product Manager — він назвав зауваження влучним і взяв паузу, щоб переглянути правила.</p>
-  <div class="eq"><span>куплені бали не згорають</span><i>+</i><span>докупити можна лише з підпискою</span><i>=</i><span>після скасування «завислий» баланс</span></div>
   </div>
   <div class="two">
-    <figure class="shotx"><img src="img/hole-1.png" alt="моє повідомлення Product Manager: логіка «куплені бали не згорають» створює UX-проблему без активної підписки" loading="lazy"><figcaption>я показую Product Manager сценарій із «завислими» балами</figcaption></figure>
-    <figure class="shotx"><img src="img/hole-2.png" alt="відповідь Product Manager: дуже влучне зауваження, тут закладена логічна помилка" loading="lazy"><figcaption>Product Manager: «дуже влучне зауваження» — і пауза, щоб переглянути правила</figcaption></figure>
+    <figure class="shotx"><img src="img/hole-1.png" alt="моє повідомлення Product Manager: логіка «куплені бали не згорають» створює UX-проблему без активної підписки" loading="lazy"><figcaption>показую Product Manager «завислі» бали</figcaption></figure>
+    <figure class="shotx"><img src="img/hole-2.png" alt="відповідь Product Manager: дуже влучне зауваження, тут закладена логічна помилка" loading="lazy"><figcaption>Product Manager: «дуже влучне зауваження»</figcaption></figure>
   </div>
 </div>
 
@@ -612,7 +644,7 @@ const FIG=([src,c])=>`<figure>${src?IMG(src,c):PH(c)}<figcaption>${c}</figcaptio
 const D=[
  {t:'онбординг',type:'ba',init:1,
   hyp:'якщо в онбордингу спитати, як часто користувач проводить час фізично активно, і на основі відповіді запропонувати тариф, то конверсія в підписку (CR) зросте, бо тариф відповідатиме його ритму тренувань',
-  before:'',bs:[IMG('img/onb-before.png','онбординг до: привітальний екран')],
+  before:'екран говорив лише про київські клуби, а кнопка «Розпочати» зливалася зі слоганом. різноманіття послуг не було видно',bs:[IMG('img/onb-before.png','онбординг до: привітальний екран')],
   impl:'я запропонувала змінити онбординг: вітальний екран показує різноманіття послуг, а в кінці з’явилося питання «як часто ти проводиш час фізично активно?», за відповіддю пропонуємо тариф',as:[IMG('img/onb-after-1.png','онбординг після: вітальний екран'),IMG('img/onb-after-2.png','питання «як часто ти проводиш час фізично активно?»')]},
  {t:'головний екран',type:'ba',init:1,
   hyp:'якщо додати на головний екран банер про підписку, то зросте кількість тапів на цю зону, а відтак і конверсія в покупку підписки (CR)',
@@ -622,7 +654,7 @@ const D=[
   hyp:Q('гіпотеза для профілю'),
   before:'у профілі був лише баланс балів і кнопка «Купити бали» — підписки в моделі не існувало',bs:[IMG('img/prof-before.png','профіль до')],
   impl:'з’явився рядок «Підписка» зі статусом і тарифом, загальний баланс розбитий на підписочні бали й бонуси, окремий розділ «Сертифікати».',
-  as:[FIG(['img/prof-nosub.png','підписки немає']),FIG(['img/prof-trial.png','активний пробний період']),FIG(['img/prof-pause.png','підписка на перерві'])]},
+  as:[FIG(['img/prof-nosub.png','підписки немає']),`<div class="pcards">${[['img/prof-card-pause.png','на перерві'],['img/prof-card-empty.png','бали закінчилися'],['img/prof-card-trial.png','пробний період']].map(([s,c])=>`<figure><img src="${s}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')}</div>`]},
  {t:'тарифи й зміна тарифу',type:'ba',
   warn:['складність тарифів із балами — попередила, що це важко зрозуміти; така проблема є навіть у конкурентів','щедре роздавання балів — застерегла від надто щедрого нарахування балів'],
   hyp:hy[1][2],
@@ -632,14 +664,13 @@ const D=[
  {t:'флоу скасування підписки',blue:1,type:'flow',init:1,
   hyp:hy[2][2],
   impl:'«чому йдеш з FitNow?» → «треба перерва?» — пауза до 60 днів без втрати тарифу й балансу → якщо все ж скасовує, доступ лишається до кінця оплаченого періоду. відповіді опитування йдуть в аналітику для маркетингу',
-  shots:[['img/cancel-1.png','1 · опитування: чому йдеш'],['img/cancel-2.png','2 · пропозиція перерви'],['img/cancel-4.png','3 · підтвердження скасування']],
+  shots:[['img/cancel-1.png','1 · опитування: чому йдеш'],['img/cancel-2.png','2 · пропозиція перерви'],['img/cancel-4.png','3 · підтвердження скасування'],['img/prof-pause.png','4 · підписка на перерві']],
   initNote:'опитування при скасуванні й утримання, з якого виросла перерва'},
  {t:'флоу купівлі балів',type:'baflow',
   hyp:Q('гіпотеза для купівлі балів'),
-  before:'бали можна було купити лише пакетом — 20, 50, 130 чи 350 балів, а не поштучно',
   bshots:[['img/old-packages.png','пакети балів']],
   impl:'користувач вводить, скільки балів хоче купити, і одразу бачить суму; може застосувати промокод і обрати спосіб оплати',
-  shots:[['img/buy-2.png','1 · скільки балів купити'],['img/buy-3.png','2 · промокод застосовано'],['img/buy-4.png','3 · спосіб оплати']]}];
+  shots:[['img/buy-2.png','1 · скільки балів купити'],['img/buy-3.png','2 · промокод застосовано']]}];
 $('decs').innerHTML=D.map((d,i)=>{
   const head=`<div class="dhead"><div><div class="dtag"><span class="ey">рішення ${i+1}</span>${d.init?`<span class="chip p" title="${d.initNote||''}">ініціатива поза ТЗ</span>`:''}</div><h3 class="h3">${d.t}</h3></div><div class="dhy"><b>гіпотеза</b><p>${d.hyp}</p>${d.type!=='ba'&&d.type!=='baflow'?`<b class="dhy2">реалізація</b><p>${d.impl}</p>`:''}${d.warn?`<b class="dhy2">мої застереження замовнику</b><ul class="warn">${d.warn.map(w=>`<li>${w}</li>`).join('')}</ul>`:''}</div></div>`;
   const body=d.type==='baflow'
@@ -649,13 +680,12 @@ $('decs').innerHTML=D.map((d,i)=>{
    :`<div class="impl3${d.blue?' blu':''}"><div class="flow">${d.shots.map(FIG).join('')}</div></div>`;
   const st=d.states?`<div class="xtra"><div><small class="ey">профіль в інших станах</small><p>як профіль виглядає, коли підписки немає, коли триває пробний період і коли підписка на перерві</p></div><div class="flow">${d.states.map(FIG).join('')}</div></div>`:'';
   return `<div class="dec">${head}${body}${st}</div>`;}).join('');
-{const d=[...document.querySelectorAll('#decs .dec')].find(x=>x.querySelector('h3')?.textContent.startsWith('тарифи'));if(d)d.insertAdjacentHTML('beforeend','<div class="xtra"><div><small class="ey">ітерації екрана тарифів</small><p>як змінювався екран тарифів від чернетки до фінальної версії разом із правилами продукту</p></div><div class="flow"><div class="ph phone">чернетка</div><div class="ph phone">ітерація 2</div><div class="ph phone">ітерація 3</div><div class="ph phone">фінал</div></div></div>');}
 
 const learn=[
- ['монетизацію спершу рахуємо, потім малюємо','до дизайну перевіряю, чи команда порахувала економіку'],
- ['проблему я знайшла правильно, рішення — ні','тепер шукаю правило, яке створює проблему, а не лікую наслідок'],
- ['складні правила → схема станів','спершу всі переходи на схемі, потім екрани'],
- ['прозорість vs конверсія','такі рішення явно узгоджую з бізнесом']];
+ ['спершу рахуємо модель, потім малюємо','у реліз вийшла інша модель монетизації: команда відмовилася від балів на користь оплати в гривнях. тепер ще до дизайну разом із командою перевіряю, чи порахована економіка тарифів, — інакше екрани доводиться переробляти під нові правила'],
+ ['шукаю правило, яке створює проблему','«дірку» з балами я знайшла правильно, але спершу лікувала наслідок — міняла порядок списання, хоча причина була в прив’язці куплених балів до підписки. тепер до екранів проходжу всі переходи тарифів і балів на схемі станів і шукаю правило, з якого виростає проблема'],
+ ['прозорість vs конверсія — рішення бізнесу','що показувати користувачу, а що ні (наприклад, трекер оплати після пробного періоду), впливає і на довіру, і на конверсію. такі рішення я явно узгоджую з бізнесом, а не вирішую сама в макеті']];
+
 /* іконка-заглушка: заміни svg у LIC на свою */
 const LIC='<svg class="lic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M6.3 17.7l2.8-2.8M14.9 9.1l2.8-2.8"/></svg>';
 $('learn').innerHTML=learn.map(([a,b])=>`<div>${LIC}<h4>${a}</h4><p>${b}</p></div>`).join('');
@@ -663,7 +693,6 @@ $('learn').innerHTML=learn.map(([a,b])=>`<div>${LIC}<h4>${a}</h4><p>${b}</p></di
 document.querySelectorAll('.learn>div').forEach(d=>{if(!d.querySelector('.lic'))d.insertAdjacentHTML('afterbegin',LIC)});
 
 document.getElementById('totop')?.addEventListener('click',()=>document.getElementById('sc').scrollTo({top:0,behavior:'smooth'}));
-addEventListener('keydown',e=>{if(e.key==='Escape')location.href='./#cases'});
 document.querySelectorAll('[data-soon]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
 const sc=$('sc'),tabs=[...document.querySelectorAll('.dock button')],secs=tabs.map(b=>$(b.dataset.to));
 /* вікно такого самого розміру, як на головній: висота — те, що лишається між верхнім баром і доком (до 125% макета), ширина — до 1,6 від висоти */
@@ -681,6 +710,14 @@ sc.addEventListener('scroll',upd,{passive:true});upd();
 tabs.forEach((b,i)=>b.addEventListener('click',()=>sc.scrollTo({top:secs[i].offsetTop-24})));
 $('cp').addEventListener('click',async()=>{const b=$('cp'),t=b.firstChild.textContent;try{await navigator.clipboard.writeText('aleksandrovychav@gmail.com');b.firstChild.textContent='скопійовано ';}catch(e){b.firstChild.textContent='не вдалося — виділи адресу вище ';}setTimeout(()=>b.firstChild.textContent=t,1800);});
 }
+/* лайтбокс: клік по скріну відкриває його окремо */
+(()=>{const L=document.createElement('div');L.className='lbx';L.innerHTML='<button type="button" aria-label="Закрити">×</button><figure><img alt=""><figcaption></figcaption></figure>';document.body.appendChild(L);
+const im=L.querySelector('img'),cap=L.querySelector('figcaption'),close=()=>{L.classList.remove('on','zoom');im.removeAttribute('src')};
+document.getElementById('sc').addEventListener('click',e=>{const el=e.target.closest('main .phone,main .flow img,main .shotx img,main .shot img,main .pcards img');if(!el)return;
+ const img=el.tagName==='IMG'?el:el.querySelector('img');if(!img||!img.getAttribute('src'))return;e.preventDefault();
+ const f=el.closest('figure'),fc=f&&f.querySelector('figcaption');im.src=img.currentSrc||img.src;im.alt=img.alt||'';cap.textContent=fc?fc.textContent.replace(/ · натисни.*$/,''):(img.alt||'');L.classList.add('on');L.scrollTop=0;});
+im.addEventListener('click',e=>{e.stopPropagation();if(L.classList.contains('zoom')||im.naturalWidth>im.clientWidth+40)L.classList.toggle('zoom')});
+L.addEventListener('click',e=>{if(e.target!==im)close()});addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(L.classList.contains('on'))close();else location.href='./#cases'});})();
 </script>
 </body>
 </html>
